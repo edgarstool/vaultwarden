@@ -1,0 +1,147 @@
+version: '3.8'
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.5
+    container_name: edgar-vaultwarden
+    restart: unless-stopped
+    environment:
+      - DATA_FOLDER=/data
+      - DATABASE_URL=postgresql://vaultwarden:${VW_DB_PASSWORD}@postgres/vaultwarden
+      - DOMAIN=https://vault.edgars.tools
+      - SIGNUPS_ALLOWED=false
+      - INVITATIONS_ALLOWED=true
+      - ADMIN_TOKEN=${VW_ADMIN_TOKEN:-}
+      - SMTP_HOST=${VW_SMTP_HOST:-}
+      - SMTP_FROM=${VW_SMTP_FROM:-}
+      - SMTP_PORT=${VW_SMTP_PORT:-587}
+      - SMTP_SECURITY=${VW_SMTP_SECURITY:-starttls}
+      - SMTP_USERNAME=${VW_SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${VW_SMTP_PASSWORD:-}
+      - ROCKET_PORT=80
+      - ROCKET_PROXY=behind-proxy
+      - LOG_LEVEL=warn
+      - WEB_VAULT_ENABLED=true
+      - EMERGENCY_ACCESS_ALLOWED=true
+      - OIDC_ISSUER=${VW_OIDC_ISSUER:-}
+      - OIDC_CLIENT_ID=${VW_OIDC_CLIENT_ID:-}
+      - OIDC_CLIENT_SECRET=${VW_OIDC_CLIENT_SECRET:-}
+      - PUSH_INSTANCE_ID=${VW_PUSH_INSTANCE_ID:-}
+      - PUSH_INSTANCE_KEY=${VW_PUSH_INSTANCE_KEY:-}
+      - ATTACHMENT_INLINE_QUOTA=${VW_ATTACHMENT_QUOTA:-100}
+      - AGENT_BROKER_URL=http://agent-broker:8080
+      - AGENT_BROKER_ENABLED=true
+    volumes:
+      - vaultwarden-data:/data
+    ports:
+      - "8222:80"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80/admin"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - vaultwarden
+    labels:
+      - "edgars.tools.service=vaultwarden"
+      - "edgars.tools.env=production"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: edgar-vw-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=vaultwarden
+      - POSTGRES_USER=vaultwarden
+      - POSTGRES_PASSWORD=${VW_DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaultwarden"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - vaultwarden
+    labels:
+      - "edgars.tools.service=vaultwarden-postgres"
+
+  redis:
+    image: redis:7-alpine
+    container_name: edgar-vw-redis
+    restart: unless-stopped
+    command: redis-server --save 60 1000 --loglevel warning
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - vaultwarden
+    labels:
+      - "edgars.tools.service=vaultwarden-redis"
+
+  agent-broker:
+    build:
+      context: ./edgar/agent-broker
+      dockerfile: Dockerfile
+    container_name: edgar-agent-broker
+    restart: unless-stopped
+    environment:
+      - BROKER_DATABASE_URL=sqlite:/data/broker.db
+      - VAULTWARDEN_URL=http://vaultwarden:80
+      - VAULTWARDEN_ADMIN_TOKEN=${VW_ADMIN_TOKEN:-}
+      - AUDIT_LOG_PATH=/data/audit.log
+      - RUST_LOG=warn
+    volumes:
+      - agent-broker-data:/data
+    ports:
+      - "8443:8080"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - vaultwarden
+    depends_on:
+      - vaultwarden
+    labels:
+      - "edgars.tools.service=agent-broker"
+      - "edgars.tools.env=production"
+
+  backup:
+    image: minio/mc:latest
+    container_name: edgar-vw-backup
+    restart: unless-stopped
+    entrypoint: /bin/sh -c "mc alias set s3 $${B2_ENDPOINT} $${B2_ACCESS_KEY} $${B2_SECRET_KEY} && while true; do pg_dump -h postgres -U vaultwarden vaultwarden | gzip > /tmp/db-$$(date +%Y%m%dT%H%M).sql.gz && mc cp /tmp/db-*.sql.gz s3/$${B2_BUCKET}/backups/ && find /tmp -name 'db-*.sql.gz' -mtime +1 -delete && sleep 86400; done"
+    environment:
+      - B2_ENDPOINT=https://s3.us-west-002.backblazeb2.com
+      - B2_ACCESS_KEY=${B2_ACCESS_KEY:-}
+      - B2_SECRET_KEY=${B2_SECRET_KEY:-}
+      - B2_BUCKET=${B2_BUCKET:-edgar-vaultwarden-backup}
+    volumes:
+      - /tmp:/tmp
+    networks:
+      - vaultwarden
+    depends_on:
+      - postgres
+    labels:
+      - "edgars.tools.service=vaultwarden-backup"
+
+volumes:
+  vaultwarden-data:
+    driver: local
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
+  agent-broker-data:
+    driver: local
+
+networks:
+  vaultwarden:
+    driver: bridge

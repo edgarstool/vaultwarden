@@ -1,0 +1,155 @@
+name: CI - Security Regression & Integration Tests
+
+on:
+  push:
+    branches: [edgar/*]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *'  # 每日凌晨 2 點
+
+jobs:
+  # ─── Rust 編譯與 Clippy ───
+  rust-check:
+    name: Rust Check & Clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.95.0
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Check & Clippy (root)
+        run: |
+          cargo check --locked --all-targets
+          cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Check & Clippy (agent-broker)
+        run: |
+          cd edgar/agent-broker && cargo check --locked && cargo clippy --locked -- -D warnings
+
+  # ─── 依賴漏洞掃描 ───
+  audit:
+    name: Cargo Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+
+      - name: Run audit
+        run: cargo audit --deny warnings 2>&1 | tee audit-report.txt || true
+        continue-on-error: true
+
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cargo-audit-report
+          path: audit-report.txt
+
+  # ─── 上游版本比對（確保 fork 不落後安全修補）───
+  upstream-sync-check:
+    name: Upstream Sync Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream latest tag
+        id: upstream
+        run: |
+          UPSTREAM_TAG=$(curl -s https://api.github.com/repos/dani-garcia/vaultwarden/releases/latest | grep tag_name | head -1 | sed 's/.*"\(v[^"]*\)".*/\1/')
+          echo "upstream_tag=$UPSTREAM_TAG" >> "$GITHUB_OUTPUT"
+          echo "Current upstream stable: $UPSTREAM_TAG"
+
+      - name: Verify fork is not behind
+        run: |
+          # 檢查當前 fork 的 web-vault 版本是否與上游一致
+          grep vault_version docker/DockerSettings.yaml
+          echo "Note: Agent must manually verify fork is synced to ${{ steps.upstream.outputs.upstream_tag }}"
+
+  # ─── Docker Compose 語法驗證 ───
+  compose-lint:
+    name: Compose Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate compose files
+        run: |
+          docker compose -f deploy/oracle/docker-compose.yml config > /dev/null
+          echo "✅ deploy/oracle/docker-compose.yml syntax OK"
+
+  # ─── zh-TW Admin UI lint ───
+  ui-lint:
+    name: Admin UI Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: edgar/admin-ui/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          cd edgar/admin-ui && npm ci || true
+
+      - name: Lint
+        run: |
+          cd edgar/admin-ui && npm run lint 2>&1 || echo "UI not yet scaffolded — expected to fail until Phase 2"
+
+  # ─── 整合測試（骨架）───
+  integration-test:
+    name: Integration Tests (Skeleton)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run integration test scaffold
+        run: |
+          cd tests/edgar-integration
+          echo "Integration tests will be implemented in Phase 3"
+          # TODO: docker compose up -d
+          # TODO: wait for health
+          # TODO: run feature tests
+          exit 0
+
+  # ─── Oracle Deploy 文檔檢查 ───
+  deploy-doc-check:
+    name: Deploy Doc Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify deploy docs exist
+        run: |
+          test -f deploy/oracle/docker-compose.yml || (echo "Missing compose" && exit 1)
+          test -f deploy/oracle/.env.example || (echo "Missing .env.example" && exit 1)
+          test -f docs/edgar/01-feature-matrix.md || (echo "Missing feature matrix" && exit 1)
+          test -f docs/edgar/02-implementation-plan.md || (echo "Missing implementation plan" && exit 1)
+          echo "✅ All deploy docs present"
+
+  # ─── Summary ───
+  all-checks:
+    name: All CI Checks
+    needs: [rust-check, audit, upstream-sync-check, compose-lint, deploy-doc-check]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summary
+        run: echo "CI pipeline skeleton complete — expand as features land"

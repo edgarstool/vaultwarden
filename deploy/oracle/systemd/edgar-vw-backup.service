@@ -1,0 +1,10 @@
+[Unit]
+Description=EDGAR Vaultwarden nightly encrypted /data backup (e2-01)
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/edgar-vw-backup
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

@@ -1,0 +1,10 @@
+[Unit]
+Description=EDGAR Vaultwarden offsite pull + health check-in (Contabo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=edgar
+ExecStart=/home/edgar/EDGAR-OPS/bin/edgar-vw-offsite-pull.sh
+Nice=10

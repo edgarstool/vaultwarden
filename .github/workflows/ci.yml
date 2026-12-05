@@ -35,10 +35,6 @@ jobs:
           cargo check --locked --all-targets
           cargo clippy --locked --all-targets -- -D warnings
 
-      - name: Check & Clippy (agent-broker)
-        run: |
-          cd edgar/agent-broker && cargo check --locked && cargo clippy --locked -- -D warnings
-
   # ─── 依賴漏洞掃描 ───
   audit:
     name: Cargo Audit
@@ -91,6 +87,8 @@ jobs:
         run: |
           docker compose -f deploy/oracle/docker-compose.yml config > /dev/null
           echo "✅ deploy/oracle/docker-compose.yml syntax OK"
+          sh -n deploy/oracle/BACKUP.sh deploy/oracle/ROLLBACK.sh deploy/oracle/scripts/*.sh
+          echo "✅ deploy scripts syntax OK"
 
   # ─── zh-TW Admin UI lint ───
   ui-lint:

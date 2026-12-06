@@ -11,9 +11,11 @@
 #
 # Public DNS/tunnel rollback (only if removing the service entirely):
 #   1. Restore tunnel "Contabo" config from the pre-change snapshot (version 65,
-#      no vault.edgars.tools rule). The file has no tokens or credentials:
-#        docs/edgar/deployment/tunnel-contabo-before-20261206-v65.json
-#      Same file is attached on YouTrack EDG2-166.
+#      no vault.edgars.tools rule). The file has no tokens or credentials.
+#      It is not in this public repo (it lists internal hostnames). Copies:
+#        YouTrack EDG2-166 attachment: tunnel-contabo-before-20261206-v65.json
+#          https://edgars.youtrack.cloud/issue/EDG2-166
+#        Contabo: /srv/edgar/backups/vaultwarden-ops/tunnel-contabo-before-20261206-v65.json
 #   2. Delete the DNS CNAME vault.edgars.tools.
 #
 # Service rollback (this script) does not touch DNS or the tunnel.

@@ -36,7 +36,7 @@ sh deploy/oracle/scripts/health-check.sh            # /alive；在 e2-01 上再�
 1. e2-01：`docker compose down`（資料留在 `data/`）、`systemctl disable --now edgar-vw-backup.timer`
 2. Contabo：`systemctl disable --now edgar-vw-offsite.timer`
 3. Cloudflare：把 tunnel「Contabo」的 ingress 恢復成部署前版本 65（沒有 vault.edgars.tools 那條），再刪 DNS CNAME `vault`。
-   部署前快照（已確認不含 token 或憑證）：
-   - 倉儲：`docs/edgar/deployment/tunnel-contabo-before-20261206-v65.json`
-   - YouTrack 附件：https://edgars.youtrack.cloud/issue/EDG2-166
+   部署前快照（已確認不含 token 或憑證；倉儲是公開的，所以這份列有內部主機名稱的檔案不放 repo）：
+   - YouTrack 附件：https://edgars.youtrack.cloud/issue/EDG2-166 （檔名 tunnel-contabo-before-20261206-v65.json）
+   - Contabo：`/srv/edgar/backups/vaultwarden-ops/tunnel-contabo-before-20261206-v65.json`
 4. Sentry：停用 2 個 monitor（免費額度各 1 個）

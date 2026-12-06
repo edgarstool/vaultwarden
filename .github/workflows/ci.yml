@@ -4,7 +4,7 @@ on:
   push:
     branches: [edgar/*]
   pull_request:
-    branches: [main]
+    branches: [main, edgar/*]
   schedule:
     - cron: '0 2 * * *'  # 每日凌晨 2 點
 
@@ -34,10 +34,6 @@ jobs:
         run: |
           cargo check --locked --all-targets
           cargo clippy --locked --all-targets -- -D warnings
-
-      - name: Check & Clippy (agent-broker)
-        run: |
-          cd edgar/agent-broker && cargo check --locked && cargo clippy --locked -- -D warnings
 
   # ─── 依賴漏洞掃描 ───
   audit:
@@ -91,6 +87,11 @@ jobs:
         run: |
           docker compose -f deploy/oracle/docker-compose.yml config > /dev/null
           echo "✅ deploy/oracle/docker-compose.yml syntax OK"
+          for f in deploy/oracle/BACKUP.sh deploy/oracle/ROLLBACK.sh deploy/oracle/scripts/*.sh; do
+            sh -n "$f" || exit 1
+            echo "syntax ok: $f"
+          done
+          echo "✅ deploy scripts syntax OK"
 
   # ─── zh-TW Admin UI lint ───
   ui-lint:

@@ -59,13 +59,10 @@
 
 | 指標 | 來源 | 說明 |
 |------|------|------|
-| Vaultwarden HTTP /health | Vaultwarden 內建 | 200 = OK |
-| PostgreSQL pg_isready | postgres container | tcp 檢查 |
-| Redis ping | redis container | PONG |
-| Agent Broker /health | broker container | 200 = OK |
-| DB 連接數 | PostgreSQL pg_stat_activity | 警告 >80% max_connections |
-| Disk 使用率 | Docker volume | 警告 >80% |
-| 最近備份時間 | B2 manifest | 警告 >48h |
+| Vaultwarden HTTP /alive | 公開健康檢查 | 200 = OK |
+| SIGNUPS_ALLOWED | 主機 compose（只讀） | 必須為 false |
+| Disk 使用率 | e2-01 `/srv/edgar/vaultwarden/data` | 警告 >80% |
+| 最近備份時間 | e2-01 `/srv/edgar/backups/vaultwarden` 與 Contabo 離站副本 | 警告 >26h |
 
 ## Vaultwarden Admin API 對照
 

@@ -9,9 +9,14 @@
 #
 #   sudo B=/srv/edgar/backups/vaultwarden-predeploy-YYYYmmdd-HHMMSS sh deploy/oracle/ROLLBACK.sh
 #
-# Public DNS/tunnel rollback (only if removing the service entirely): delete the
-# vault.edgars.tools ingress rule from tunnel "Contabo" and the CNAME; the saved
-# pre-change tunnel config lives in the PR description / YouTrack EDG2-166.
+# Public DNS/tunnel rollback (only if removing the service entirely):
+#   1. Restore tunnel "Contabo" config from the pre-change snapshot (version 65,
+#      no vault.edgars.tools rule). The file has no tokens or credentials:
+#        docs/edgar/deployment/tunnel-contabo-before-20261206-v65.json
+#      Same file is attached on YouTrack EDG2-166.
+#   2. Delete the DNS CNAME vault.edgars.tools.
+#
+# Service rollback (this script) does not touch DNS or the tunnel.
 set -eu
 die() { printf '%s\n' "$1" >&2; exit 1; }
 D=${D:-/srv/edgar/vaultwarden}

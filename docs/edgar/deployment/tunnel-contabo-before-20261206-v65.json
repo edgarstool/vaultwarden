@@ -1,0 +1,135 @@
+{
+  "tunnel_id": "9bedec18-ee09-4b65-9083-75776cc993d9",
+  "version": 65,
+  "config": {
+    "ingress": [
+      {
+        "service": "http://127.0.0.1:9132",
+        "hostname": "edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:18334",
+        "hostname": "auth.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:18334",
+        "hostname": "auth-native.edgars.tools"
+      },
+      {
+        "path": "^/__ek(/.*)?$",
+        "service": "http://127.0.0.1:7979",
+        "hostname": "files.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:11000",
+        "hostname": "files.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:9339",
+        "hostname": "hermes-contabo.edgars.tools"
+      },
+      {
+        "service": "http://10.77.0.8:8644",
+        "hostname": "inbox-contabo.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:8788",
+        "hostname": "web-contabo.edgars.tools"
+      },
+      {
+        "path": "^/.well-known/oauth-protected-resource(/.*)?$",
+        "service": "http://127.0.0.1:3001",
+        "hostname": "honcho.edgars.tools"
+      },
+      {
+        "path": "^/mcp(/.*)?$",
+        "service": "http://127.0.0.1:3001",
+        "hostname": "honcho.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:8000",
+        "hostname": "honcho.edgars.tools"
+      },
+      {
+        "path": "^/mcp$",
+        "service": "http://127.0.0.1:18823",
+        "hostname": "edgarstool.edgars.tools"
+      },
+      {
+        "path": "^/health$",
+        "service": "http://127.0.0.1:8823",
+        "hostname": "edgarstool.edgars.tools"
+      },
+      {
+        "path": "^/\\.well-known/oauth-protected-resource(/.*)?$",
+        "service": "http://127.0.0.1:18823",
+        "hostname": "edgarstool.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:18110",
+        "hostname": "knowledge-api.edgars.tools"
+      },
+      {
+        "service": "http://localhost:9545",
+        "hostname": "line-contabo.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:28111",
+        "hostname": "youtrack.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:13001",
+        "hostname": "logto.edgars.tools"
+      },
+      {
+        "path": "/webhook",
+        "service": "http://127.0.0.1:8666",
+        "hostname": "hooks.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:3001",
+        "hostname": "mcp.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:8791",
+        "hostname": "b2-mcp.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:18801",
+        "hostname": "azure-mcp.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:3000",
+        "hostname": "owui.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:8443",
+        "hostname": "elevenlabs.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:18630",
+        "hostname": "welfare.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:9120",
+        "hostname": "webapp.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:61822",
+        "hostname": "kaptrue.edgars.tools"
+      },
+      {
+        "service": "http://127.0.0.1:8085",
+        "hostname": "infisical.edgars.tools"
+      },
+      {
+        "service": "http_status:404"
+      }
+    ],
+    "warp-routing": {
+      "enabled": false
+    }
+  },
+  "source": "cloudflare",
+  "created_at": "2026-11-30T09:32:36.702481Z"
+}

@@ -4,7 +4,7 @@ on:
   push:
     branches: [edgar/*]
   pull_request:
-    branches: [main]
+    branches: [main, edgar/*]
   schedule:
     - cron: '0 2 * * *'  # 每日凌晨 2 點
 
@@ -87,7 +87,10 @@ jobs:
         run: |
           docker compose -f deploy/oracle/docker-compose.yml config > /dev/null
           echo "✅ deploy/oracle/docker-compose.yml syntax OK"
-          sh -n deploy/oracle/BACKUP.sh deploy/oracle/ROLLBACK.sh deploy/oracle/scripts/*.sh
+          for f in deploy/oracle/BACKUP.sh deploy/oracle/ROLLBACK.sh deploy/oracle/scripts/*.sh; do
+            sh -n "$f" || exit 1
+            echo "syntax ok: $f"
+          done
           echo "✅ deploy scripts syntax OK"
 
   # ─── zh-TW Admin UI lint ───

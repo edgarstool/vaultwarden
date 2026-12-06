@@ -2,6 +2,8 @@
 Description=Daily EDGAR Vaultwarden offsite pull (04:15 Asia/Taipei)
 
 [Timer]
+# Timezone= 必須寫出來。systemd 259 不接受 OnCalendar=Asia/Taipei *-*-* ...（會 bad unit file setting）。
+Timezone=Asia/Taipei
 OnCalendar=*-*-* 04:15:00
 RandomizedDelaySec=120
 Persistent=true

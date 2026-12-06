@@ -22,17 +22,21 @@ sudo systemctl start edgar-vw-backup.service && sudo journalctl -u edgar-vw-back
 # Contabo
 sudo systemctl start edgar-vw-offsite.service && sudo journalctl -u edgar-vw-offsite -n 3 -o cat
 sudo /usr/local/sbin/edgar-vw-restore-test          # 手動還原演練（不碰正式服務）
-sh deploy/oracle/scripts/health-check.sh            # 任何機器：/alive、註冊是否關閉
+sh deploy/oracle/scripts/health-check.sh            # /alive；在 e2-01 上再只讀檢查 SIGNUPS_ALLOWED=false
 ```
 
 ## 升級（例：1.37.5 → 1.37.6）
 1. 看 release notes：https://github.com/dani-garcia/vaultwarden/releases
 2. `sudo sh deploy/oracle/BACKUP.sh`（記下輸出的 B）
 3. 改 compose 的 image tag → `docker compose pull && docker compose up -d` → `/alive` 200
-4. 有問題：`sudo B=<步驟 2 的目錄> sh deploy/oracle/ROLLBACK.sh`
+4. 有問題（B 必須是步驟 2 印出的目錄，不猜）：
+   `sudo B=/srv/edgar/backups/vaultwarden-predeploy-<時間戳> sh deploy/oracle/ROLLBACK.sh`
 
 ## 完全移除（回到部署前）
 1. e2-01：`docker compose down`（資料留在 `data/`）、`systemctl disable --now edgar-vw-backup.timer`
 2. Contabo：`systemctl disable --now edgar-vw-offsite.timer`
-3. Cloudflare：tunnel「Contabo」刪 `vault.edgars.tools` 那條 ingress（部署前版本 66→65 的設定存於 EDG2-166），刪 DNS CNAME `vault`
+3. Cloudflare：把 tunnel「Contabo」的 ingress 恢復成部署前版本 65（沒有 vault.edgars.tools 那條），再刪 DNS CNAME `vault`。
+   部署前快照（已確認不含 token 或憑證）：
+   - 倉儲：`docs/edgar/deployment/tunnel-contabo-before-20261206-v65.json`
+   - YouTrack 附件：https://edgars.youtrack.cloud/issue/EDG2-166
 4. Sentry：停用 2 個 monitor（免費額度各 1 個）

@@ -362,33 +362,43 @@ class ThemeEngine:
             return self.status()
 
     def rollback(self):
-        """Restore the most recent valid backup and mark the engine inactive.
+        """Restore the native baseline and mark the engine inactive.
 
-        Uses the backup referenced by the current state when it is still
-        valid, otherwise the newest backup directory. Raises ThemeEngineError
-        when no backup exists.
+        A non-null ``state['backup']`` is authoritative. A present but null
+        backup means the theme was activated on a system with no native
+        template files, so rollback removes the known targets instead of
+        falling back to a themed attempt backup. Newest-backup fallback is
+        used only when state is missing or has no backup key.
         """
         with self._locked():
             state = self._read_state()
+            if state is not None and state.get("active_theme") is None:
+                return self.status()
+
             backup_dir = None
-            if state is not None:
+            baseline_absent = False
+            if state is not None and "backup" in state:
                 candidate = state.get("backup")
-                if (
-                    isinstance(candidate, str)
-                    and candidate
-                    and _is_valid_backup(Path(candidate))
-                ):
+                if candidate is None:
+                    baseline_absent = True
+                elif isinstance(candidate, str) and candidate and _is_valid_backup(Path(candidate)):
                     backup_dir = Path(candidate)
-            if backup_dir is None:
+                else:
+                    raise ThemeEngineError(f"invalid backup reference in state: {candidate!r}")
+            else:
                 backup_dir = self._newest_backup_dir()
-            if backup_dir is None:
-                raise ThemeEngineError("no backup available to roll back to")
+                if backup_dir is None:
+                    raise ThemeEngineError("no backup available to roll back to")
+
             raw_entrypoints = state.get("entrypoints") if state is not None else None
             entrypoints_unknown = not isinstance(raw_entrypoints, dict)
             entrypoints = raw_entrypoints if isinstance(raw_entrypoints, dict) else {}
             for key, rel in _TARGETS.items():
-                source = backup_dir / rel
                 target = self.data_dir / rel
+                if baseline_absent:
+                    target.unlink(missing_ok=True)
+                    continue
+                source = backup_dir / rel
                 if source.is_file():
                     _atomic_copy(source, target)
                 elif entrypoints_unknown or key in entrypoints:
@@ -397,7 +407,7 @@ class ThemeEngine:
                     # deactivate(). If state is missing/legacy, conservatively
                     # remove every known target absent from the backup.
                     target.unlink(missing_ok=True)
-            self._write_inactive_state(state, str(backup_dir))
+            self._write_inactive_state(state, None if baseline_absent else str(backup_dir))
             return self.status()
 
     def status(self):

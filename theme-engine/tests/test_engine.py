@@ -324,6 +324,21 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(self.native_admin.read_text(encoding="utf-8"), "<!-- native admin -->")
         self.assertFalse((self.data_dir / "theme-engine" / "state.json").exists())
 
+    def test_rollback_with_null_baseline_removes_all_created_targets(self):
+        engine = self.engine()
+        self.native_scss.unlink()
+        self.native_admin.unlink()
+        engine.install(self.source)
+        engine.activate("demo")
+        state_path = self.data_dir / "theme-engine" / "state.json"
+        self.assertIsNone(json.loads(state_path.read_text(encoding="utf-8"))["backup"])
+
+        engine.rollback()
+
+        self.assertFalse(self.native_scss.exists())
+        self.assertFalse(self.native_admin.exists())
+        self.assertEqual(engine.status()["active_theme"], None)
+
     def test_rollback_without_state_removes_fresh_targets(self):
         engine = self.engine()
         self.native_admin.unlink()

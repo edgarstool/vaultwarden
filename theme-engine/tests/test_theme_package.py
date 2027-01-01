@@ -65,6 +65,7 @@ class MagicalGirlThemeTests(unittest.TestCase):
         admin = (THEME_DIR / "admin.base.hbs").read_text(encoding="utf-8")
         self.assertIn('a[routerlink="/signup"]', scss)
         self.assertIn(".alert-warning", admin)
+        self.assertIn(".bg-danger", admin)
         self.assertIn("color-mix", admin)
 
     def test_magical_girl_defaults_to_soft_dark_with_bright_baseline(self):

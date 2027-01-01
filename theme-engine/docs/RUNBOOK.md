@@ -24,7 +24,7 @@ docker compose -f /home/edgar/vaultwarden-theme-test/compose.yaml up -d
 docker compose -f /home/edgar/vaultwarden-theme-test/compose.yaml ps
 ```
 
-## 2. 執行單元測試（24 tests pass）
+## 2. 執行單元測試（25 tests pass）
 
 ```bash
 cd /home/edgar/workspace/edgar-vaultwarden

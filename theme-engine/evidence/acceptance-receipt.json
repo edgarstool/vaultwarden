@@ -13,12 +13,13 @@
   },
   "automated_tests": {
     "command": "PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v",
-    "passed": 24,
+    "passed": 25,
     "failed": 0
   },
   "review_fixes": {
     "rollback_removes_fresh_targets": "PASS",
     "rollback_without_state_removes_fresh_targets": "PASS",
+    "rollback_with_null_baseline_removes_all_created_targets": "PASS",
     "activate_restores_on_oserror": "PASS",
     "activate_restores_prior_active_state_on_oserror": "PASS",
     "activate_restores_on_keyboard_interrupt": "PASS",

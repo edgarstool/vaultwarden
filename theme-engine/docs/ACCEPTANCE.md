@@ -19,7 +19,7 @@
 
 | 項目 | 憑證 |
 | --- | --- |
-| 單元測試：24 passed、0 failed | `acceptance-receipt.json` → `automated_tests`（命令：`PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v`） |
+| 單元測試：25 passed、0 failed | `acceptance-receipt.json` → `automated_tests`（命令：`PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v`） |
 | Async review 修正：rollback 在正常／無 state 時皆移除 fresh target、activate 對 OSError／KeyboardInterrupt 完整還原含 prior active state、verify 拒絕 tampered theme path 並在 manifest OSError 時 fail-closed | `acceptance-receipt.json` → `review_fixes`；對應 `test_engine.py` 回歸測試 |
 | 隔離環境實瀏覽器：login／unlock、create、search、edit、reload 後 persistence、mobile、lock／unlock、theme marker | `acceptance-receipt.json` → `browser_acceptance`；`qa-receipt.json` → `checks`（皆為 true） |
 | Container 重新啟動持久性 | `acceptance-receipt.json` → `persistence`：`container_restart: PASS`；重啟後 `verify` 的 version／css／admin 皆為 true；CSS SHA-256 `836dc8ff8fcdacc77839eb2a688f9713ae874ad1b0a8373f0bb559f0a402413a`（459402 bytes） |

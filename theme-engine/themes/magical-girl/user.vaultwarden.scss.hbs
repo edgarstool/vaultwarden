@@ -1,0 +1,385 @@
+// ============================================================================
+// EDGAR Vault - Magical Girl (少女魔法) theme for Vaultwarden 1.38.0 /
+// web vault 2026.11.5. Tokens: W22-B "girl-magic" (CC0-1.0), see
+// design-system/w22-b. Rendered by the theme engine at activation time:
+// EDGAR_TOKEN keys come from tokens.json (W22-B nested schema, flattened to
+// dot keys) and EDGAR_ASSET names from assets/. No other templating is used.
+// No external scripts, fonts or images; no functional control is hidden;
+// selectors are semantic or the documented stable logo/nav selectors.
+// Decorative mascots: Edgar's Universe Hermes Pets PNGs (this theme only).
+// Derived-token conventions are documented in ASSET-SOURCES.md.
+// ============================================================================
+
+// Brand logos, from the W22-B SVG mark (explicit .svg name so the SVG is
+// selected even though a same-stem PNG sits next to it in assets/).
+$logo-default: url("{{EDGAR_ASSET:sparkle-mark.svg}}");
+$logo-admin: url("{{EDGAR_ASSET:sparkle-mark.svg}}");
+
+// ---------------------------------------------------------------------------
+// W22-B design tokens as CSS custom properties
+// ---------------------------------------------------------------------------
+:root {
+  --edgar-vault-theme: "{{EDGAR_TOKEN:theme-marker}}";
+
+  --edgar-color-bg: {{EDGAR_TOKEN:color.bg}};
+  --edgar-color-surface: {{EDGAR_TOKEN:color.surface}};
+  --edgar-color-surface-2: {{EDGAR_TOKEN:color.surface-2}};
+  --edgar-color-text: {{EDGAR_TOKEN:color.text}};
+  --edgar-color-text-muted: {{EDGAR_TOKEN:color.text-muted}};
+  --edgar-color-primary: {{EDGAR_TOKEN:color.primary}};
+  --edgar-color-primary-contrast: {{EDGAR_TOKEN:color.primary-contrast}};
+  --edgar-color-accent: {{EDGAR_TOKEN:color.accent}};
+  --edgar-color-success: {{EDGAR_TOKEN:color.success}};
+  --edgar-color-warning: {{EDGAR_TOKEN:color.warning}};
+  --edgar-color-danger: {{EDGAR_TOKEN:color.danger}};
+  --edgar-color-border: {{EDGAR_TOKEN:color.border}};
+  --edgar-color-focus-ring: {{EDGAR_TOKEN:color.focus-ring}};
+
+  --edgar-font-sans: {{EDGAR_TOKEN:font.family-sans}};
+  --edgar-font-display: {{EDGAR_TOKEN:font.family-display}};
+  --edgar-radius-sm: {{EDGAR_TOKEN:radius.sm}};
+  --edgar-radius-md: {{EDGAR_TOKEN:radius.md}};
+  --edgar-radius-lg: {{EDGAR_TOKEN:radius.lg}};
+  --edgar-radius-pill: {{EDGAR_TOKEN:radius.pill}};
+  --edgar-shadow-sm: {{EDGAR_TOKEN:shadow.sm}};
+  --edgar-shadow-md: {{EDGAR_TOKEN:shadow.md}};
+  --edgar-shadow-lg: {{EDGAR_TOKEN:shadow.lg}};
+  --edgar-shadow-glow: {{EDGAR_TOKEN:shadow.glow}};
+  --edgar-motion-fast: {{EDGAR_TOKEN:motion.duration-fast}};
+  --edgar-motion-base: {{EDGAR_TOKEN:motion.duration-base}};
+  --edgar-motion-slow: {{EDGAR_TOKEN:motion.duration-slow}};
+  --edgar-motion-ease: {{EDGAR_TOKEN:motion.ease-standard}};
+  --edgar-motion-lift: {{EDGAR_TOKEN:motion.lift}};
+
+  // Derived dark-mode tokens (mix formulas documented in ASSET-SOURCES.md).
+  --edgar-color-bg-dark: {{EDGAR_TOKEN:color.bg-dark}};
+  --edgar-color-surface-dark: {{EDGAR_TOKEN:color.surface-dark}};
+  --edgar-color-surface-2-dark: {{EDGAR_TOKEN:color.surface-2-dark}};
+  --edgar-color-text-dark: {{EDGAR_TOKEN:color.text-dark}};
+  --edgar-color-text-muted-dark: {{EDGAR_TOKEN:color.text-muted-dark}};
+  --edgar-color-border-dark: {{EDGAR_TOKEN:color.border-dark}};
+
+  // Semantic aliases, remapped for dark mode below.
+  --edgar-bg: var(--edgar-color-bg);
+  --edgar-surface: var(--edgar-color-surface);
+  --edgar-surface-2: var(--edgar-color-surface-2);
+  --edgar-text: var(--edgar-color-text);
+  --edgar-text-muted: var(--edgar-color-text-muted);
+  --edgar-border: var(--edgar-color-border);
+
+  // Web Vault semantic variables (stable upstream names). Text colors are
+  // space-separated RGB tuples, hence the derived -rgb tokens.
+  --color-bg-primary: {{EDGAR_TOKEN:color.surface}};
+  --color-bg-secondary: {{EDGAR_TOKEN:color.bg}};
+  --color-bg-tertiary: {{EDGAR_TOKEN:color.surface-2}};
+  --color-bg-brand: {{EDGAR_TOKEN:color.primary}};
+  --color-bg-brand-strong: {{EDGAR_TOKEN:color.primary}};
+  --color-bg-brand-soft: {{EDGAR_TOKEN:color.surface-2}};
+  --color-text-main: {{EDGAR_TOKEN:color.text-rgb}};
+  --color-text-muted: {{EDGAR_TOKEN:color.text-muted-rgb}};
+  --color-text-contrast: {{EDGAR_TOKEN:color.primary-contrast-rgb}};
+  --color-border-brand: {{EDGAR_TOKEN:color.primary}};
+  --color-border-focus: {{EDGAR_TOKEN:color.focus-ring}};
+  --color-illustration-stroke: {{EDGAR_TOKEN:color.accent}};
+}
+
+// ---------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--edgar-color-text-muted) var(--edgar-surface-2);
+}
+
+body {
+  background: var(--edgar-bg);
+  color: var(--edgar-text);
+  font-family: var(--edgar-font-sans);
+  line-height: {{EDGAR_TOKEN:font.line-height-base}};
+}
+
+body.layout_frontend {
+  background-color: var(--edgar-bg) !important;
+}
+
+a {
+  color: var(--edgar-color-primary);
+  text-decoration-color: var(--edgar-border);
+}
+a:hover {
+  color: var(--edgar-color-accent);
+}
+
+::selection {
+  background: var(--edgar-color-accent);
+  color: var(--edgar-color-primary-contrast);
+}
+
+// Brand mark in place of the default logos. These are the stable selectors
+// documented for the login/loading screen and dashboard nav.
+app-root img.new-logo-themed {
+  content: $logo-default !important;
+}
+auth-anon-layout bit-landing-header bit-svg > svg,
+bit-nav-logo bit-svg > svg {
+  display: none !important;
+}
+auth-anon-layout bit-landing-header bit-svg::before {
+  content: "" !important;
+  display: block !important;
+  width: 200px !important;
+  height: 42px !important;
+  background: $logo-default no-repeat left center !important;
+  background-size: contain !important;
+}
+bit-nav-logo bit-svg::before {
+  content: "" !important;
+  display: block !important;
+  width: 100% !important;
+  height: 42px !important;
+  background: $logo-default no-repeat center left !important;
+  background-size: auto 42px !important;
+}
+
+// ---------------------------------------------------------------------------
+// Navigation
+// ---------------------------------------------------------------------------
+nav {
+  background: var(--edgar-surface-2);
+  border-right: 3px solid var(--edgar-border);
+}
+nav a {
+  color: var(--edgar-text);
+  border-radius: var(--edgar-radius-sm);
+  transition: background var(--edgar-motion-fast) var(--edgar-motion-ease);
+}
+nav a:hover,
+nav a.active {
+  background: var(--edgar-surface);
+  color: var(--edgar-color-primary);
+}
+
+// ---------------------------------------------------------------------------
+// Buttons - only the primary/submit variants are styled, never a generic
+// button selector (mobile fix: avoids breaking icon/secondary buttons).
+// ---------------------------------------------------------------------------
+button[bitbuttontype="primary"],
+input[type="submit"],
+input[type="button"] {
+  background: var(--edgar-color-primary);
+  color: var(--edgar-color-primary-contrast);
+  border: 2px solid transparent;
+  border-radius: var(--edgar-radius-md);
+  box-shadow: var(--edgar-shadow-md);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: transform var(--edgar-motion-base) var(--edgar-motion-ease),
+    background var(--edgar-motion-base) var(--edgar-motion-ease);
+}
+button[bitbuttontype="primary"]:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background: var(--edgar-color-accent);
+  transform: var(--edgar-motion-lift);
+}
+button[bitbuttontype="primary"]:disabled,
+input[type="submit"]:disabled,
+input[type="button"]:disabled {
+  background: var(--edgar-surface-2);
+  color: var(--edgar-text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+// ---------------------------------------------------------------------------
+// Inputs and login forms (semantic selectors cover the login screen without
+// depending on deep, version-specific class paths)
+// ---------------------------------------------------------------------------
+input,
+select,
+textarea {
+  background: var(--edgar-surface);
+  color: var(--edgar-text);
+  border: 2px solid var(--edgar-border);
+  border-radius: var(--edgar-radius-sm);
+  padding: 8px 12px;
+  transition: border-color var(--edgar-motion-fast) var(--edgar-motion-ease);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--edgar-color-primary);
+  outline: none;
+}
+input[type="email"],
+input[type="password"] {
+  border-color: var(--edgar-color-accent);
+}
+form {
+  background: var(--edgar-surface);
+  border: 1px solid var(--edgar-border);
+  border-radius: var(--edgar-radius-lg);
+  box-shadow: var(--edgar-shadow-md);
+  padding: 24px;
+}
+
+// ---------------------------------------------------------------------------
+// Cards and panels
+// ---------------------------------------------------------------------------
+.card,
+.panel {
+  background: var(--edgar-surface);
+  border: 1px solid var(--edgar-border);
+  border-radius: var(--edgar-radius-lg);
+  box-shadow: var(--edgar-shadow-md);
+}
+.card h1,
+.card h2,
+.card h3 {
+  color: var(--edgar-color-primary);
+  font-family: var(--edgar-font-display);
+  border-bottom: 2px solid var(--edgar-color-accent);
+}
+
+// ---------------------------------------------------------------------------
+// Focus states (W22-B rule: 3px ring in the focus-ring color, glow optional)
+// ---------------------------------------------------------------------------
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--edgar-color-focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--edgar-shadow-glow);
+}
+
+// ---------------------------------------------------------------------------
+// Scrollbars
+// ---------------------------------------------------------------------------
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--edgar-surface-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--edgar-color-text-muted);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--edgar-color-primary);
+}
+
+// ---------------------------------------------------------------------------
+// Decorative mascots (Edgar's Universe Hermes Pets avatar pack, this theme
+// only). pointer-events: none, so they never block functional controls, and
+// they are hidden entirely on small screens.
+// ---------------------------------------------------------------------------
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 12px;
+  width: 88px;
+  height: 88px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  left: 12px;
+  background-image: url("{{EDGAR_ASSET:edgar-star-guardian.png}}");
+}
+body::after {
+  right: 12px;
+  background-image: url("{{EDGAR_ASSET:edgar-data-cat.png}}");
+}
+
+// ---------------------------------------------------------------------------
+// Dark mode: OS preference and the web vault's explicit theme_dark class.
+// Surfaces derive from W22-B tokens via the derived -dark tokens (no separate
+// palette); text/background pairs keep WCAG AA contrast.
+// ---------------------------------------------------------------------------
+@media (prefers-color-scheme: dark) {
+  :root {
+    --edgar-bg: var(--edgar-color-bg-dark);
+    --edgar-surface: var(--edgar-color-surface-dark);
+    --edgar-surface-2: var(--edgar-color-surface-2-dark);
+    --edgar-text: var(--edgar-color-text-dark);
+    --edgar-text-muted: var(--edgar-color-text-muted-dark);
+    --edgar-border: var(--edgar-color-border-dark);
+    --color-bg-primary: var(--edgar-color-surface-dark);
+    --color-bg-secondary: var(--edgar-color-bg-dark);
+    --color-bg-tertiary: var(--edgar-color-surface-2-dark);
+    --color-text-main: {{EDGAR_TOKEN:color.text-dark-rgb}};
+    --color-text-muted: {{EDGAR_TOKEN:color.text-muted-dark-rgb}};
+    --color-border-brand: var(--edgar-color-border-dark);
+  }
+}
+
+body.theme_dark {
+  --edgar-bg: var(--edgar-color-bg-dark);
+  --edgar-surface: var(--edgar-color-surface-dark);
+  --edgar-surface-2: var(--edgar-color-surface-2-dark);
+  --edgar-text: var(--edgar-color-text-dark);
+  --edgar-text-muted: var(--edgar-color-text-muted-dark);
+  --edgar-border: var(--edgar-color-border-dark);
+  --color-bg-primary: var(--edgar-color-surface-dark);
+  --color-bg-secondary: var(--edgar-color-bg-dark);
+  --color-bg-tertiary: var(--edgar-color-surface-2-dark);
+  --color-text-main: {{EDGAR_TOKEN:color.text-dark-rgb}};
+  --color-text-muted: {{EDGAR_TOKEN:color.text-muted-dark-rgb}};
+  --color-border-brand: var(--edgar-color-border-dark);
+  background: var(--edgar-bg);
+  color: var(--edgar-text);
+}
+
+// ---------------------------------------------------------------------------
+// Mobile layout
+// ---------------------------------------------------------------------------
+@media (max-width: 768px) {
+  body::before,
+  body::after {
+    display: none;
+  }
+  nav {
+    border-right: none;
+    border-bottom: 3px solid var(--edgar-border);
+  }
+  form {
+    padding: 16px;
+  }
+  button[bitbuttontype="primary"],
+  input[type="submit"],
+  input[type="button"] {
+    padding: 12px 18px; // larger tap targets
+  }
+  .card,
+  .panel {
+    border-radius: var(--edgar-radius-md);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Reduced motion (W22-B rule: disable transform/transition effects)
+// ---------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  button[bitbuttontype="primary"]:hover,
+  input[type="submit"]:hover,
+  input[type="button"]:hover {
+    transform: none !important;
+  }
+}

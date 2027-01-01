@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDGAR Vault Design Tokens — 四主題預覽</title>
+<style>
+:root {
+  --page-bg: #17181c; --page-text: #f2f2f4; --page-muted: #9a9aa4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page-bg); color: var(--page-text);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif; line-height: 1.6;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 10; display: flex; gap: 12px; align-items: center;
+  padding: 12px 20px; background: rgba(23,24,28,0.92); backdrop-filter: blur(6px);
+  border-bottom: 1px solid #2a2b31;
+}
+.topbar h1 { font-size: 1rem; margin: 0 16px 0 0; }
+.navlink { padding: 4px 12px; border-radius: 999px; text-decoration: none; font-size: 0.85rem; }
+section { max-width: 1080px; margin: 0 auto; padding: 40px 20px 56px; }
+.sec-head { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
+.sec-head img { border-radius: 12px; }
+h2 { margin: 0; font-size: 1.6rem; }
+.zh { color: var(--page-muted); font-weight: 400; }
+.mood { margin: 2px 0 0; color: var(--page-muted); }
+h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
+     color: var(--page-muted); margin: 28px 0 10px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.swatch { background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: 10px; padding: 8px 10px; color: var(--color-text); font-size: 0.75rem; }
+.chip { display: block; height: 34px; border-radius: 6px; margin-bottom: 6px;
+  border: 1px solid rgba(0,0,0,0.15); }
+.swatch small { color: var(--color-text-muted); display: block; }
+.type-row, .demo-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.card { background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border); padding: 16px; flex: 1 1 220px; min-height: 90px; }
+.tag { display: block; font-size: 0.7rem; color: var(--color-text-muted);
+  font-family: var(--font-mono); margin-bottom: 6px; }
+.display { font-family: var(--font-display); font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-letter-spacing); font-size: 1.6rem; margin: 0;
+  color: var(--color-primary); }
+.type-body p { margin: 0; }
+.type-mono code { font-family: var(--font-mono); color: var(--color-accent); }
+.r-sm { border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+.r-md { border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+.r-lg { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+button {
+  font-family: var(--font-sans); font-size: 0.95rem; cursor: pointer;
+  border: none; padding: 12px 22px;
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard),
+              box-shadow var(--motion-duration-base) var(--motion-ease-standard);
+}
+button:hover { transform: var(--motion-lift); }
+button:focus-visible { outline: none; box-shadow: var(--shadow-glow), 0 0 0 3px var(--color-focus-ring); }
+.btn-primary { background: var(--color-primary); color: var(--color-primary-contrast);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+.btn-accent { background: var(--color-accent); color: var(--color-primary-contrast);
+  border-radius: var(--radius-md); }
+.btn-pill { background: var(--color-surface-2); color: var(--color-primary);
+  border-radius: var(--radius-pill); border: 1px solid var(--color-border); }
+.lift-demo { flex: 0 0 140px; display: grid; place-items: center; gap: 6px;
+  background: var(--color-surface-2); border-radius: var(--radius-md); padding: 10px; }
+.dot { width: 34px; height: 34px; border-radius: 50%; background: var(--color-primary);
+  transition: transform var(--motion-duration-slow) var(--motion-ease-spring); }
+.lift-demo:hover .dot { transform: var(--motion-lift) rotate(12deg); }
+@media (prefers-reduced-motion: reduce) {
+  button, .dot { transition: none; }
+  button:hover, .lift-demo:hover .dot { transform: none; }
+}
+footer { max-width: 1080px; margin: 0 auto; padding: 0 20px 48px;
+  color: var(--page-muted); font-size: 0.8rem; }
+</style>
+<style>
+/* ===== theme token blocks (generated from tokens/*.json) ===== */
+.theme-girl-magic {
+  --color-bg: #FFF5FA;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #FDEBF4;
+  --color-text: #4A2140;
+  --color-text-muted: #8A5F84;
+  --color-primary: #C2417E;
+  --color-primary-contrast: #FFFFFF;
+  --color-accent: #8E5BD9;
+  --color-success: #227A55;
+  --color-warning: #9A6A08;
+  --color-danger: #C22F4A;
+  --color-border: #F2CFE2;
+  --color-focus-ring: #8E5BD9;
+  --font-family-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-family-display: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+  --font-family-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-display-weight: 700;
+  --font-display-letter-spacing: 0.01em;
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.6;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(194, 65, 126, 0.10);
+  --shadow-md: 0 4px 14px rgba(194, 65, 126, 0.16);
+  --shadow-lg: 0 12px 32px rgba(142, 91, 217, 0.20);
+  --shadow-glow: 0 0 0 4px rgba(194, 65, 126, 0.14);
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 220ms;
+  --motion-duration-slow: 420ms;
+  --motion-ease-standard: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-lift: translateY(-2px) scale(1.02);
+}
+
+.theme-star-neon {
+  --color-bg: #0B0E1A;
+  --color-surface: #141A2E;
+  --color-surface-2: #1D2540;
+  --color-text: #E8EDFF;
+  --color-text-muted: #93A0CB;
+  --color-primary: #33E1FF;
+  --color-primary-contrast: #06121B;
+  --color-accent: #FF4FD8;
+  --color-success: #3DF2A6;
+  --color-warning: #FFD166;
+  --color-danger: #FF5C7A;
+  --color-border: #2B3558;
+  --color-focus-ring: #33E1FF;
+  --font-family-sans: "Bahnschrift", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-family-display: "Bahnschrift", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-family-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-display-weight: 700;
+  --font-display-letter-spacing: 0.08em;
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.6;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 14px rgba(51, 225, 255, 0.45), 0 0 40px rgba(255, 79, 216, 0.18);
+  --motion-duration-fast: 100ms;
+  --motion-duration-base: 180ms;
+  --motion-duration-slow: 360ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --motion-lift: translateY(-2px);
+}
+
+.theme-winter-tale {
+  --color-bg: #F2F7FB;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E7F0F8;
+  --color-text: #1E3A55;
+  --color-text-muted: #54748F;
+  --color-primary: #33699B;
+  --color-primary-contrast: #FFFFFF;
+  --color-accent: #2E739F;
+  --color-success: #3D7D5D;
+  --color-warning: #9C6B18;
+  --color-danger: #B03A2E;
+  --color-border: #CFE0ED;
+  --color-focus-ring: #33699B;
+  --font-family-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-family-display: Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-family-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-display-weight: 400;
+  --font-display-letter-spacing: 0.02em;
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.6;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(30, 58, 85, 0.10);
+  --shadow-md: 0 5px 16px rgba(30, 58, 85, 0.14);
+  --shadow-lg: 0 12px 30px rgba(30, 58, 85, 0.18);
+  --shadow-glow: 0 0 0 4px rgba(111, 168, 204, 0.25);
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 480ms;
+  --motion-ease-standard: cubic-bezier(0.45, 0, 0.55, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --motion-lift: translateY(-1px);
+}
+
+.theme-forest-sprite {
+  --color-bg: #F4F7F0;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E8EFE2;
+  --color-text: #26331F;
+  --color-text-muted: #64745B;
+  --color-primary: #3F6D33;
+  --color-primary-contrast: #FFFFFF;
+  --color-accent: #8F5527;
+  --color-success: #3F6D33;
+  --color-warning: #8F6410;
+  --color-danger: #A93B2A;
+  --color-border: #D3DEC9;
+  --color-focus-ring: #3F6D33;
+  --font-family-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-family-display: Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-family-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-display-weight: 600;
+  --font-display-letter-spacing: 0em;
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.6;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 20px;
+  --shadow-sm: 0 1px 3px rgba(38, 51, 31, 0.12);
+  --shadow-md: 0 5px 14px rgba(38, 51, 31, 0.16);
+  --shadow-lg: 0 12px 28px rgba(63, 109, 51, 0.22);
+  --shadow-glow: 0 0 0 4px rgba(181, 113, 63, 0.18);
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 260ms;
+  --motion-duration-slow: 500ms;
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --motion-lift: translateY(-2px);
+}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <h1>EDGAR Vault Design Tokens</h1>
+  <a href="#girl-magic" class="theme-girl-magic navlink">Girl Magic</a>
+<a href="#star-neon" class="theme-star-neon navlink">Star Neon</a>
+<a href="#winter-tale" class="theme-winter-tale navlink">Winter Tale</a>
+<a href="#forest-sprite" class="theme-forest-sprite navlink">Forest Sprite</a>
+  <span style="margin-left:auto;font-size:0.75rem;color:var(--page-muted)">離線預覽 · 無外部請求 · CC0-1.0</span>
+</nav>
+
+<section class="theme-girl-magic" id="girl-magic">
+  <header class="sec-head">
+    <img src="assets/girl-magic/sparkle-mark.svg" alt="Girl Magic mark" width="56" height="56">
+    <div>
+      <h2>Girl Magic <span class="zh">／ 少女魔法</span></h2>
+      <p class="mood">柔和粉紫、糖果光暈、溫柔魔法感</p>
+    </div>
+  </header>
+
+  <h3>色彩 tokens</h3>
+  <div class="swatches"><div class="swatch"><span class="chip" style="background:#FFF5FA"></span><code>--color-bg</code><small>#FFF5FA</small></div>
+<div class="swatch"><span class="chip" style="background:#FFFFFF"></span><code>--color-surface</code><small>#FFFFFF</small></div>
+<div class="swatch"><span class="chip" style="background:#FDEBF4"></span><code>--color-surface-2</code><small>#FDEBF4</small></div>
+<div class="swatch"><span class="chip" style="background:#4A2140"></span><code>--color-text</code><small>#4A2140</small></div>
+<div class="swatch"><span class="chip" style="background:#8A5F84"></span><code>--color-text-muted</code><small>#8A5F84</small></div>
+<div class="swatch"><span class="chip" style="background:#C2417E"></span><code>--color-primary</code><small>#C2417E</small></div>
+<div class="swatch"><span class="chip" style="background:#FFFFFF"></span><code>--color-primary-contrast</code><small>#FFFFFF</small></div>
+<div class="swatch"><span class="chip" style="background:#8E5BD9"></span><code>--color-accent</code><small>#8E5BD9</small></div>
+<div class="swatch"><span class="chip" style="background:#227A55"></span><code>--color-success</code><small>#227A55</small></div>
+<div class="swatch"><span class="chip" style="background:#9A6A08"></span><code>--color-warning</code><small>#9A6A08</small></div>
+<div class="swatch"><span class="chip" style="background:#C22F4A"></span><code>--color-danger</code><small>#C22F4A</small></div>
+<div class="swatch"><span class="chip" style="background:#F2CFE2"></span><code>--color-border</code><small>#F2CFE2</small></div>
+<div class="swatch"><span class="chip" style="background:#8E5BD9"></span><code>--color-focus-ring</code><small>#8E5BD9</small></div></div>
+
+  <h3>字體排印</h3>
+  <div class="type-row">
+    <div class="card type-display"><span class="tag">--font-display</span>
+      <p class="display">Vault 安全無虞 Aa 123</p></div>
+    <div class="card type-body"><span class="tag">--font-sans / body</span>
+      <p>密碼庫條目已同步。The quick brown fox jumps over the lazy dog 0123456789。</p></div>
+    <div class="card type-mono"><span class="tag">--font-mono</span>
+      <p><code>edgar vault — v1.38.0 ✓</code></p></div>
+  </div>
+
+  <h3>圓角 × 陰影 × 按鈕 × 動態</h3>
+  <div class="demo-row">
+    <div class="card r-sm sh-sm"><span class="tag">radius-sm · shadow-sm</span></div>
+    <div class="card r-md sh-md"><span class="tag">radius-md · shadow-md</span></div>
+    <div class="card r-lg sh-lg"><span class="tag">radius-lg · shadow-lg</span></div>
+    <button class="btn-primary">主要動作</button>
+    <button class="btn-accent">強調</button>
+    <button class="btn-pill">膠囊按鈕</button>
+    <div class="lift-demo"><div class="dot"></div><span class="tag">hover 位移（--motion-lift）</span></div>
+  </div>
+</section>
+
+<section class="theme-star-neon" id="star-neon">
+  <header class="sec-head">
+    <img src="assets/star-neon/neon-constellation.svg" alt="Star Neon mark" width="56" height="56">
+    <div>
+      <h2>Star Neon <span class="zh">／ 星際霓虹</span></h2>
+      <p class="mood">深空底色、霓虹青與洋紅、玻璃質感光暈</p>
+    </div>
+  </header>
+
+  <h3>色彩 tokens</h3>
+  <div class="swatches"><div class="swatch"><span class="chip" style="background:#0B0E1A"></span><code>--color-bg</code><small>#0B0E1A</small></div>
+<div class="swatch"><span class="chip" style="background:#141A2E"></span><code>--color-surface</code><small>#141A2E</small></div>
+<div class="swatch"><span class="chip" style="background:#1D2540"></span><code>--color-surface-2</code><small>#1D2540</small></div>
+<div class="swatch"><span class="chip" style="background:#E8EDFF"></span><code>--color-text</code><small>#E8EDFF</small></div>
+<div class="swatch"><span class="chip" style="background:#93A0CB"></span><code>--color-text-muted</code><small>#93A0CB</small></div>
+<div class="swatch"><span class="chip" style="background:#33E1FF"></span><code>--color-primary</code><small>#33E1FF</small></div>
+<div class="swatch"><span class="chip" style="background:#06121B"></span><code>--color-primary-contrast</code><small>#06121B</small></div>
+<div class="swatch"><span class="chip" style="background:#FF4FD8"></span><code>--color-accent</code><small>#FF4FD8</small></div>
+<div class="swatch"><span class="chip" style="background:#3DF2A6"></span><code>--color-success</code><small>#3DF2A6</small></div>
+<div class="swatch"><span class="chip" style="background:#FFD166"></span><code>--color-warning</code><small>#FFD166</small></div>
+<div class="swatch"><span class="chip" style="background:#FF5C7A"></span><code>--color-danger</code><small>#FF5C7A</small></div>
+<div class="swatch"><span class="chip" style="background:#2B3558"></span><code>--color-border</code><small>#2B3558</small></div>
+<div class="swatch"><span class="chip" style="background:#33E1FF"></span><code>--color-focus-ring</code><small>#33E1FF</small></div></div>
+
+  <h3>字體排印</h3>
+  <div class="type-row">
+    <div class="card type-display"><span class="tag">--font-display</span>
+      <p class="display">Vault 安全無虞 Aa 123</p></div>
+    <div class="card type-body"><span class="tag">--font-sans / body</span>
+      <p>密碼庫條目已同步。The quick brown fox jumps over the lazy dog 0123456789。</p></div>
+    <div class="card type-mono"><span class="tag">--font-mono</span>
+      <p><code>edgar vault — v1.38.0 ✓</code></p></div>
+  </div>
+
+  <h3>圓角 × 陰影 × 按鈕 × 動態</h3>
+  <div class="demo-row">
+    <div class="card r-sm sh-sm"><span class="tag">radius-sm · shadow-sm</span></div>
+    <div class="card r-md sh-md"><span class="tag">radius-md · shadow-md</span></div>
+    <div class="card r-lg sh-lg"><span class="tag">radius-lg · shadow-lg</span></div>
+    <button class="btn-primary">主要動作</button>
+    <button class="btn-accent">強調</button>
+    <button class="btn-pill">膠囊按鈕</button>
+    <div class="lift-demo"><div class="dot"></div><span class="tag">hover 位移（--motion-lift）</span></div>
+  </div>
+</section>
+
+<section class="theme-winter-tale" id="winter-tale">
+  <header class="sec-head">
+    <img src="assets/winter-tale/frost-snowflake.svg" alt="Winter Tale mark" width="56" height="56">
+    <div>
+      <h2>Winter Tale <span class="zh">／ 冬季童話</span></h2>
+      <p class="mood">冰藍雪白、銀色細節、安靜清透</p>
+    </div>
+  </header>
+
+  <h3>色彩 tokens</h3>
+  <div class="swatches"><div class="swatch"><span class="chip" style="background:#F2F7FB"></span><code>--color-bg</code><small>#F2F7FB</small></div>
+<div class="swatch"><span class="chip" style="background:#FFFFFF"></span><code>--color-surface</code><small>#FFFFFF</small></div>
+<div class="swatch"><span class="chip" style="background:#E7F0F8"></span><code>--color-surface-2</code><small>#E7F0F8</small></div>
+<div class="swatch"><span class="chip" style="background:#1E3A55"></span><code>--color-text</code><small>#1E3A55</small></div>
+<div class="swatch"><span class="chip" style="background:#54748F"></span><code>--color-text-muted</code><small>#54748F</small></div>
+<div class="swatch"><span class="chip" style="background:#33699B"></span><code>--color-primary</code><small>#33699B</small></div>
+<div class="swatch"><span class="chip" style="background:#FFFFFF"></span><code>--color-primary-contrast</code><small>#FFFFFF</small></div>
+<div class="swatch"><span class="chip" style="background:#2E739F"></span><code>--color-accent</code><small>#2E739F</small></div>
+<div class="swatch"><span class="chip" style="background:#3D7D5D"></span><code>--color-success</code><small>#3D7D5D</small></div>
+<div class="swatch"><span class="chip" style="background:#9C6B18"></span><code>--color-warning</code><small>#9C6B18</small></div>
+<div class="swatch"><span class="chip" style="background:#B03A2E"></span><code>--color-danger</code><small>#B03A2E</small></div>
+<div class="swatch"><span class="chip" style="background:#CFE0ED"></span><code>--color-border</code><small>#CFE0ED</small></div>
+<div class="swatch"><span class="chip" style="background:#33699B"></span><code>--color-focus-ring</code><small>#33699B</small></div></div>
+
+  <h3>字體排印</h3>
+  <div class="type-row">
+    <div class="card type-display"><span class="tag">--font-display</span>
+      <p class="display">Vault 安全無虞 Aa 123</p></div>
+    <div class="card type-body"><span class="tag">--font-sans / body</span>
+      <p>密碼庫條目已同步。The quick brown fox jumps over the lazy dog 0123456789。</p></div>
+    <div class="card type-mono"><span class="tag">--font-mono</span>
+      <p><code>edgar vault — v1.38.0 ✓</code></p></div>
+  </div>
+
+  <h3>圓角 × 陰影 × 按鈕 × 動態</h3>
+  <div class="demo-row">
+    <div class="card r-sm sh-sm"><span class="tag">radius-sm · shadow-sm</span></div>
+    <div class="card r-md sh-md"><span class="tag">radius-md · shadow-md</span></div>
+    <div class="card r-lg sh-lg"><span class="tag">radius-lg · shadow-lg</span></div>
+    <button class="btn-primary">主要動作</button>
+    <button class="btn-accent">強調</button>
+    <button class="btn-pill">膠囊按鈕</button>
+    <div class="lift-demo"><div class="dot"></div><span class="tag">hover 位移（--motion-lift）</span></div>
+  </div>
+</section>
+
+<section class="theme-forest-sprite" id="forest-sprite">
+  <header class="sec-head">
+    <img src="assets/forest-sprite/leaf-sprite.svg" alt="Forest Sprite mark" width="56" height="56">
+    <div>
+      <h2>Forest Sprite <span class="zh">／ 森林精靈</span></h2>
+      <p class="mood">苔蘚綠、大地暖褐、葉隙光斑</p>
+    </div>
+  </header>
+
+  <h3>色彩 tokens</h3>
+  <div class="swatches"><div class="swatch"><span class="chip" style="background:#F4F7F0"></span><code>--color-bg</code><small>#F4F7F0</small></div>
+<div class="swatch"><span class="chip" style="background:#FFFFFF"></span><code>--color-surface</code><small>#FFFFFF</small></div>
+<div class="swatch"><span class="chip" style="background:#E8EFE2"></span><code>--color-surface-2</code><small>#E8EFE2</small></div>
+<div class="swatch"><span class="chip" style="background:#26331F"></span><code>--color-text</code><small>#26331F</small></div>
+<div class="swatch"><span class="chip" style="background:#64745B"></span><code>--color-text-muted</code><small>#64745B</small></div>
+<div class="swatch"><span class="chip" style="background:#3F6D33"></span><code>--color-primary</code><small>#3F6D33</small></div>
+<div class="swatch"><span class="chip" style="background:#FFFFFF"></span><code>--color-primary-contrast</code><small>#FFFFFF</small></div>
+<div class="swatch"><span class="chip" style="background:#8F5527"></span><code>--color-accent</code><small>#8F5527</small></div>
+<div class="swatch"><span class="chip" style="background:#3F6D33"></span><code>--color-success</code><small>#3F6D33</small></div>
+<div class="swatch"><span class="chip" style="background:#8F6410"></span><code>--color-warning</code><small>#8F6410</small></div>
+<div class="swatch"><span class="chip" style="background:#A93B2A"></span><code>--color-danger</code><small>#A93B2A</small></div>
+<div class="swatch"><span class="chip" style="background:#D3DEC9"></span><code>--color-border</code><small>#D3DEC9</small></div>
+<div class="swatch"><span class="chip" style="background:#3F6D33"></span><code>--color-focus-ring</code><small>#3F6D33</small></div></div>
+
+  <h3>字體排印</h3>
+  <div class="type-row">
+    <div class="card type-display"><span class="tag">--font-display</span>
+      <p class="display">Vault 安全無虞 Aa 123</p></div>
+    <div class="card type-body"><span class="tag">--font-sans / body</span>
+      <p>密碼庫條目已同步。The quick brown fox jumps over the lazy dog 0123456789。</p></div>
+    <div class="card type-mono"><span class="tag">--font-mono</span>
+      <p><code>edgar vault — v1.38.0 ✓</code></p></div>
+  </div>
+
+  <h3>圓角 × 陰影 × 按鈕 × 動態</h3>
+  <div class="demo-row">
+    <div class="card r-sm sh-sm"><span class="tag">radius-sm · shadow-sm</span></div>
+    <div class="card r-md sh-md"><span class="tag">radius-md · shadow-md</span></div>
+    <div class="card r-lg sh-lg"><span class="tag">radius-lg · shadow-lg</span></div>
+    <button class="btn-primary">主要動作</button>
+    <button class="btn-accent">強調</button>
+    <button class="btn-pill">膠囊按鈕</button>
+    <div class="lift-demo"><div class="dot"></div><span class="tag">hover 位移（--motion-lift）</span></div>
+  </div>
+</section>
+<footer>
+  全部樣式由 tokens/*.json 產生（tools/build_preview.py）；無障礙量測見 spec.md。
+  預設字體皆為系統字體堆疊，離線可完整顯示。互動示範：hover 卡片與按鈕、Tab 聚焦按鈕。
+</footer>
+</body>
+</html>

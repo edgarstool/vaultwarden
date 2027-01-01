@@ -1,0 +1,50 @@
+/* EDGAR Vault design tokens — Star Neon (星際霓虹)
+   mood: 深空底色、霓虹青與洋紅、玻璃質感光暈
+   Original work for W22-B, CC0-1.0. System font stacks only (offline-safe).
+   Usage: apply the .edgar-star-neon class (or copy the variables) to any container. */
+
+.edgar-star-neon {
+  --color-bg: #0B0E1A;
+  --color-surface: #141A2E;
+  --color-surface-2: #1D2540;
+  --color-text: #E8EDFF;
+  --color-text-muted: #93A0CB;
+  --color-primary: #33E1FF;
+  --color-primary-contrast: #06121B;
+  --color-accent: #FF4FD8;
+  --color-success: #3DF2A6;
+  --color-warning: #FFD166;
+  --color-danger: #FF5C7A;
+  --color-border: #2B3558;
+  --color-focus-ring: #33E1FF;
+  --font-family-sans: "Bahnschrift", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-family-display: "Bahnschrift", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-family-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-display-weight: 700;
+  --font-display-letter-spacing: 0.08em;
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.6;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 14px rgba(51, 225, 255, 0.45), 0 0 40px rgba(255, 79, 216, 0.18);
+  --motion-duration-fast: 100ms;
+  --motion-duration-base: 180ms;
+  --motion-duration-slow: 360ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --motion-lift: translateY(-2px);
+}

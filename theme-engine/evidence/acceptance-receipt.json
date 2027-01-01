@@ -1,0 +1,90 @@
+{
+  "task": "W21 EDGAR Vault Theme Engine v1.0",
+  "observed_at": "2027-01-02 Asia/Taipei",
+  "status": "PASS_ISOLATED_FORMAL_DEPLOYMENT_BLOCKED",
+  "environment": {
+    "isolated_url": "http://127.0.0.1:18880",
+    "isolated_https_url": "https://127.0.0.1:18443",
+    "vaultwarden": "1.38.0",
+    "web_vault": "2026.11.5",
+    "container": "vw-theme-test",
+    "compose": "/home/edgar/vaultwarden-theme-test/compose.yaml",
+    "data": "/home/edgar/vaultwarden-theme-test/data"
+  },
+  "automated_tests": {
+    "command": "PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v",
+    "passed": 15,
+    "failed": 0
+  },
+  "browser_acceptance": {
+    "account": "synthetic",
+    "login_unlock": true,
+    "create": true,
+    "search": true,
+    "edit": true,
+    "persist_after_reload": true,
+    "mobile_no_horizontal_overflow": true,
+    "lock_unlock": true,
+    "theme_marker": true,
+    "console_errors_excluding_test_proxy_websocket": []
+  },
+  "theme_switch_acceptance": {
+    "magical-girl": {"version": true, "css": true, "admin": true},
+    "star-neon": {"version": true, "css": true, "admin": true},
+    "winter-tale": {"version": true, "css": true, "admin": true},
+    "forest-sprite": {"version": true, "css": true, "admin": true}
+  },
+  "persistence": {
+    "container_restart": "PASS",
+    "verify_after_restart": {
+      "version": true,
+      "css": true,
+      "admin": true
+    },
+    "css_sha256_after_restart": "c74163e17bd36c1c46e35c6b2be240ac3e47be24013b2b6e7333c2cf833942e4",
+    "css_bytes_after_restart": 458946
+  },
+  "rollback": {
+    "deactivate": "PASS",
+    "restored_css_sha256": "6d678491cb94cc4c1c42e8c9e21feb428ff95bf243c984a29e168a186fb90e00",
+    "baseline_css_sha256": "6d678491cb94cc4c1c42e8c9e21feb428ff95bf243c984a29e168a186fb90e00",
+    "exact_match": true
+  },
+  "w22_integration": {
+    "A_compatibility": "PASS",
+    "B_design_system": "PASS",
+    "D_upstream_watch": "PASS",
+    "C_qa_harness": "BLOCKED_REFERENCE_ONLY",
+    "documentation": "docs/W22-INTEGRATION.md",
+    "watch_dry_run_bytes": 18317,
+    "watch_dry_run_exit": 0,
+    "cron_registered": false,
+    "cron_note": "Daily 09:00 Asia/Taipei schedule card could not be delivered for approval; nothing was saved and the request was not retried."
+  },
+  "screenshots": [
+    "evidence/native-login-desktop.png",
+    "evidence/native-vault-mobile.png",
+    "evidence/magical-girl-login-desktop.png",
+    "evidence/magical-girl-login-mobile.png",
+    "evidence/magical-girl-login-dark.png",
+    "evidence/magical-girl-vault-desktop.png",
+    "evidence/magical-girl-vault-after-crud-desktop.png",
+    "evidence/magical-girl-vault-mobile.png",
+    "evidence/magical-girl-admin-desktop.png",
+    "evidence/star-neon-login-desktop.png",
+    "evidence/winter-tale-login-desktop.png",
+    "evidence/forest-sprite-login-desktop.png"
+  ],
+  "limitations": [
+    "Physical iPhone verification not performed; mobile evidence uses Chromium 390x844 viewport.",
+    "The local TLS reverse proxy used for HTTPS does not proxy WebSocket; SignalR notification console errors were excluded from the browser receipt.",
+    "The mobile filter drawer layout matches the native Vaultwarden A/B capture; no theme-induced horizontal overflow was observed.",
+    "Admin theming uses a full admin/base.hbs override pinned to Vaultwarden 1.38.0 and is higher-coupling than the Web Vault SCSS entrypoint.",
+    "W22-C QA harness remains blocked and is not counted as a passing acceptance source."
+  ],
+  "formal_deployment": {
+    "status": "BLOCKED",
+    "reason": "Production Vaultwarden does not set RELOAD_TEMPLATES and the user prohibited interrupting the production vault. Activation requires a template/CSS reload; no non-disruptive hot-reload path was verified.",
+    "next_action": "Deploy only during an approved maintenance window or after a verified non-disruptive reload mechanism exists."
+  }
+}

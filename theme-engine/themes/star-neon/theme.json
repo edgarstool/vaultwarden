@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "star-neon",
+  "name": "星際霓虹",
+  "version": "1.0.0",
+  "compatibility": {
+    "vaultwarden": "=1.38.0",
+    "web_vault": "=2026.11.5"
+  },
+  "entrypoints": {
+    "user_scss": "user.vaultwarden.scss.hbs",
+    "admin_template": "admin.base.hbs"
+  },
+  "markers": {
+    "css": "--edgar-vault-theme: \"star-neon-1.0.0\";",
+    "admin": "--edgar-vault-theme:\"star-neon-1.0.0\";"
+  }
+}

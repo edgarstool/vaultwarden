@@ -13,7 +13,7 @@ EDGAR Vault Theme Engine v1.0 是 EDGAR Vault 的主題引擎，負責把主題�
 ## 快速開始（Quick Start）
 
 ```bash
-# 單元測試（15 tests pass）
+# 單元測試（22 tests pass）
 PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v
 
 # 安裝主題

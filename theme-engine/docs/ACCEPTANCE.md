@@ -19,7 +19,8 @@
 
 | 項目 | 憑證 |
 | --- | --- |
-| 單元測試：15 passed、0 failed | `acceptance-receipt.json` → `automated_tests`（命令：`PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v`） |
+| 單元測試：22 passed、0 failed | `acceptance-receipt.json` → `automated_tests`（命令：`PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v`） |
+| Async review 修正：rollback 在正常／無 state 時皆移除 fresh target、activate 對 OSError／KeyboardInterrupt 完整還原含 prior active state、verify 拒絕 tampered theme path 並在 manifest OSError 時 fail-closed | `acceptance-receipt.json` → `review_fixes`；對應 `test_engine.py` 回歸測試 |
 | 隔離環境實瀏覽器：login／unlock、create、search、edit、reload 後 persistence、mobile、lock／unlock、theme marker | `acceptance-receipt.json` → `browser_acceptance`；`qa-receipt.json` → `checks`（皆為 true） |
 | Container 重新啟動持久性 | `acceptance-receipt.json` → `persistence`：`container_restart: PASS`；重啟後 `verify` 的 version／css／admin 皆為 true；CSS SHA-256 `c74163e17bd36c1c46e35c6b2be240ac3e47be24013b2b6e7333c2cf833942e4`（458946 bytes） |
 | 四套主題切換 | `acceptance-receipt.json` → `theme_switch_acceptance`：magical-girl／star-neon／winter-tale／forest-sprite 的 version／css／admin 皆為 true |

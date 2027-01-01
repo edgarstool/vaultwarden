@@ -288,5 +288,167 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(engine.status()["active_theme"], None)
 
 
+    def test_rollback_removes_fresh_targets_absent_from_baseline(self):
+        engine = self.engine()
+        self.native_admin.unlink()
+        engine.install(self.source)
+        engine.activate("demo")
+
+        engine.rollback()
+
+        self.assertEqual(self.native_scss.read_text(encoding="utf-8"), "/* native scss */")
+        self.assertFalse(self.native_admin.exists())
+        self.assertEqual(engine.status()["active_theme"], None)
+
+    def test_activate_oserror_restores_exact_pre_attempt_state(self):
+        from unittest.mock import patch
+        import edgar_vault_theme.engine as engine_module
+
+        engine = self.engine()
+        engine.install(self.source)
+        original_write = engine_module._atomic_write_text
+        calls = 0
+
+        def flaky_write(path, text):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("simulated disk full")
+            return original_write(path, text)
+
+        with patch.object(engine_module, "_atomic_write_text", side_effect=flaky_write):
+            with self.assertRaises(OSError):
+                engine.activate("demo")
+
+        self.assertEqual(self.native_scss.read_text(encoding="utf-8"), "/* native scss */")
+        self.assertEqual(self.native_admin.read_text(encoding="utf-8"), "<!-- native admin -->")
+        self.assertFalse((self.data_dir / "theme-engine" / "state.json").exists())
+
+    def test_rollback_without_state_removes_fresh_targets(self):
+        engine = self.engine()
+        self.native_admin.unlink()
+        engine.install(self.source)
+        engine.activate("demo")
+        (self.data_dir / "theme-engine" / "state.json").unlink()
+
+        engine.rollback()
+
+        self.assertEqual(self.native_scss.read_text(encoding="utf-8"), "/* native scss */")
+        self.assertFalse(self.native_admin.exists())
+
+    def test_activate_keyboard_interrupt_restores_pre_attempt_state(self):
+        from unittest.mock import patch
+        import edgar_vault_theme.engine as engine_module
+
+        engine = self.engine()
+        engine.install(self.source)
+        original_write = engine_module._atomic_write_text
+        calls = 0
+
+        def flaky_write(path, text):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise KeyboardInterrupt
+            return original_write(path, text)
+
+        with patch.object(engine_module, "_atomic_write_text", side_effect=flaky_write):
+            with self.assertRaises(KeyboardInterrupt):
+                engine.activate("demo")
+
+        self.assertEqual(self.native_scss.read_text(encoding="utf-8"), "/* native scss */")
+        self.assertEqual(self.native_admin.read_text(encoding="utf-8"), "<!-- native admin -->")
+        self.assertFalse((self.data_dir / "theme-engine" / "state.json").exists())
+
+    def test_activate_oserror_restores_prior_active_state(self):
+        import shutil
+        from unittest.mock import patch
+        import edgar_vault_theme.engine as engine_module
+
+        engine = self.engine()
+        engine.install(self.source)
+        engine.activate("demo")
+        state_path = self.data_dir / "theme-engine" / "state.json"
+        prior_state = state_path.read_bytes()
+        prior_scss = self.native_scss.read_bytes()
+        prior_admin = self.native_admin.read_bytes()
+
+        second = self.root / "source2"
+        shutil.copytree(self.source, second)
+        manifest_path = second / "theme.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["id"] = "demo2"
+        manifest["name"] = "Demo Two"
+        manifest["version"] = "2.0.0"
+        manifest["markers"]["css"] = '--edgar-vault-theme: "demo2-2.0.0";'
+        manifest["markers"]["admin"] = '--edgar-vault-theme:"demo2-2.0.0";'
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        (second / "user.vaultwarden.scss.hbs").write_text(':root { --edgar-vault-theme: "demo2-2.0.0"; }', encoding="utf-8")
+        (second / "admin.base.hbs").write_text('<html><body>demo2</body></html>', encoding="utf-8")
+        engine.install(second)
+        self.css_body = ""
+        self.admin_body = ""
+
+        original_write = engine_module._atomic_write_text
+        calls = 0
+
+        def flaky_write(path, text):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("simulated disk full")
+            return original_write(path, text)
+
+        with patch.object(engine_module, "_atomic_write_text", side_effect=flaky_write):
+            with self.assertRaises(OSError):
+                engine.activate("demo2")
+
+        self.assertEqual(state_path.read_bytes(), prior_state)
+        self.assertEqual(self.native_scss.read_bytes(), prior_scss)
+        self.assertEqual(self.native_admin.read_bytes(), prior_admin)
+
+    def test_verify_returns_failure_on_manifest_oserror(self):
+        from unittest.mock import patch
+
+        engine = self.engine()
+        engine.install(self.source)
+        engine.activate("demo")
+
+        with patch("edgar_vault_theme.engine.load_manifest", side_effect=OSError("simulated unreadable manifest")):
+            result = engine.verify()
+
+        self.assertFalse(result["ok"])
+        self.assertIn("simulated unreadable manifest", result["details"]["reason"])
+
+    def test_verify_rejects_tampered_active_theme_path(self):
+        engine = self.engine()
+        engine.install(self.source)
+        engine.activate("demo")
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "user.vaultwarden.scss.hbs").write_text(':root { --edgar-vault-theme: "outside"; }', encoding="utf-8")
+        (outside / "theme.json").write_text(
+            json.dumps({
+                "schema_version": 1,
+                "id": "outside",
+                "name": "Outside",
+                "version": "1.0.0",
+                "compatibility": {"vaultwarden": "=1.38.0"},
+                "entrypoints": {"user_scss": "user.vaultwarden.scss.hbs"},
+                "markers": {"css": '--edgar-vault-theme: "outside";'},
+            }),
+            encoding="utf-8",
+        )
+        state_path = self.data_dir / "theme-engine" / "state.json"
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        state["active_theme"] = "../outside"
+        state_path.write_text(json.dumps(state), encoding="utf-8")
+
+        result = engine.verify()
+
+        self.assertFalse(result["ok"])
+        self.assertIn("invalid theme_id", result["details"]["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()

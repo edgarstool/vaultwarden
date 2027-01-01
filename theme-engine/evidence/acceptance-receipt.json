@@ -13,8 +13,17 @@
   },
   "automated_tests": {
     "command": "PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v",
-    "passed": 15,
+    "passed": 22,
     "failed": 0
+  },
+  "review_fixes": {
+    "rollback_removes_fresh_targets": "PASS",
+    "rollback_without_state_removes_fresh_targets": "PASS",
+    "activate_restores_on_oserror": "PASS",
+    "activate_restores_prior_active_state_on_oserror": "PASS",
+    "activate_restores_on_keyboard_interrupt": "PASS",
+    "verify_rejects_tampered_active_theme": "PASS",
+    "verify_returns_failure_on_manifest_oserror": "PASS"
   },
   "browser_acceptance": {
     "account": "synthetic",

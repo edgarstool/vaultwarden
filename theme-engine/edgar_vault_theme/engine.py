@@ -229,9 +229,9 @@ class ThemeEngine:
         Targets the new theme omits but a previous theme managed are restored
         from the native baseline, or removed when no baseline file exists.
 
-        Returns the state dict written to state.json. Raises VerificationError
-        (after restoring the exact pre-attempt files and prior state) if
-        post-activation verification against the server fails.
+        Returns the state dict written to state.json. If post-activation
+        verification or any write fails, restores the exact pre-attempt files
+        and prior state before re-raising the original exception.
         """
         with self._locked():
             theme_root = self._resolve_theme_root(theme_id)
@@ -326,8 +326,11 @@ class ThemeEngine:
                 self._verify(
                     manifest, admin_active="admin_template" in manifest.entrypoints
                 )
-            except VerificationError:
-                # Restore the exact pre-attempt live files and prior state.
+            except BaseException:
+                # Restore the exact pre-attempt live files and prior state for
+                # verification failures, I/O failures and interrupts alike. A
+                # partially written theme must never remain live with stale
+                # state; always re-raise the original exception.
                 for key in sorted(affected):
                     target = self.data_dir / _TARGETS[key]
                     attempt_file = attempt_files.get(target)
@@ -380,10 +383,20 @@ class ThemeEngine:
                 backup_dir = self._newest_backup_dir()
             if backup_dir is None:
                 raise ThemeEngineError("no backup available to roll back to")
-            for rel in _TARGETS.values():
+            raw_entrypoints = state.get("entrypoints") if state is not None else None
+            entrypoints_unknown = not isinstance(raw_entrypoints, dict)
+            entrypoints = raw_entrypoints if isinstance(raw_entrypoints, dict) else {}
+            for key, rel in _TARGETS.items():
                 source = backup_dir / rel
+                target = self.data_dir / rel
                 if source.is_file():
-                    _atomic_copy(source, self.data_dir / rel)
+                    _atomic_copy(source, target)
+                elif entrypoints_unknown or key in entrypoints:
+                    # This target was created by the theme and was absent from
+                    # the native baseline; rollback must remove it just like
+                    # deactivate(). If state is missing/legacy, conservatively
+                    # remove every known target absent from the backup.
+                    target.unlink(missing_ok=True)
             self._write_inactive_state(state, str(backup_dir))
             return self.status()
 
@@ -417,8 +430,13 @@ class ThemeEngine:
             details["reason"] = "no active theme"
             return {"ok": False, "checks": checks, "details": details}
         try:
-            manifest = load_manifest(self.themes_root / theme_id)
-        except ValueError as exc:
+            theme_root = self._resolve_theme_root(theme_id)
+            manifest = load_manifest(theme_root)
+            if manifest.id != theme_id:
+                raise ThemeEngineError(
+                    f"active theme_id {theme_id!r} does not match manifest id {manifest.id!r}"
+                )
+        except (ThemeEngineError, ValueError, OSError) as exc:
             details["reason"] = f"active theme {theme_id!r} unavailable: {exc}"
             return {"ok": False, "checks": checks, "details": details}
         if self.base_url is None:

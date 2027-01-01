@@ -1,0 +1,30 @@
+item,vaultwarden_1_38_0_target,vaultwarden_1_37_5_baseline,latest_stable_at_research,claim_status,evidence_source
+version_status,latest stable released 2026-12-20,previous stable released 2026-11-01,identical to 1.38.0 (GitHub /releases/latest at 2027-01-01T21:02Z),verified,https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0; https://api.github.com/repos/dani-garcia/vaultwarden/releases/latest
+tag_commit,d9c15a57f626348db121e48341e2a4c6b56b5547,see src-1.37.5 clone,= 1.38.0,verified,git log of tag 1.38.0; GitHub API
+native_scss_entry,EXISTS: GET /css/vaultwarden.css rendered+compiled in-process,EXISTS same route,= 1.38.0,verified,src/api/web.rs:82 + src/config.rs:1965-1966 (1.38.0); src/api/web.rs:82 (1.37.5)
+scss_compiler,sasso-core 0.22.3 (pure Rust in-process),grass_compiler 0.13.4 (pure Rust in-process),= 1.38.0,verified,Cargo.toml:260 (1.38.0); Cargo.toml:257 (1.37.5); src/api/web.rs:121-134 / 118-133
+scss_user_override_entry,scss/user.vaultwarden.scss.hbs via TEMPLATES_FOLDER,same,= 1.38.0,verified,src/config.rs:1966; src/static/templates/scss/vaultwarden.scss.hbs:221-223
+external_sass_node_dependency,none at runtime,none at runtime,= 1.38.0,verified,sasso-core/grass are Rust crates compiled into binary
+bundled_web_vault_version,v2026.11.5,v2026.10.1,= 1.38.0,verified,release notes 1.38.0 + 1.37.5; docker/Dockerfile.debian:30
+web_vault_docker_pin,docker.io/vaultwarden/web-vault@sha256:a13b0237bd87c1bc141f4e6e13d9edd9cd228dc055fb3ffc6fd2bfaad15ebbd7,v2026.10.1 image,= 1.38.0,verified,docker/Dockerfile.debian:30; docker/Dockerfile.alpine:30
+web_vault_builder,dani-garcia/bw_web_builds v2026.11.5 (2026-12-19) sha256 fe02e89015cc97632db06f9f785c189dc421f021f4cbfc9749ef0162ca52c99d,v2026.10.1,= 1.38.0,verified,https://github.com/dani-garcia/bw_web_builds/releases
+web_vault_self_build,make full (node+npm) or make container-extract (docker/podman); WEB_VAULT_FOLDER env,documented on bw_web_builds README + wiki Building-binary,= 1.38.0,verified,https://raw.githubusercontent.com/dani-garcia/bw_web_builds/master/README.md; .env.template:44-46
+upstream_clients_commit_behind_web_vault,unknown (bw_web_builds release page does not disclose),unknown,unknown,unknown,not disclosed in official release page
+csp_default_strictness,default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors self + 3 browser store extension IDs,same mechanism (older code positions),= 1.38.0,verified,src/util.rs:95-131 (1.38.0)
+csp_image_policy,default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; object-src 'none [missing closing quote],n/a (same code present),= 1.38.0,verified,src/util.rs:80-82 (1.38.0); fixed on main in PR #8145
+csp_connector_html_exception,no CSP + no X-Frame-Options for *-connector.html (WebAuthn/Duo popups),same,= 1.38.0,verified,src/util.rs:70-75
+csp_config_knobs,ALLOWED_IFRAME_ANCESTORS + ALLOWED_CONNECT_SRC + generated icon service CSP,same,= 1.38.0,verified,src/config.rs:847,850,1533-1544; .env.template iframe note
+api_client_min_version,V2 accounts cannot login from clients < 2026.10.1 (desktop >= 2026.10.2),n/a (V2 did not exist),= 1.38.0,verified,1.38.0 release notes upgrade notes; .env.template pm-27278-v2-password-registration note
+server_required_for_clients,1.38.0 required for clients 2026.12.0+,2026.7.1+ needs 1.37.5 for 2FA toggle; 2026.9.0+ for emergency access takeover,= 1.38.0,verified,1.38.0 and 1.37.5 release notes
+official_client_compatibility_statement,compatible with official Bitwarden clients (wiki),same,same,verified,https://github.com/dani-garcia/vaultwarden/wiki (Home)
+api_alignment_changes,v2 registration/rotation,passkey login,Send email verification,Send controls policy 21,Autotype policy 23,status-code alignment PRs,n/a,= 1.38.0,verified,PRs #7765 #7766 #7968 #7363 #7519 #7994 #7970 #8001 #8066 #8075 #8025 #8030
+sdk_compat_testing,Bitwarden SDK live e2e tests run against Vaultwarden (PR #7953),n/a,= 1.38.0,verified,PR #7953
+client_e2e_tested_in_this_research,no (production instances out of scope),no,no,not_tested,task constraint
+v2_encryption,supported + default for new accounts; account upgrade one-way,V1 only,= 1.38.0,verified,1.38.0 release notes; .env.template flag note 'a v2 account stays v2'
+enforce_single_org_reset_pw_default,true (flipped to match Bitwarden),false,= 1.38.0,verified,.env.template:550 (1.38.0); .env.template:509 (1.37.5)
+new_db_migrations_1_38,11 per backend: device_trusted_encryption (from 1.37.4 line),sends_emails,default_user_collection,cipher_data_longtext,user_crypto_v2,custom_role_permissions,reset_user_key_id,v2_upgrade_token,custom_role_manage_reset_password,webauthn_credentials,event_send_uuid,mysql_column_types,organization_key_id,starting point,= 1.38.0,verified,diff of migrations/{mysql,postgresql,sqlite} between tags
+cockroachdb_migrations_dir,removed,existed (single migration file),removed,verified,directory diff 1.37.5 vs 1.38.0; no code references in either tree (grep)
+supported_db_engines,sqlite / mysql / mariadb / postgres via DATABASE_URL,same,= 1.38.0,verified,.env.template:57-63
+security_fixes,GHSA-mjm7-vhfm-hjp7 (Medium 6.8 admin panel role changes) + GHSA-9f85-5g8x-mrr8 (Medium 5.7 account recovery enrollment),affected (fixed only in 1.38.0),= 1.38.0,verified,1.38.0 release notes; advisory pages return 404 (private, pending CVE)
+notable_main_ahead_fixes,BEGIN IMMEDIATE for SQLite (#8143), IPv6 /64 rate limit (#8156), password-protected Send enforcement (#8144), image CSP quote (#8145), healthcheck IPv6 (#8136),~21 commits ahead of 1.38.0,verified,GitHub compare 1.38.0...main (2027-01-01)
+rollback_feasibility,possible only with pre-upgrade DB backup and zero V2-encryption upgrades; no official downgrade migrations,rollback target,= 1.38.0,inferred,migration dirs have no downgrade scripts; V2 one-way per official flag note

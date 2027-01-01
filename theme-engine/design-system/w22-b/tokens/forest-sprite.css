@@ -1,0 +1,50 @@
+/* EDGAR Vault design tokens — Forest Sprite (森林精靈)
+   mood: 苔蘚綠、大地暖褐、葉隙光斑
+   Original work for W22-B, CC0-1.0. System font stacks only (offline-safe).
+   Usage: apply the .edgar-forest-sprite class (or copy the variables) to any container. */
+
+.edgar-forest-sprite {
+  --color-bg: #F4F7F0;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E8EFE2;
+  --color-text: #26331F;
+  --color-text-muted: #64745B;
+  --color-primary: #3F6D33;
+  --color-primary-contrast: #FFFFFF;
+  --color-accent: #8F5527;
+  --color-success: #3F6D33;
+  --color-warning: #8F6410;
+  --color-danger: #A93B2A;
+  --color-border: #D3DEC9;
+  --color-focus-ring: #3F6D33;
+  --font-family-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-family-display: Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-family-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-display-weight: 600;
+  --font-display-letter-spacing: 0em;
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.6;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 20px;
+  --shadow-sm: 0 1px 3px rgba(38, 51, 31, 0.12);
+  --shadow-md: 0 5px 14px rgba(38, 51, 31, 0.16);
+  --shadow-lg: 0 12px 28px rgba(63, 109, 51, 0.22);
+  --shadow-glow: 0 0 0 4px rgba(181, 113, 63, 0.18);
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 260ms;
+  --motion-duration-slow: 500ms;
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --motion-lift: translateY(-2px);
+}

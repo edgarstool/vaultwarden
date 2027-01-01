@@ -1,0 +1,25 @@
+{
+  "account": "synthetic",
+  "itemName": "EDGAR QA Login 1798844645774",
+  "checks": {
+    "login_unlock": true,
+    "create": true,
+    "search": true,
+    "edit": true,
+    "persist_after_reload": true,
+    "mobile_no_horizontal_overflow": true,
+    "lock_unlock": true,
+    "theme_marker": true,
+    "console_errors": []
+  },
+  "screenshots": [
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/magical-girl-login-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/magical-girl-vault-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/magical-girl-vault-after-crud-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/magical-girl-vault-mobile.png"
+  ],
+  "harness_limitations": [
+    "Local TLS reverse proxy used for HTTPS does not proxy WebSocket; SignalR notification console errors were excluded.",
+    "Physical iPhone verification not performed; mobile evidence uses Chromium 390x844 viewport."
+  ]
+}

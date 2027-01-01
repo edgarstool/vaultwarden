@@ -101,8 +101,9 @@
     "W22-C QA harness remains blocked and is not counted as a passing acceptance source."
   ],
   "formal_deployment": {
-    "status": "APPROVED_PENDING",
-    "reason": "User approved the dark soft sample with explicit approval. Production deployment may proceed with a short approved restart; no password data, encryption, authentication, or core permissions may change.",
-    "next_action": "Record production preflight and backup, apply magical-girl 1.1.0, restart once, verify, and rollback immediately on failure."
+    "status": "DEPLOYED_PASS",
+    "reason": "User explicitly approved the dark soft sample. Production e2-01 now runs magical-girl 1.1.0 with healthy container, public CSS/admin markers, Cloudflare cache refreshed, and rollback verified on a production-data copy.",
+    "next_action": "Monitor production; rollback immediately on any functional regression.",
+    "receipt": "evidence/production-deployment-receipt.json"
   }
 }

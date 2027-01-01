@@ -1,10 +1,11 @@
 # ACCEPTANCE — EDGAR Vault Theme Engine v1.0（W21）
 
-驗收時間：`2027-01-02 Asia/Taipei`。整體狀態：**`PASS_ISOLATED_FORMAL_DEPLOYMENT_APPROVED_PENDING`**——隔離環境與暗色柔和樣本已通過，使用者已明確核准正式部署，待執行production preflight／備份／短暫重啟／驗證。
+驗收時間：`2027-01-02 Asia/Taipei`。整體狀態：**`PASS_ISOLATED_FORMAL_DEPLOYMENT_DEPLOYED_PASS`**——隔離環境、暗色柔和樣本與正式部署均已通過；正式站為 `magical-girl 1.1.0`。
 
 ## 憑證文件（Evidence）
 
 - [evidence/acceptance-receipt.json](../evidence/acceptance-receipt.json) — 主驗收憑證（環境、自動測試、瀏覽器驗收、持久性、rollback、限制、正式部署狀態）
+- [evidence/production-deployment-receipt.json](../evidence/production-deployment-receipt.json) — 正式部署 receipt（前後 hash、重啟、cache purge、rollback、session impact）
 - [evidence/qa-receipt.json](../evidence/qa-receipt.json) — 瀏覽器 QA 憑證（checks、screenshots、harness_limitations）
 - 截圖（位於 `evidence/`）：
   - `native-login-desktop.png`、`native-vault-mobile.png`（native 基線 A/B 對照）
@@ -34,11 +35,11 @@
 | HTTPS／即時通知 | HTTPS 隔離環境可運作 | 本地測試 TLS reverse proxy **不代理 WebSocket**；SignalR 通知的 console error 已從瀏覽器憑證排除，並記錄於 `qa-receipt.json` 的 `harness_limitations` |
 | Admin theming | `magical-girl-admin-desktop.png` 顯示 admin 主題生效 | 採用完整 `admin/base.hbs` 覆蓋（full override），pin 在 `1.38.0`，耦合度高於 Web Vault SCSS entrypoint |
 
-### APPROVED / PENDING
+### DEPLOYED / PASS
 
-| 項目 | 目前狀態 | 下一步 |
+| 項目 | 目前狀態 | 證據 |
 | --- | --- | --- |
-| 正式部署（production `e2-01`） | 使用者已看過 `magical-girl 1.1.0` 暗色柔和樣本並明確核准；正式環境尚未套用 | 記錄部署前版本／CSS hash／容器狀態與原生備份，套用主題後短暫重啟一次，立即驗證；失敗立即 rollback |
+| 正式部署（production `e2-01`） | `magical-girl 1.1.0` 已套用；container healthy；公開 CSS／Admin marker 正確；Cloudflare cache 已刷新 | `evidence/production-deployment-receipt.json`；正式登入與 Admin 登入截圖 |
 
 ### UNVERIFIED
 

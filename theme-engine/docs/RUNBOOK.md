@@ -1,6 +1,6 @@
 # RUNBOOK — EDGAR Vault Theme Engine v1.0
 
-本手冊涵蓋隔離環境（lab）的標準操作流程，以及正式部署的 preflight。**正式部署目前為 BLOCKED**，見最後一節。
+本手冊涵蓋隔離環境（lab）的標準操作流程，以及正式部署的 preflight。**正式部署已 DEPLOYED / PASS**，receipt 見 `evidence/production-deployment-receipt.json`。
 
 ## 隔離環境資訊（Isolated Lab）
 
@@ -97,7 +97,7 @@ curl -fsS http://127.0.0.1:18880/css/vaultwarden.css | sha256sum
 
 ## 7. 正式部署 Preflight（Production：e2-01）
 
-> **目前狀態：BLOCKED。** 正式環境為 `e2-01` 上的 `edgar-vaultwarden 1.38.0`，data 位於 `/srv/edgar/vaultwarden/data`，**未設定 `RELOAD_TEMPLATES`**；啟用主題需要 template／CSS reload，但尚未驗證任何不中斷服務的 hot-reload 路徑，且使用者禁止中斷正式 vault。除非存在已驗證的 non-disruptive reload 機制，或有核准的維護時段（approved maintenance window），preflight 必須停止。
+> **目前狀態：DEPLOYED / PASS。** 正式環境 `e2-01` 的 `edgar-vaultwarden 1.38.0` 已套用 `magical-girl 1.1.0`。本次部署取得使用者明確核准，並在兩個短暫維護時段內重啟；公開 CSS／Admin marker、container health、Cloudflare cache 與 production-copy rollback 皆已驗證。完整證據見 `evidence/production-deployment-receipt.json`。下方 preflight 保留給未來版本更新。
 
 Preflight 檢查清單（任一條件不滿足就 **STOP**）：
 

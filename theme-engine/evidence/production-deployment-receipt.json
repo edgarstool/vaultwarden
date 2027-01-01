@@ -1,0 +1,75 @@
+{
+  "task": "W21 EDGAR Vault production theme deployment",
+  "status": "PASS",
+  "approved_by_user": "這不錯",
+  "deployed_at": "2027-01-02 07:34 Asia/Taipei",
+  "final_verified_at": "2027-01-02 07:39 Asia/Taipei",
+  "production_url": "https://vault.edgars.tools",
+  "host": "e2-01",
+  "container": "edgar-vaultwarden",
+  "container_id": "1ca47acd4afad1c13ee763fe8b09e835c1b7fbd37aba6a27c5aed107fb07b1d0",
+  "vaultwarden_version": "1.38.0",
+  "web_vault_version": "2026.11.5",
+  "theme": {
+    "id": "magical-girl",
+    "name": "少女魔法・暗色柔和",
+    "version": "1.1.0",
+    "source_commit": "8f80e85c7083bce7d46ce7d03f884bfd3c010213",
+    "theme_commit": "f30f8395116bfa1b855ad2a91e5bb4c7ff6718a3"
+  },
+  "pre_deploy": {
+    "css_sha256": "52f1473eb8bffdba9ce5d25d20ee8960f750c5e10ecc158cb2a8f51828c56816",
+    "css_bytes": 1147,
+    "templates": "absent",
+    "theme_engine_state": "absent",
+    "container_health": "healthy",
+    "restart_count": 0,
+    "backup_path": "/srv/edgar/vaultwarden/backups/theme-engine-pre-deploy-20270101T233323Z"
+  },
+  "deployment_actions": [
+    "Installed Theme Engine and five theme packages under /srv/edgar/vaultwarden/theme-engine.",
+    "Activated magical-girl 1.1.0 through the native template entrypoints.",
+    "Restarted edgar-vaultwarden twice within the approved maintenance window; second restart loaded the final low-glare admin template.",
+    "Purged only https://vault.edgars.tools/css/vaultwarden.css and https://vault.edgars.tools/admin from Cloudflare cache."
+  ],
+  "restart_windows": [
+    {"start": "2027-01-02T07:34:04+08:00", "healthy": "2027-01-02T07:34:17+08:00", "healthy_after_seconds": 5},
+    {"start": "2027-01-02T07:37:46+08:00", "healthy": "2027-01-02T07:37:59+08:00", "healthy_after_seconds": 6}
+  ],
+  "post_deploy": {
+    "css_sha256": "5c97ea10d3c34a9606e3cd6030a735d0dd9e4bd635826c1667a60a313c219958",
+    "css_bytes": 459236,
+    "css_marker": "magical-girl-1.1.0",
+    "admin_marker": "magical-girl-1.1.0",
+    "cloudflare_cache_status": "HIT",
+    "container_health": "healthy",
+    "origin_engine_verify": {"version": true, "css": true, "admin": true},
+    "public_login_screenshot": "evidence/prod-magical-girl-login-desktop.png",
+    "public_admin_screenshot": "evidence/prod-magical-girl-admin-login.png"
+  },
+  "rollback": {
+    "tool_installed": true,
+    "production_copy_test": "PASS",
+    "copy_test_result": "rollback removed both fresh template targets and marked state inactive",
+    "native_baseline": "templates were absent before deployment; rollback removes the theme-created templates",
+    "manual_backup": "/srv/edgar/vaultwarden/backups/theme-engine-pre-deploy-20270101T233323Z"
+  },
+  "theme_switching": {
+    "installed_themes": ["magical-girl", "magical-girl-bright", "star-neon", "winter-tale", "forest-sprite"],
+    "active_theme": "magical-girl",
+    "switch_tool": "edgar-vault-theme activate <theme_id>",
+    "rollback_tool": "edgar-vault-theme rollback"
+  },
+  "session_impact": {
+    "authentication_changed": false,
+    "password_data_changed": false,
+    "encryption_changed": false,
+    "core_permissions_changed": false,
+    "note": "Container restart may require users to unlock again; no production account session was used for verification."
+  },
+  "evidence": [
+    "evidence/prod-magical-girl-login-desktop.png",
+    "evidence/prod-magical-girl-admin-login.png",
+    "evidence/acceptance-receipt.json"
+  ]
+}

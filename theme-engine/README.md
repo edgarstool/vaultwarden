@@ -2,7 +2,7 @@
 
 EDGAR Vault Theme Engine v1.0 是 EDGAR Vault 的主題引擎，負責把主題套件（theme package）安裝、啟用、驗證與還原到 Vaultwarden 的 data 目錄。本版本為 **Python 3.14 標準函式庫（stdlib-only）** 實作，不依賴任何第三方套件。
 
-> 目前狀態：隔離環境驗收 **PASS**，正式部署 **BLOCKED**（見 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)）。
+> 目前狀態：隔離環境驗收 **PASS**，正式部署 **DEPLOYED / PASS**（`magical-girl 1.1.0`，見 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)）。
 
 ## 需求（Requirements）
 

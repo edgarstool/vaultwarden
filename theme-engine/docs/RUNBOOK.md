@@ -24,7 +24,7 @@ docker compose -f /home/edgar/vaultwarden-theme-test/compose.yaml up -d
 docker compose -f /home/edgar/vaultwarden-theme-test/compose.yaml ps
 ```
 
-## 2. 執行單元測試（22 tests pass）
+## 2. 執行單元測試（24 tests pass）
 
 ```bash
 cd /home/edgar/workspace/edgar-vaultwarden
@@ -79,7 +79,7 @@ PYTHONPATH=theme-engine python3 -m edgar_vault_theme.cli \
   verify
 ```
 
-憑證記錄：重啟後 `verify` 的 version／css／admin 皆為 true；CSS SHA-256 為 `c74163e17bd36c1c46e35c6b2be240ac3e47be24013b2b6e7333c2cf833942e4`（458946 bytes）。
+憑證記錄：重啟後 `verify` 的 version／css／admin 皆為 true；CSS SHA-256 為 `836dc8ff8fcdacc77839eb2a688f9713ae874ad1b0a8373f0bb559f0a402413a`（459402 bytes）。
 
 ## 6. 停用與基線還原檢查
 

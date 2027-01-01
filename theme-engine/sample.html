@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDGAR Vault｜Theme Engine v1.0 樣本</title>
+  <style>
+    :root{--bg:#fff5fa;--surface:#fff;--ink:#4a2140;--muted:#8a5f84;--pink:#c2417e;--purple:#8e5bd9;--mint:#dff7ef;--line:#f2cfe2;--radius:18px;--shadow:0 12px 32px rgba(142,91,217,.16)}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#fff5fa,#fdebf4);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans",sans-serif;line-height:1.6}
+    main{max-width:1180px;margin:auto;padding:32px 20px 64px} header{padding:28px 0 18px} h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px} h2{font-size:24px;margin:36px 0 14px} h3{font-size:18px;margin:0 0 6px} p{margin:6px 0}.muted{color:var(--muted)}
+    .badge{display:inline-block;background:var(--pink);color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-right:8px}.badge.alt{background:var(--purple)}.badge.ok{background:#227a55}
+    .notice{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);margin:18px 0}.notice strong{color:var(--pink)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}.card img{display:block;width:100%;height:auto;background:#f7f9fa}.card .body{padding:14px 16px}.card p{font-size:14px;color:var(--muted)}
+    .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.shot{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.shot img{display:block;width:100%;height:auto}.shot .body{padding:12px 14px}.phone{max-width:300px;margin:auto;border:8px solid #2b2135;border-radius:34px;overflow:hidden}
+    a{color:var(--pink);font-weight:700} code{background:#fdeef6;padding:2px 6px;border-radius:6px} footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    @media(max-width:760px){.grid,.shots{grid-template-columns:1fr}main{padding:20px 14px 48px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="badge ok">隔離驗收 PASS</span><span class="badge alt">4 themes</span><span class="badge">W22 A/B/D integrated</span>
+    <h1>EDGAR Vault｜Theme Engine v1.0 樣本</h1>
+    <p class="muted">正式 Vaultwarden 尚未部署；以下皆為 CTB2 隔離環境、虛構帳號與真實瀏覽器驗收證據。</p>
+  </header>
+
+  <div class="notice">
+    <strong>目前隔離站：</strong><code>magical-girl 1.1.0（暗色柔和）</code><br>
+    <strong>比較基準：</strong><code>magical-girl-bright 1.0.0</code>（明亮版已保留，可切換／回復）<br>
+    <strong>隔離 URL：</strong><code>http://127.0.0.1:18880</code>（只綁 CTB2 本機，未對外暴露）<br>
+    <strong>測試帳號：</strong>合成帳號；密碼不在此樣本中提供。<br>
+    <strong>正式部署：</strong>使用者已明確核准；待執行 production preflight／備份／短暫重啟／驗證。
+  </div>
+
+  <h2>四套可切換主題</h2>
+  <div class="grid">
+    <article class="card"><img src="evidence/magical-girl-login-desktop.png" alt="少女魔法暗色柔和登入頁"><div class="body"><h3>少女魔法・暗色柔和 · magical-girl 1.1.0</h3><p>深梅子底、柔和玫粉／薰衣草紫、低眩光陰影；W22 tokens 暗色适配。</p></div></article>
+    <article class="card"><img src="evidence/star-neon-login-desktop.png" alt="星際霓虹登入頁"><div class="body"><h3>星際霓虹 · star-neon</h3><p>深空底、霓虹青與洋紅、玻璃質感光暈。</p></div></article>
+    <article class="card"><img src="evidence/winter-tale-login-desktop.png" alt="冬季童話登入頁"><div class="body"><h3>冬季童話 · winter-tale</h3><p>冰藍雪白、銀色細節、安靜清透。</p></div></article>
+    <article class="card"><img src="evidence/forest-sprite-login-desktop.png" alt="森林精靈登入頁"><div class="body"><h3>森林精靈 · forest-sprite</h3><p>苔蘚綠、大地暖褐、葉隙光斑。</p></div></article>
+  </div>
+
+  <h2>明亮版比較基準（已保留）</h2>
+  <div class="shots">
+    <article class="shot"><img src="evidence/magical-girl-bright-login-desktop.png" alt="明亮版少女魔法基準"><div class="body"><h3>magical-girl-bright 1.0.0</h3><p class="muted">先前明亮版原貌保留，可切換比較；預設展示已改為暗色柔和版。</p></div></article>
+    <article class="shot"><img src="evidence/magical-girl-bright-vault-desktop.png" alt="明亮版密碼庫基準"><div class="body"><h3>明亮版桌面密碼庫</h3><p class="muted">作為回復／A-B 比較基準，不再作為預設樣本。</p></div></article>
+  </div>
+
+  <h2>少女魔法・暗色柔和：桌面／手機／管理後台</h2>
+  <div class="shots">
+    <article class="shot"><img src="evidence/magical-girl-vault-desktop.png" alt="桌面密碼庫"><div class="body"><h3>桌面密碼庫</h3><p class="muted">真實合成帳號 CRUD 後截圖。</p></div></article>
+    <article class="shot"><div class="phone"><img src="evidence/magical-girl-login-mobile.png" alt="手機登入頁"></div><div class="body"><h3>手機登入頁</h3><p class="muted">Chromium 390×844；實體 iPhone UNVERIFIED。</p></div></article>
+    <article class="shot"><img src="evidence/magical-girl-login-dark.png" alt="暗色登入頁"><div class="body"><h3>暗色登入頁</h3><p class="muted">由 W22 tokens 派生可讀暗色表面。</p></div></article>
+    <article class="shot"><img src="evidence/magical-girl-admin-desktop.png" alt="管理後台"><div class="body"><h3>管理後台</h3><p class="muted">版本鎖定的 admin template override。</p></div></article>
+  </div>
+
+  <h2>驗收摘要</h2>
+  <div class="notice">
+    <p>✅ Canonical <code>hermes verify --json</code>：24 tests passed</p>
+    <p>✅ 實瀏覽器：login/unlock、create/search/edit、reload persistence、mobile no overflow、lock/unlock</p>
+    <p>✅ 四主題切換：version／css／admin 全 PASS</p>
+    <p>✅ Container restart 持久；rollback 移除 fresh target；移除後 CSS hash 與原生完全一致</p>
+    <p>✅ 最終 independent review：passed=true，security／logic 皆空</p>
+  </div>
+
+  <h2>連結</h2>
+  <p><a href="https://github.com/edgarstool/vaultwarden/pull/5">GitHub PR #5</a> · <a href="https://drive.google.com/file/d/1hgH_Qm0IAKjn2Sct0lLabwSSPSCdb99B/view">Drive 交付報告 v2</a> · <a href="https://drive.google.com/file/d/180U1Juz35rJs1ea95lL5LQISo1nwcFB0/view">Drive 證據包 v2</a></p>
+
+  <footer>EDGAR Vault Theme Engine v1.0｜W21｜樣本由隔離環境真實截圖產生，未使用正式密碼庫資料。</footer>
+</main>
+</body>
+</html>

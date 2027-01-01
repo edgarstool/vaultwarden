@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "magical-girl",
-  "name": "少女魔法",
-  "version": "1.0.0",
+  "name": "少女魔法・暗色柔和",
+  "version": "1.1.0",
   "compatibility": {
     "vaultwarden": "=1.38.0",
     "web_vault": "=2026.11.5"
@@ -12,7 +12,7 @@
     "admin_template": "admin.base.hbs"
   },
   "markers": {
-    "css": "--edgar-vault-theme: \"magical-girl-1.0.0\";",
-    "admin": "--edgar-vault-theme:\"magical-girl-1.0.0\";"
+    "css": "--edgar-vault-theme: \"magical-girl-1.1.0\";",
+    "admin": "--edgar-vault-theme:\"magical-girl-1.1.0\";"
   }
 }

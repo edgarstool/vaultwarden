@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{urlpath}}/vw_static/bootstrap.css" />
     <link rel="stylesheet" href="{{urlpath}}/vw_static/admin.css" />
     <style>
-        /* EDGAR Vault - Magical Girl admin skin; W22-B tokens rendered by the theme engine. */
+        /* EDGAR Vault - Magical Girl DARK SOFT admin skin; W22-B-derived tokens rendered by the theme engine. Bright baseline: themes/magical-girl-bright. */
         :root{
             --edgar-vault-theme:"{{EDGAR_TOKEN:theme-marker}}";
             --edgar-color-bg:{{EDGAR_TOKEN:color.bg}};
@@ -21,6 +21,9 @@
             --edgar-color-accent:{{EDGAR_TOKEN:color.accent}};
             --edgar-color-border:{{EDGAR_TOKEN:color.border}};
             --edgar-color-focus-ring:{{EDGAR_TOKEN:color.focus-ring}};
+            --edgar-color-surface-2:{{EDGAR_TOKEN:color.surface-2}};
+            --edgar-color-warning:{{EDGAR_TOKEN:color.warning}};
+            --edgar-color-danger:{{EDGAR_TOKEN:color.danger}};
             --edgar-radius-md:{{EDGAR_TOKEN:radius.md}};
         }
         body{background:var(--edgar-color-bg);color:var(--edgar-color-text);}
@@ -31,6 +34,41 @@
         .btn-primary{background:var(--edgar-color-primary);border-color:var(--edgar-color-primary);color:var(--edgar-color-primary-contrast);}
         .btn-primary:hover{background:var(--edgar-color-accent);border-color:var(--edgar-color-accent);}
         .card{background:var(--edgar-color-surface);border:1px solid var(--edgar-color-border);border-radius:var(--edgar-radius-md);color:var(--edgar-color-text);}
+        /* Low-glare overrides (dark soft default): bootstrap's bright yellow
+           warning and bright red danger are mixed down with color-mix against
+           the dark background/surface, so the plaintext ADMIN_TOKEN warning
+           reads as dark amber and danger as muted rose, not neon yellow/red. */
+        .alert-warning{
+            background:color-mix(in srgb, var(--edgar-color-warning) 14%, var(--edgar-color-surface));
+            border:1px solid color-mix(in srgb, var(--edgar-color-warning) 35%, var(--edgar-color-border));
+            color:color-mix(in srgb, var(--edgar-color-warning) 55%, var(--edgar-color-text));
+        }
+        .alert-warning a,
+        .alert-warning .alert-link{
+            color:color-mix(in srgb, var(--edgar-color-warning) 70%, var(--edgar-color-text)) !important;
+        }
+        .alert-warning a:hover,
+        .alert-warning .alert-link:hover{
+            color:color-mix(in srgb, var(--edgar-color-warning) 85%, var(--edgar-color-text)) !important;
+        }
+        .alert-danger{
+            background:color-mix(in srgb, var(--edgar-color-danger) 14%, var(--edgar-color-surface));
+            border:1px solid color-mix(in srgb, var(--edgar-color-danger) 35%, var(--edgar-color-border));
+            color:color-mix(in srgb, var(--edgar-color-danger) 55%, var(--edgar-color-text));
+        }
+        .alert-danger a,
+        .alert-danger .alert-link{
+            color:color-mix(in srgb, var(--edgar-color-danger) 70%, var(--edgar-color-text)) !important;
+        }
+        .btn-danger{
+            background:color-mix(in srgb, var(--edgar-color-danger) 45%, var(--edgar-color-surface));
+            border-color:color-mix(in srgb, var(--edgar-color-danger) 40%, var(--edgar-color-border));
+            color:color-mix(in srgb, var(--edgar-color-danger) 35%, var(--edgar-color-text));
+        }
+        .btn-danger:hover{
+            background:color-mix(in srgb, var(--edgar-color-danger) 60%, var(--edgar-color-surface));
+            border-color:color-mix(in srgb, var(--edgar-color-danger) 55%, var(--edgar-color-border));
+        }
         @media (prefers-color-scheme: dark){
             body{background:{{EDGAR_TOKEN:color.bg-dark}};color:{{EDGAR_TOKEN:color.text-dark}};}
             .card{background:{{EDGAR_TOKEN:color.surface-dark}};border-color:{{EDGAR_TOKEN:color.border-dark}};color:{{EDGAR_TOKEN:color.text-dark}};}

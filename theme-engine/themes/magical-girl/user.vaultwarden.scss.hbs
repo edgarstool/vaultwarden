@@ -1,13 +1,18 @@
 // ============================================================================
-// EDGAR Vault - Magical Girl (少女魔法) theme for Vaultwarden 1.38.0 /
-// web vault 2026.11.5. Tokens: W22-B "girl-magic" (CC0-1.0), see
-// design-system/w22-b. Rendered by the theme engine at activation time:
-// EDGAR_TOKEN keys come from tokens.json (W22-B nested schema, flattened to
-// dot keys) and EDGAR_ASSET names from assets/. No other templating is used.
-// No external scripts, fonts or images; no functional control is hidden;
-// selectors are semantic or the documented stable logo/nav selectors.
+// EDGAR Vault - Magical Girl DARK SOFT (少女魔法・暗色柔和), v1.1.0, for
+// Vaultwarden 1.38.0 / web vault 2026.11.5. DEFAULT DARK, SOFT, LOW-GLARE
+// variant: the base palette in tokens.json is already dark, so :root is dark
+// regardless of OS light mode, and prefers-color-scheme: dark /
+// body.theme_dark stay dark (the -dark aliases map 1:1 to the base palette).
+// The preserved bright baseline lives in themes/magical-girl-bright (v1.0.0).
+// Tokens: W22-B "girl-magic" structure (CC0-1.0) with a dark plum/rose
+// low-glare adaptation; see design-system/w22-b and ASSET-SOURCES.md.
+// Rendered by the theme engine at activation time: EDGAR_TOKEN keys come from
+// tokens.json (W22-B nested schema, flattened to dot keys) and EDGAR_ASSET
+// names from assets/. No other templating is used. No external scripts, fonts
+// or images; no functional control is hidden; selectors are semantic or the
+// documented stable logo/nav selectors.
 // Decorative mascots: Edgar's Universe Hermes Pets PNGs (this theme only).
-// Derived-token conventions are documented in ASSET-SOURCES.md.
 // ============================================================================
 
 // Brand logos, from the W22-B SVG mark (explicit .svg name so the SVG is
@@ -51,7 +56,8 @@ $logo-admin: url("{{EDGAR_ASSET:sparkle-mark.svg}}");
   --edgar-motion-ease: {{EDGAR_TOKEN:motion.ease-standard}};
   --edgar-motion-lift: {{EDGAR_TOKEN:motion.lift}};
 
-  // Derived dark-mode tokens (mix formulas documented in ASSET-SOURCES.md).
+  // Dark-mode aliases: this theme is dark by default, so the -dark tokens
+  // map 1:1 to the base dark palette (conventions in ASSET-SOURCES.md).
   --edgar-color-bg-dark: {{EDGAR_TOKEN:color.bg-dark}};
   --edgar-color-surface-dark: {{EDGAR_TOKEN:color.surface-dark}};
   --edgar-color-surface-2-dark: {{EDGAR_TOKEN:color.surface-2-dark}};
@@ -113,6 +119,28 @@ a:hover {
 ::selection {
   background: var(--edgar-color-accent);
   color: var(--edgar-color-primary-contrast);
+}
+
+// ---------------------------------------------------------------------------
+// Signup link low-glare override: upstream renders the signup link in a
+// bright blue; replace it with the soft lavender accent. Stable attribute
+// selectors with !important to beat upstream specificity; hover/focus use
+// the lighter lavender focus-ring tone.
+// ---------------------------------------------------------------------------
+a[routerlink="/signup"],
+app-root a[href*="signup"] {
+  color: var(--edgar-color-accent) !important;
+  text-decoration-color: var(--edgar-border) !important;
+}
+a[routerlink="/signup"]:hover,
+app-root a[href*="signup"]:hover {
+  color: var(--edgar-color-focus-ring) !important;
+}
+a[routerlink="/signup"]:focus-visible,
+app-root a[href*="signup"]:focus-visible {
+  color: var(--edgar-color-focus-ring) !important;
+  outline: 3px solid var(--edgar-color-focus-ring) !important;
+  outline-offset: 2px !important;
 }
 
 // Brand mark in place of the default logos. These are the stable selectors
@@ -302,8 +330,8 @@ body::after {
 
 // ---------------------------------------------------------------------------
 // Dark mode: OS preference and the web vault's explicit theme_dark class.
-// Surfaces derive from W22-B tokens via the derived -dark tokens (no separate
-// palette); text/background pairs keep WCAG AA contrast.
+// The base palette is already dark and the -dark aliases map 1:1 to it, so
+// both modes stay dark and readable - never bright surfaces.
 // ---------------------------------------------------------------------------
 @media (prefers-color-scheme: dark) {
   :root {

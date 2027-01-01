@@ -1,6 +1,6 @@
 # ACCEPTANCE — EDGAR Vault Theme Engine v1.0（W21）
 
-驗收時間：`2027-01-02 Asia/Taipei`。整體狀態：**`PASS_ISOLATED_FORMAL_DEPLOYMENT_BLOCKED`**——隔離環境驗收通過，正式部署被封鎖。
+驗收時間：`2027-01-02 Asia/Taipei`。整體狀態：**`PASS_ISOLATED_FORMAL_DEPLOYMENT_APPROVED_PENDING`**——隔離環境與暗色柔和樣本已通過，使用者已明確核准正式部署，待執行production preflight／備份／短暫重啟／驗證。
 
 ## 憑證文件（Evidence）
 
@@ -19,10 +19,10 @@
 
 | 項目 | 憑證 |
 | --- | --- |
-| 單元測試：22 passed、0 failed | `acceptance-receipt.json` → `automated_tests`（命令：`PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v`） |
+| 單元測試：24 passed、0 failed | `acceptance-receipt.json` → `automated_tests`（命令：`PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v`） |
 | Async review 修正：rollback 在正常／無 state 時皆移除 fresh target、activate 對 OSError／KeyboardInterrupt 完整還原含 prior active state、verify 拒絕 tampered theme path 並在 manifest OSError 時 fail-closed | `acceptance-receipt.json` → `review_fixes`；對應 `test_engine.py` 回歸測試 |
 | 隔離環境實瀏覽器：login／unlock、create、search、edit、reload 後 persistence、mobile、lock／unlock、theme marker | `acceptance-receipt.json` → `browser_acceptance`；`qa-receipt.json` → `checks`（皆為 true） |
-| Container 重新啟動持久性 | `acceptance-receipt.json` → `persistence`：`container_restart: PASS`；重啟後 `verify` 的 version／css／admin 皆為 true；CSS SHA-256 `c74163e17bd36c1c46e35c6b2be240ac3e47be24013b2b6e7333c2cf833942e4`（458946 bytes） |
+| Container 重新啟動持久性 | `acceptance-receipt.json` → `persistence`：`container_restart: PASS`；重啟後 `verify` 的 version／css／admin 皆為 true；CSS SHA-256 `836dc8ff8fcdacc77839eb2a688f9713ae874ad1b0a8373f0bb559f0a402413a`（459402 bytes） |
 | 四套主題切換 | `acceptance-receipt.json` → `theme_switch_acceptance`：magical-girl／star-neon／winter-tale／forest-sprite 的 version／css／admin 皆為 true |
 | `deactivate` 精確還原 native baseline | `acceptance-receipt.json` → `rollback`：還原後 CSS SHA-256 `6d678491cb94cc4c1c42e8c9e21feb428ff95bf243c984a29e168a186fb90e00` 與 baseline **完全一致**（`exact_match: true`） |
 
@@ -34,11 +34,11 @@
 | HTTPS／即時通知 | HTTPS 隔離環境可運作 | 本地測試 TLS reverse proxy **不代理 WebSocket**；SignalR 通知的 console error 已從瀏覽器憑證排除，並記錄於 `qa-receipt.json` 的 `harness_limitations` |
 | Admin theming | `magical-girl-admin-desktop.png` 顯示 admin 主題生效 | 採用完整 `admin/base.hbs` 覆蓋（full override），pin 在 `1.38.0`，耦合度高於 Web Vault SCSS entrypoint |
 
-### BLOCKED
+### APPROVED / PENDING
 
-| 項目 | 原因 | 下一步 |
+| 項目 | 目前狀態 | 下一步 |
 | --- | --- | --- |
-| 正式部署（production `e2-01`） | 正式環境為 `edgar-vaultwarden 1.38.0`，data 位於 `/srv/edgar/vaultwarden/data`，**未設定 `RELOAD_TEMPLATES`**；啟用需要 template／CSS reload，尚無已驗證的 non-disruptive hot-reload 路徑，且使用者禁止中斷正式 vault | 只有在核准的維護時段（approved maintenance window），或已驗證的 non-disruptive reload 機制存在時才部署；見 [RUNBOOK.md](RUNBOOK.md) 第 7 節 preflight |
+| 正式部署（production `e2-01`） | 使用者已看過 `magical-girl 1.1.0` 暗色柔和樣本並明確核准；正式環境尚未套用 | 記錄部署前版本／CSS hash／容器狀態與原生備份，套用主題後短暫重啟一次，立即驗證；失敗立即 rollback |
 
 ### UNVERIFIED
 

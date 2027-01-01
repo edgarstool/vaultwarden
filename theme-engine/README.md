@@ -13,7 +13,7 @@ EDGAR Vault Theme Engine v1.0 是 EDGAR Vault 的主題引擎，負責把主題�
 ## 快速開始（Quick Start）
 
 ```bash
-# 單元測試（22 tests pass）
+# 單元測試（24 tests pass）
 PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v
 
 # 安裝主題
@@ -77,7 +77,8 @@ Template 內只允許兩種 placeholder：
 
 | Theme ID | 名稱 | Design token 來源 |
 | --- | --- | --- |
-| `magical-girl` | 少女魔法 | W22-B `girl-magic` ＋ Edgar’s Universe 角色點綴 |
+| `magical-girl` | 少女魔法・暗色柔和 1.1.0 | W22-B `girl-magic` 暗色低眩光適配 ＋ Edgar’s Universe 角色點綴 |
+| `magical-girl-bright` | 少女魔法・明亮基準 1.0.0 | 先前明亮版原貌，保留作比較／回復 |
 | `star-neon` | 星際霓虹 | W22-B `star-neon` |
 | `winter-tale` | 冬季童話 | W22-B `winter-tale` |
 | `forest-sprite` | 森林精靈 | W22-B `forest-sprite` |

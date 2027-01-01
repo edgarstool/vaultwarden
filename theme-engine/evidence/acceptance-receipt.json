@@ -13,7 +13,7 @@
   },
   "automated_tests": {
     "command": "PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v",
-    "passed": 22,
+    "passed": 24,
     "failed": 0
   },
   "review_fixes": {
@@ -39,6 +39,7 @@
   },
   "theme_switch_acceptance": {
     "magical-girl": {"version": true, "css": true, "admin": true},
+    "magical-girl-bright": {"version": true, "css": true, "admin": true},
     "star-neon": {"version": true, "css": true, "admin": true},
     "winter-tale": {"version": true, "css": true, "admin": true},
     "forest-sprite": {"version": true, "css": true, "admin": true}
@@ -50,8 +51,8 @@
       "css": true,
       "admin": true
     },
-    "css_sha256_after_restart": "c74163e17bd36c1c46e35c6b2be240ac3e47be24013b2b6e7333c2cf833942e4",
-    "css_bytes_after_restart": 458946
+    "css_sha256_after_restart": "836dc8ff8fcdacc77839eb2a688f9713ae874ad1b0a8373f0bb559f0a402413a",
+    "css_bytes_after_restart": 459402
   },
   "rollback": {
     "deactivate": "PASS",
@@ -80,6 +81,13 @@
     "evidence/magical-girl-vault-after-crud-desktop.png",
     "evidence/magical-girl-vault-mobile.png",
     "evidence/magical-girl-admin-desktop.png",
+    "evidence/magical-girl-bright-login-desktop.png",
+    "evidence/magical-girl-bright-login-mobile.png",
+    "evidence/magical-girl-bright-login-dark.png",
+    "evidence/magical-girl-bright-vault-desktop.png",
+    "evidence/magical-girl-bright-vault-after-crud-desktop.png",
+    "evidence/magical-girl-bright-vault-mobile.png",
+    "evidence/magical-girl-bright-admin-desktop.png",
     "evidence/star-neon-login-desktop.png",
     "evidence/winter-tale-login-desktop.png",
     "evidence/forest-sprite-login-desktop.png"
@@ -92,8 +100,8 @@
     "W22-C QA harness remains blocked and is not counted as a passing acceptance source."
   ],
   "formal_deployment": {
-    "status": "BLOCKED",
-    "reason": "Production Vaultwarden does not set RELOAD_TEMPLATES and the user prohibited interrupting the production vault. Activation requires a template/CSS reload; no non-disruptive hot-reload path was verified.",
-    "next_action": "Deploy only during an approved maintenance window or after a verified non-disruptive reload mechanism exists."
+    "status": "APPROVED_PENDING",
+    "reason": "User approved the dark soft sample with explicit approval. Production deployment may proceed with a short approved restart; no password data, encryption, authentication, or core permissions may change.",
+    "next_action": "Record production preflight and backup, apply magical-girl 1.1.0, restart once, verify, and rollback immediately on failure."
   }
 }

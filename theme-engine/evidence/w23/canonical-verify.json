@@ -1,0 +1,26 @@
+{
+  "recipe": "Python project",
+  "ok": true,
+  "phases": [
+    {
+      "phase": "bootstrap",
+      "command": "pip install -e .",
+      "exitCode": 0,
+      "duration": 2.703,
+      "ok": true,
+      "timedOut": false,
+      "outputTail": "Obtaining file:///home/edgar/workspace/edgar-vaultwarden/theme-engine\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: edgar-vault-theme\n  Building editable for edgar-vault-theme (pyproject.toml): started\n  Building editable for edgar-vault-theme (pyproject.toml): finished with status 'done'\n  Created wheel for edgar-vault-theme: filename=edgar_vault_theme-0.1.0-0.editable-py3-none-any.whl size=3124 sha256=39c9fc634bc7eb34d421001d7b2148337d988ad97d9592f71ad4c5a1d0214541\n  Stored in directory: /home/edgar/.hermes/cache/scratch/pip-ephem-wheel-cache-bji0ku36/wheels/91/24/ee/de792afbdf208bc36454aeedef3d06682d1fc8b9524ea1d4a5\nSuccessfully built edgar-vault-theme\nInstalling collected packages: edgar-vault-theme\n  Attempting uninstall: edgar-vault-theme\n    Found existing installation: edgar-vault-theme 0.1.0\n    Uninstalling edgar-vault-theme-0.1.0:\n      Successfully uninstalled edgar-vault-theme-0.1.0\nSuccessfully installed edgar-vault-theme-0.1.0\n\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n"
+    },
+    {
+      "phase": "test",
+      "command": "pytest",
+      "exitCode": 0,
+      "duration": 1.004,
+      "ok": true,
+      "timedOut": false,
+      "outputTail": "============================= test session starts ==============================\nplatform linux -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0\nrootdir: /home/edgar/workspace/edgar-vaultwarden/theme-engine\nconfigfile: pytest.ini\ntestpaths: tests\nplugins: anyio-4.16.0\ncollected 33 items\n\ntests/test_cli.py .                                                      [  3%]\ntests/test_design_system_v2.py ........                                  [ 27%]\ntests/test_engine.py ..................                                  [ 81%]\ntests/test_manifest.py .                                                 [ 84%]\ntests/test_semver.py .                                                   [ 87%]\ntests/test_theme_package.py ....                                         [100%]\n\n============================== 33 passed in 0.48s ==============================\n"
+    }
+  ],
+  "readiness": null,
+  "source": "detected"
+}

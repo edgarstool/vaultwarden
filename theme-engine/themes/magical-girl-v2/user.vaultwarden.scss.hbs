@@ -1,0 +1,948 @@
+// ============================================================================
+// EDGAR Vault — 月隙守護 (Moon-Gap Guardian) · Design System v2 · theme 2.0.0
+// For Vaultwarden =1.38.0 / web vault =2026.11.5 (pinned in theme.json).
+//
+// Design direction: mature, quiet, trustworthy magical-tech. Dark plum
+// canvas, dusty rose primary, lavender/cream/mint accents used sparingly,
+// sparse celestial details, original moon-fox guardian artwork. This is NOT
+// a recolor of magical-girl v1: hierarchy, typography, spacing, density and
+// component states are rebuilt from design-system/v2/tokens.json.
+//
+// Rendered by the theme engine at activation time: EDGAR_TOKEN keys come
+// from tokens.json (nested schema, flattened to dot keys) and EDGAR_ASSET
+// names from assets/ (inlined as data URIs). No other templating is used.
+// No external scripts, fonts or images; no core/API/auth changes; no
+// functional control is hidden or restructured.
+//
+// Selector strategy (see docs/COMPATIBILITY.md):
+//   1. Native semantic web-vault CSS variables (--color-*) — the primary
+//      theming API; rows, cards, dialogs, menus and status text inherit
+//      their colors from these.
+//   2. Stable component selectors confirmed against web vault 2026.11.5
+//      (upstream template src/static/templates/scss/vaultwarden.scss.hbs and
+//      the repo QA suite): app-root, app-login, app-lock,
+//      auth-anon-layout, auth-input-password, bit-landing-header,
+//      bit-nav-logo, bit-nav-item, bit-item, bit-dialog, bit-form-control,
+//      bit-form-field, bit-section, button[buttontype], a[routerlink].
+//   3. Best-effort additive hooks (attribute/ARIA selectors) documented
+//      inline; they only recolor, never restructure.
+// This file is included LAST in the compiled vaultwarden.css, so rules win
+// specificity ties against upstream utilities.
+// ============================================================================
+
+// ---------------------------------------------------------------------------
+// Design tokens as CSS custom properties. Brand assets are declared once
+// each as custom properties so every data URI appears a single time in the
+// compiled output; rules reference them via var().
+// ---------------------------------------------------------------------------
+:root {
+  --edgar-vault-theme: "{{EDGAR_TOKEN:theme-marker}}";
+
+  // Palette (source of truth: design-system/v2/tokens.json)
+  --edgar-color-bg: {{EDGAR_TOKEN:color.bg}};
+  --edgar-color-surface: {{EDGAR_TOKEN:color.surface}};
+  --edgar-color-surface-raised: {{EDGAR_TOKEN:color.surface-raised}};
+  --edgar-color-surface-hover: {{EDGAR_TOKEN:color.surface-hover}};
+  --edgar-color-text: {{EDGAR_TOKEN:color.text}};
+  --edgar-color-text-secondary: {{EDGAR_TOKEN:color.text-secondary}};
+  --edgar-color-text-muted: {{EDGAR_TOKEN:color.text-muted}};
+  --edgar-color-border: {{EDGAR_TOKEN:color.border}};
+  --edgar-color-border-strong: {{EDGAR_TOKEN:color.border-strong}};
+  --edgar-color-primary: {{EDGAR_TOKEN:color.primary}};
+  --edgar-color-primary-hover: {{EDGAR_TOKEN:color.primary-hover}};
+  --edgar-color-primary-ink: {{EDGAR_TOKEN:color.primary-ink}};
+  --edgar-color-lavender: {{EDGAR_TOKEN:color.lavender}};
+  --edgar-color-cream: {{EDGAR_TOKEN:color.cream}};
+  --edgar-color-mint: {{EDGAR_TOKEN:color.mint}};
+  --edgar-color-success: {{EDGAR_TOKEN:color.success}};
+  --edgar-color-warning: {{EDGAR_TOKEN:color.warning}};
+  --edgar-color-danger: {{EDGAR_TOKEN:color.danger}};
+  --edgar-color-focus: {{EDGAR_TOKEN:color.focus}};
+  --edgar-color-overlay: {{EDGAR_TOKEN:color.overlay}};
+
+  // Derived soft tones (precomputed mixes; formula in ASSET-SOURCES.md).
+  // Used instead of color-mix() so the Rust SCSS compiler never has to
+  // parse modern CSS color functions.
+  --edgar-color-primary-soft: {{EDGAR_TOKEN:color.primary-soft}};
+  --edgar-color-primary-soft-border: {{EDGAR_TOKEN:color.primary-soft-border}};
+  --edgar-color-lavender-soft: {{EDGAR_TOKEN:color.lavender-soft}};
+  --edgar-color-lavender-soft-border: {{EDGAR_TOKEN:color.lavender-soft-border}};
+  --edgar-color-mint-soft: {{EDGAR_TOKEN:color.mint-soft}};
+  --edgar-color-mint-soft-border: {{EDGAR_TOKEN:color.mint-soft-border}};
+  --edgar-color-cream-soft: {{EDGAR_TOKEN:color.cream-soft}};
+  --edgar-color-cream-soft-border: {{EDGAR_TOKEN:color.cream-soft-border}};
+  --edgar-color-success-soft: {{EDGAR_TOKEN:color.success-soft}};
+  --edgar-color-success-soft-border: {{EDGAR_TOKEN:color.success-soft-border}};
+  --edgar-color-warning-soft: {{EDGAR_TOKEN:color.warning-soft}};
+  --edgar-color-warning-soft-border: {{EDGAR_TOKEN:color.warning-soft-border}};
+  --edgar-color-danger-soft: {{EDGAR_TOKEN:color.danger-soft}};
+  --edgar-color-danger-soft-border: {{EDGAR_TOKEN:color.danger-soft-border}};
+
+  // Typography
+  --edgar-font-sans: {{EDGAR_TOKEN:font.sans}};
+  --edgar-font-display: {{EDGAR_TOKEN:font.display}};
+  --edgar-font-mono: {{EDGAR_TOKEN:font.mono}};
+  --edgar-font-size-xs: {{EDGAR_TOKEN:font.size.xs}};
+  --edgar-font-size-sm: {{EDGAR_TOKEN:font.size.sm}};
+  --edgar-font-size-md: {{EDGAR_TOKEN:font.size.md}};
+  --edgar-font-size-lg: {{EDGAR_TOKEN:font.size.lg}};
+  --edgar-font-size-xl: {{EDGAR_TOKEN:font.size.xl}};
+  --edgar-font-size-2xl: {{EDGAR_TOKEN:font.size.2xl}};
+  --edgar-font-weight-regular: {{EDGAR_TOKEN:font.weight.regular}};
+  --edgar-font-weight-medium: {{EDGAR_TOKEN:font.weight.medium}};
+  --edgar-font-weight-semibold: {{EDGAR_TOKEN:font.weight.semibold}};
+  --edgar-font-weight-bold: {{EDGAR_TOKEN:font.weight.bold}};
+  --edgar-line-height-tight: {{EDGAR_TOKEN:font.line_height.tight}};
+  --edgar-line-height-base: {{EDGAR_TOKEN:font.line_height.base}};
+
+  // Shape, depth, motion
+  --edgar-radius-sm: {{EDGAR_TOKEN:radius.sm}};
+  --edgar-radius-md: {{EDGAR_TOKEN:radius.md}};
+  --edgar-radius-lg: {{EDGAR_TOKEN:radius.lg}};
+  --edgar-radius-pill: {{EDGAR_TOKEN:radius.pill}};
+  --edgar-shadow-sm: {{EDGAR_TOKEN:shadow.sm}};
+  --edgar-shadow-md: {{EDGAR_TOKEN:shadow.md}};
+  --edgar-shadow-lg: {{EDGAR_TOKEN:shadow.lg}};
+  --edgar-shadow-focus: {{EDGAR_TOKEN:shadow.focus}};
+  --edgar-motion-fast: {{EDGAR_TOKEN:motion.fast}};
+  --edgar-motion-base: {{EDGAR_TOKEN:motion.base}};
+  --edgar-motion-ease: {{EDGAR_TOKEN:motion.ease}};
+  --edgar-motion-lift: {{EDGAR_TOKEN:motion.lift}};
+
+  // Layout and component metrics
+  --edgar-nav-width: {{EDGAR_TOKEN:layout.nav-width}};
+  --edgar-topbar-height: {{EDGAR_TOKEN:layout.topbar-height}};
+  --edgar-gutter: {{EDGAR_TOKEN:layout.gutter}};
+  --edgar-button-height: {{EDGAR_TOKEN:component.button-height}};
+  --edgar-button-height-mobile: {{EDGAR_TOKEN:component.button-height-mobile}};
+  --edgar-input-height: {{EDGAR_TOKEN:component.input-height}};
+  --edgar-row-height: {{EDGAR_TOKEN:component.row-height}};
+  --edgar-nav-item-height: {{EDGAR_TOKEN:component.nav-item-height}};
+  --edgar-focus-ring: {{EDGAR_TOKEN:component.focus-ring}};
+  --edgar-min-touch: {{EDGAR_TOKEN:component.min-touch-target}};
+
+  // Brand assets (data URIs inlined once by the engine)
+  --edgar-asset-mark: url("{{EDGAR_ASSET:edgar-vault-mark.svg}}");
+  --edgar-asset-wordmark: url("{{EDGAR_ASSET:edgar-vault-wordmark.svg}}");
+  --edgar-asset-constellation: url("{{EDGAR_ASSET:constellation.svg}}");
+  --edgar-asset-guardian: url("{{EDGAR_ASSET:lumi-guardian.webp}}");
+
+  // Semantic aliases
+  --edgar-bg: var(--edgar-color-bg);
+  --edgar-surface: var(--edgar-color-surface);
+  --edgar-surface-raised: var(--edgar-color-surface-raised);
+  --edgar-text: var(--edgar-color-text);
+  --edgar-text-secondary: var(--edgar-color-text-secondary);
+  --edgar-text-muted: var(--edgar-color-text-muted);
+  --edgar-border: var(--edgar-color-border);
+
+  // Native web-vault semantic variables (stable upstream names). Background
+  // and border variables take hex colors; text variables take space-separated
+  // RGB tuples — hence the derived -rgb tokens.
+  --color-bg-primary: {{EDGAR_TOKEN:color.surface}};
+  --color-bg-secondary: {{EDGAR_TOKEN:color.bg}};
+  --color-bg-tertiary: {{EDGAR_TOKEN:color.surface-raised}};
+  --color-bg-brand: {{EDGAR_TOKEN:color.primary}};
+  --color-bg-brand-strong: {{EDGAR_TOKEN:color.primary-hover}};
+  --color-bg-brand-soft: {{EDGAR_TOKEN:color.primary-soft}};
+  --color-text-main: {{EDGAR_TOKEN:color.text-rgb}};
+  --color-text-muted: {{EDGAR_TOKEN:color.text-muted-rgb}};
+  --color-text-contrast: {{EDGAR_TOKEN:color.primary-ink-rgb}};
+  --color-border-brand: {{EDGAR_TOKEN:color.primary}};
+  --color-border-focus: {{EDGAR_TOKEN:color.focus}};
+  --color-illustration-stroke: {{EDGAR_TOKEN:color.lavender}};
+
+  // Full upstream semantic map. The v1 skin only remapped a handful of
+  // variables, which left nav, borders, links and several surfaces on the
+  // native blue/light palette. v2 remaps the complete working set so the
+  // product reads as one system rather than a recolor.
+  --color-background: {{EDGAR_TOKEN:color.bg-rgb}};
+  --color-background-alt: {{EDGAR_TOKEN:color.surface-rgb}};
+  --color-background-alt2: {{EDGAR_TOKEN:color.primary-rgb}};
+  --color-background-alt3: {{EDGAR_TOKEN:color.surface-rgb}};
+  --color-background-alt4: {{EDGAR_TOKEN:color.bg-rgb}};
+  --color-text-alt2: {{EDGAR_TOKEN:color.text-secondary-rgb}};
+  --color-fg-heading: {{EDGAR_TOKEN:color.text}};
+  --color-fg-body: {{EDGAR_TOKEN:color.text-secondary}};
+  --color-fg-body-subtle: {{EDGAR_TOKEN:color.text-muted}};
+  --color-fg-inactive: {{EDGAR_TOKEN:color.text-muted}};
+  --color-border-base: {{EDGAR_TOKEN:color.border}};
+  --color-border-strong: {{EDGAR_TOKEN:color.border-strong}};
+  --color-border-secondary-100: {{EDGAR_TOKEN:color.border}};
+  --color-border-secondary-300: {{EDGAR_TOKEN:color.border-strong}};
+  --color-bg-quaternary: {{EDGAR_TOKEN:color.surface-hover}};
+  --color-bg-brand-softer: {{EDGAR_TOKEN:color.primary-soft}};
+  --color-fg-brand: {{EDGAR_TOKEN:color.primary}};
+  --color-fg-brand-strong: {{EDGAR_TOKEN:color.primary-hover}};
+  --color-fg-brand-soft: {{EDGAR_TOKEN:color.primary}};
+  --color-fg-danger: {{EDGAR_TOKEN:color.danger}};
+  --color-fg-warning: {{EDGAR_TOKEN:color.warning}};
+  --color-fg-success: {{EDGAR_TOKEN:color.success}};
+  --color-fg-info: {{EDGAR_TOKEN:color.lavender}};
+  --color-primary-100: {{EDGAR_TOKEN:color.primary-soft}};
+  --color-primary-300: {{EDGAR_TOKEN:color.primary-rgb}};
+  --color-primary-600: {{EDGAR_TOKEN:color.primary-rgb}};
+  --color-primary-700: {{EDGAR_TOKEN:color.primary-hover-rgb}};
+  --color-brand-100: {{EDGAR_TOKEN:color.primary-soft}};
+  --color-brand-500: {{EDGAR_TOKEN:color.primary}};
+  --color-brand-600: {{EDGAR_TOKEN:color.primary}};
+  --color-brand-700: {{EDGAR_TOKEN:color.primary-hover}};
+  --color-illustration-fill-primary: {{EDGAR_TOKEN:color.surface-raised}};
+  --color-illustration-fill-secondary: {{EDGAR_TOKEN:color.primary-soft}};
+  --color-illustration-fill-tertiary: {{EDGAR_TOKEN:color.surface-hover}};
+  --color-illustration-fill-accent: {{EDGAR_TOKEN:color.mint}};
+  --color-marketing-logo: {{EDGAR_TOKEN:color.text-rgb}};
+}
+
+// ---------------------------------------------------------------------------
+// Dark-by-design re-asserts. The base palette is already dark; these blocks
+// guarantee the vault stays on-palette even when the OS or the in-app theme
+// toggle requests light mode (the -dark aliases map 1:1 to the base palette,
+// conventions in ASSET-SOURCES.md). No separate bright palette is invented.
+// ---------------------------------------------------------------------------
+@media (prefers-color-scheme: dark) {
+  :root {
+    --edgar-bg: {{EDGAR_TOKEN:color.bg-dark}};
+    --edgar-surface: {{EDGAR_TOKEN:color.surface-dark}};
+    --edgar-surface-raised: {{EDGAR_TOKEN:color.surface-raised-dark}};
+    --edgar-text: {{EDGAR_TOKEN:color.text-dark}};
+    --edgar-text-secondary: {{EDGAR_TOKEN:color.text-secondary-dark}};
+    --edgar-text-muted: {{EDGAR_TOKEN:color.text-muted-dark}};
+    --edgar-border: {{EDGAR_TOKEN:color.border-dark}};
+    --color-bg-primary: {{EDGAR_TOKEN:color.surface-dark}};
+    --color-bg-secondary: {{EDGAR_TOKEN:color.bg-dark}};
+    --color-bg-tertiary: {{EDGAR_TOKEN:color.surface-raised-dark}};
+    --color-text-main: {{EDGAR_TOKEN:color.text-dark-rgb}};
+    --color-text-muted: {{EDGAR_TOKEN:color.text-muted-dark-rgb}};
+  }
+}
+
+body.theme_dark,
+body.theme_light {
+  --edgar-bg: {{EDGAR_TOKEN:color.bg-dark}};
+  --edgar-surface: {{EDGAR_TOKEN:color.surface-dark}};
+  --edgar-surface-raised: {{EDGAR_TOKEN:color.surface-raised-dark}};
+  --edgar-text: {{EDGAR_TOKEN:color.text-dark}};
+  --edgar-text-secondary: {{EDGAR_TOKEN:color.text-secondary-dark}};
+  --edgar-text-muted: {{EDGAR_TOKEN:color.text-muted-dark}};
+  --edgar-border: {{EDGAR_TOKEN:color.border-dark}};
+  --color-bg-primary: {{EDGAR_TOKEN:color.surface-dark}};
+  --color-bg-secondary: {{EDGAR_TOKEN:color.bg-dark}};
+  --color-bg-tertiary: {{EDGAR_TOKEN:color.surface-raised-dark}};
+  --color-text-main: {{EDGAR_TOKEN:color.text-dark-rgb}};
+  --color-text-muted: {{EDGAR_TOKEN:color.text-muted-dark-rgb}};
+  background: var(--edgar-bg);
+  color: var(--edgar-text);
+}
+
+// ---------------------------------------------------------------------------
+// Base typography and canvas
+// ---------------------------------------------------------------------------
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--edgar-color-text-muted) var(--edgar-color-surface-raised);
+}
+
+body {
+  background: var(--edgar-bg);
+  color: var(--edgar-text);
+  font-family: var(--edgar-font-sans);
+  font-size: var(--edgar-font-size-md);
+  font-weight: var(--edgar-font-weight-regular);
+  line-height: var(--edgar-line-height-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.layout_frontend {
+  background-color: var(--edgar-bg) !important;
+}
+
+// Display serif is reserved for page titles and brand moments — hierarchy
+// comes from type, not from decoration.
+app-root h1,
+app-root h2 {
+  font-family: var(--edgar-font-display);
+  font-weight: var(--edgar-font-weight-semibold);
+  letter-spacing: 0.01em;
+  line-height: var(--edgar-line-height-tight);
+  color: var(--edgar-color-text);
+}
+
+app-root h3,
+app-root h4 {
+  font-weight: var(--edgar-font-weight-semibold);
+  line-height: var(--edgar-line-height-tight);
+  color: var(--edgar-color-text);
+}
+
+app-root label {
+  color: var(--edgar-color-text-secondary);
+  font-size: var(--edgar-font-size-sm);
+  font-weight: var(--edgar-font-weight-medium);
+  letter-spacing: 0.02em;
+}
+
+app-root small {
+  color: var(--edgar-color-text-muted);
+  font-size: var(--edgar-font-size-xs);
+}
+
+a {
+  color: var(--edgar-color-primary);
+  text-decoration-color: var(--edgar-color-border-strong);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--edgar-color-primary-hover);
+}
+
+// Signup link low-glare override (stable attribute selector):
+// upstream renders it in bright brand blue; replace with soft lavender.
+a[routerlink="/signup"],
+app-root a[href*="signup"] {
+  color: var(--edgar-color-lavender) !important;
+  text-decoration-color: var(--edgar-color-border) !important;
+}
+a[routerlink="/signup"]:hover,
+app-root a[href*="signup"]:hover {
+  color: var(--edgar-color-focus) !important;
+}
+
+::selection {
+  background: var(--edgar-color-primary-soft-border);
+  color: var(--edgar-color-text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--edgar-color-surface-raised);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--edgar-color-border-strong);
+  border-radius: var(--edgar-radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--edgar-color-text-muted);
+}
+
+// ---------------------------------------------------------------------------
+// Focus visibility — 3px ring in the focus tone, offset, on every control.
+// ---------------------------------------------------------------------------
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--edgar-focus-ring) solid var(--edgar-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--edgar-radius-sm);
+}
+
+// ---------------------------------------------------------------------------
+// Brand marks. Stable logo selectors documented for the login/loading screen
+// and the dashboard nav; the original SVGs replace the upstream logo.
+// ---------------------------------------------------------------------------
+app-root img.new-logo-themed {
+  content: var(--edgar-asset-mark) !important;
+}
+auth-anon-layout bit-landing-header bit-svg > svg,
+bit-nav-logo bit-svg > svg {
+  display: none !important;
+}
+auth-anon-layout bit-landing-header bit-svg::before {
+  content: "";
+  display: block;
+  width: 220px;
+  height: 44px;
+  background: var(--edgar-asset-wordmark) no-repeat left center;
+  background-size: contain;
+}
+bit-nav-logo bit-svg::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: var(--edgar-asset-mark) no-repeat center;
+  background-size: contain;
+}
+
+// ---------------------------------------------------------------------------
+// Login / unlock / register (anon layout). Split-quiet composition: a
+// restrained constellation wash and the moon-fox guardian as purely
+// decorative layers (pointer-events: none), with the functional form card
+// raised above them. Artwork is hidden on small screens.
+// ---------------------------------------------------------------------------
+auth-anon-layout {
+  background: var(--edgar-color-bg);
+}
+// Desktop login is a split composition: guardian artwork owns the left
+// panel, the functional form stays on the right. The artwork is a background
+// layer only and can never intercept input. Mobile returns to a quiet,
+// centered form with no decorative obstruction.
+auth-anon-layout::before {
+  content: "";
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 52%;
+  background:
+    linear-gradient(90deg, rgba(20, 17, 23, 0.18), rgba(20, 17, 23, 0.72)),
+    var(--edgar-asset-guardian) center 42% / cover no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+auth-anon-layout::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--edgar-asset-constellation) no-repeat center;
+  background-size: cover;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+app-login,
+app-lock {
+  position: relative;
+  z-index: 1;
+}
+bit-landing-header header {
+  background: transparent !important;
+}
+bit-landing-layout > div,
+bit-landing-content > div {
+  background: transparent !important;
+}
+bit-landing-footer svg {
+  opacity: 0.15 !important;
+}
+bit-landing-hero svg {
+  display: none !important;
+}
+bit-landing-hero::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  background: var(--edgar-asset-mark) center / contain no-repeat;
+}
+bit-landing-hero h1 {
+  font-family: var(--edgar-font-display) !important;
+  font-size: 32px !important;
+  font-weight: var(--edgar-font-weight-semibold) !important;
+  letter-spacing: 0.01em !important;
+  color: var(--edgar-color-text) !important;
+}
+@media (min-width: 1024px) {
+  bit-landing-content > div {
+    align-items: flex-end !important;
+    padding: 64px 8vw 80px 52% !important;
+  }
+  bit-landing-card,
+  bit-base-card {
+    width: min(420px, 100%) !important;
+  }
+}
+
+// Auth form card: raised surface, hairline border, generous padding.
+app-login form,
+app-lock form,
+auth-anon-layout form,
+auth-input-password form {
+  position: relative;
+  z-index: 1;
+  background: var(--edgar-color-surface);
+  border: 1px solid var(--edgar-color-border);
+  border-radius: var(--edgar-radius-lg);
+  box-shadow: var(--edgar-shadow-md);
+  padding: 32px;
+}
+app-login form h1,
+app-login form h2,
+app-lock form h1,
+app-lock form h2 {
+  font-family: var(--edgar-font-display);
+  color: var(--edgar-color-text);
+}
+
+// ---------------------------------------------------------------------------
+// Inputs. Checkbox/radio/range/file/color/submit/button/hidden are excluded
+// so native controls keep their metrics; text-entry controls get the full
+// v2 treatment (44px height, inset canvas, focus ring).
+// ---------------------------------------------------------------------------
+app-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),
+app-root select,
+app-root textarea {
+  background: var(--edgar-color-bg);
+  color: var(--edgar-color-text);
+  border: 1px solid var(--edgar-color-border-strong);
+  border-radius: var(--edgar-radius-md);
+  min-height: var(--edgar-input-height);
+  padding: 10px 14px;
+  font-family: var(--edgar-font-sans);
+  font-size: var(--edgar-font-size-md);
+  line-height: var(--edgar-line-height-base);
+  transition: border-color var(--edgar-motion-fast) var(--edgar-motion-ease),
+    box-shadow var(--edgar-motion-fast) var(--edgar-motion-ease);
+}
+app-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):focus,
+app-root select:focus,
+app-root textarea:focus {
+  border-color: var(--edgar-color-primary);
+  outline: none;
+  box-shadow: var(--edgar-shadow-focus);
+}
+app-root input::placeholder,
+app-root textarea::placeholder {
+  color: var(--edgar-color-text-muted);
+}
+app-root input[type="checkbox"],
+app-root input[type="radio"] {
+  accent-color: var(--edgar-color-primary);
+  width: 16px;
+  height: 16px;
+}
+app-root select {
+  cursor: pointer;
+}
+
+// ---------------------------------------------------------------------------
+// Buttons. ONLY primary/submit variants are styled — never a generic button
+// selector, so icon controls and secondary/ghost buttons keep their upstream
+// metrics. Primary: dusty rose fill with dark plum ink (8.0:1 contrast).
+// ---------------------------------------------------------------------------
+button[buttontype="primary"],
+button[bitbuttontype="primary"],
+app-root button[type="submit"],
+app-root input[type="submit"] {
+  background: var(--edgar-color-primary);
+  color: var(--edgar-color-primary-ink);
+  border: 1px solid transparent;
+  border-radius: var(--edgar-radius-md);
+  min-height: var(--edgar-button-height);
+  padding: 0 20px;
+  font-family: var(--edgar-font-sans);
+  font-size: var(--edgar-font-size-md);
+  font-weight: var(--edgar-font-weight-semibold);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: var(--edgar-shadow-sm);
+  transition: background var(--edgar-motion-fast) var(--edgar-motion-ease),
+    transform var(--edgar-motion-fast) var(--edgar-motion-ease),
+    box-shadow var(--edgar-motion-fast) var(--edgar-motion-ease);
+}
+button[buttontype="primary"]:hover,
+button[bitbuttontype="primary"]:hover,
+app-root button[type="submit"]:hover,
+app-root input[type="submit"]:hover {
+  background: var(--edgar-color-primary-hover);
+  transform: var(--edgar-motion-lift);
+  box-shadow: var(--edgar-shadow-md);
+}
+button[buttontype="primary"]:active,
+button[bitbuttontype="primary"]:active,
+app-root button[type="submit"]:active,
+app-root input[type="submit"]:active {
+  transform: none;
+}
+button[buttontype="primary"]:disabled,
+button[bitbuttontype="primary"]:disabled,
+app-root button[type="submit"]:disabled,
+app-root input[type="submit"]:disabled {
+  background: var(--edgar-color-surface-hover);
+  color: var(--edgar-color-text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+// ---------------------------------------------------------------------------
+// Navigation / sidebar. The upstream shell keeps an inline 18.5rem grid;
+// target only the expanded state so the native collapse control still works.
+// ---------------------------------------------------------------------------
+#bit-side-nav {
+  background: var(--edgar-color-surface) !important;
+  color: var(--edgar-color-text-secondary) !important;
+  border-right: 1px solid var(--edgar-color-border);
+}
+#bit-side-nav[style*="width: 18.5rem"] {
+  width: var(--edgar-nav-width) !important;
+}
+@media (min-width: 1024px) {
+  app-layout bit-layout > div[cdktrapfocus][style*="18.5rem"] {
+    grid-template-columns: var(--edgar-nav-width) minmax(0, 1fr) 0px !important;
+  }
+}
+#bit-side-nav bit-nav-logo a {
+  height: 64px !important;
+}
+#bit-side-nav a[data-testid="nav-item-interactive"] {
+  display: flex !important;
+  align-items: center;
+  width: calc(100% - 16px) !important;
+  min-height: var(--edgar-nav-item-height) !important;
+  margin: 2px 8px !important;
+  padding: 0 12px !important;
+  border-radius: var(--edgar-radius-md) !important;
+  color: var(--edgar-color-text-secondary) !important;
+  font-size: var(--edgar-font-size-md) !important;
+  font-weight: var(--edgar-font-weight-medium) !important;
+  line-height: 1.4 !important;
+  transition: background var(--edgar-motion-fast) var(--edgar-motion-ease),
+    color var(--edgar-motion-fast) var(--edgar-motion-ease);
+}
+#bit-side-nav a[data-testid="nav-item-interactive"]:hover {
+  background: var(--edgar-color-surface-hover) !important;
+  color: var(--edgar-color-text) !important;
+}
+#bit-side-nav a[data-testid="nav-item-interactive"][aria-current="page"] {
+  background: var(--edgar-color-primary-soft) !important;
+  color: var(--edgar-color-primary) !important;
+  font-weight: var(--edgar-font-weight-semibold) !important;
+}
+#bit-side-nav bit-nav-divider > div {
+  background: var(--edgar-color-border) !important;
+  margin: 8px 12px !important;
+}
+
+// ---------------------------------------------------------------------------
+// Page header and main canvas. Remove the upstream negative-margin banner and
+// replace it with a calm editorial header: serif title, one primary action.
+// ---------------------------------------------------------------------------
+main#main-content {
+  min-width: 0 !important;
+  padding: var(--edgar-gutter) !important;
+  background: var(--edgar-color-bg) !important;
+}
+app-vault-header header {
+  margin: 0 0 20px !important;
+  padding: 0 0 20px !important;
+  border-bottom: 1px solid var(--edgar-color-border) !important;
+  background: transparent !important;
+}
+app-vault-header h1 {
+  font-family: var(--edgar-font-display) !important;
+  font-size: var(--edgar-font-size-2xl) !important;
+  font-weight: var(--edgar-font-weight-semibold) !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--edgar-color-text) !important;
+}
+
+// ---------------------------------------------------------------------------
+// Vault list rows. Web Vault 2026.11.5 renders native table rows with the
+// appvaultcipherrow attribute; bit-item does not exist in this build. Target
+// the real row contract and rebuild density, type and icon treatment.
+// ---------------------------------------------------------------------------
+app-root table {
+  font-size: var(--edgar-font-size-md);
+  line-height: 1.45;
+}
+app-root thead th {
+  padding: 10px 12px !important;
+  border-bottom: 1px solid var(--edgar-color-border-strong) !important;
+  color: var(--edgar-color-text-muted) !important;
+  font-size: var(--edgar-font-size-xs) !important;
+  font-weight: var(--edgar-font-weight-semibold) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+app-root tr[appvaultcipherrow] td {
+  height: var(--edgar-row-height) !important;
+  padding: 8px 12px !important;
+  border-bottom: 1px solid var(--edgar-color-border) !important;
+  color: var(--edgar-color-text-secondary) !important;
+  vertical-align: middle !important;
+}
+app-root tr[appvaultcipherrow]:hover {
+  background: var(--edgar-color-surface-hover);
+}
+app-root tr[appvaultcipherrow] button[bitlink] {
+  color: var(--edgar-color-text) !important;
+  font-size: var(--edgar-font-size-md) !important;
+  font-weight: var(--edgar-font-weight-medium) !important;
+  line-height: 1.35 !important;
+}
+app-root tr[appvaultcipherrow] button[bitlink] .tw-text-muted,
+app-root tr[appvaultcipherrow] button[bitlink] small {
+  color: var(--edgar-color-text-muted) !important;
+  font-size: var(--edgar-font-size-xs) !important;
+  line-height: 1.4 !important;
+}
+app-vault-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+  width: 32px !important;
+  height: 32px !important;
+  border: 1px solid var(--edgar-color-border);
+  border-radius: var(--edgar-radius-md);
+  background: var(--edgar-color-surface-raised);
+  color: var(--edgar-color-lavender) !important;
+}
+app-vault-icon .bwi {
+  font-size: 15px !important;
+}
+
+// Filter rail: quiet surface, compact rows, no native blue borders.
+app-vault-filter [data-testid="filters"] {
+  background: var(--edgar-color-surface) !important;
+  border: 1px solid var(--edgar-color-border) !important;
+  border-radius: var(--edgar-radius-lg) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+app-vault-filter [data-testid="filters-header"] {
+  padding: 12px 16px !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--edgar-color-border) !important;
+  color: var(--edgar-color-text-muted) !important;
+  font-size: var(--edgar-font-size-xs) !important;
+  font-weight: var(--edgar-font-weight-semibold) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+app-vault-filter [data-testid="filters-body"] {
+  padding: 12px !important;
+}
+app-vault-filter .filter-heading {
+  min-height: 32px;
+}
+app-vault-filter .filter-button {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  min-height: 32px !important;
+  padding: 6px 8px !important;
+  border-radius: var(--edgar-radius-sm) !important;
+  color: var(--edgar-color-text-secondary) !important;
+  font-size: var(--edgar-font-size-sm) !important;
+  line-height: 1.35 !important;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+app-vault-filter .filter-button h3 {
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+app-vault-filter .filter-button:hover,
+app-vault-filter .filter-button.active,
+app-vault-filter .filter-button h3.active {
+  background: var(--edgar-color-surface-hover) !important;
+  color: var(--edgar-color-primary) !important;
+}
+app-vault-filter .filter-options {
+  padding-left: 8px;
+}
+
+// ---------------------------------------------------------------------------
+// Cards, panels and section surfaces
+// ---------------------------------------------------------------------------
+.card,
+.panel,
+app-root bit-section {
+  background: var(--edgar-color-surface);
+  border: 1px solid var(--edgar-color-border);
+  border-radius: var(--edgar-radius-lg);
+  box-shadow: var(--edgar-shadow-sm);
+  color: var(--edgar-color-text);
+}
+
+// ---------------------------------------------------------------------------
+// Dialogs and dropdown menus. Colors inherit from the semantic variables;
+// these additive rules add shape, depth and hover hierarchy. Native dialog
+// backdrops get the plum overlay.
+// ---------------------------------------------------------------------------
+dialog::backdrop {
+  background: var(--edgar-color-overlay);
+}
+bit-dialog {
+  font-family: var(--edgar-font-sans);
+  color: var(--edgar-color-text);
+}
+bit-dialog h2,
+bit-dialog h3 {
+  font-family: var(--edgar-font-display);
+  font-weight: var(--edgar-font-weight-semibold);
+  color: var(--edgar-color-text);
+}
+app-root [role="menu"],
+app-root [role="listbox"] {
+  background: var(--edgar-color-surface-raised);
+  border: 1px solid var(--edgar-color-border);
+  border-radius: var(--edgar-radius-md);
+  box-shadow: var(--edgar-shadow-lg);
+  padding: 6px;
+}
+app-root [role="menuitem"],
+app-root [role="option"] {
+  color: var(--edgar-color-text-secondary);
+  border-radius: var(--edgar-radius-sm);
+  font-size: var(--edgar-font-size-md);
+}
+app-root [role="menuitem"]:hover,
+app-root [role="option"]:hover {
+  background: var(--edgar-color-surface-hover);
+  color: var(--edgar-color-text);
+}
+
+// ---------------------------------------------------------------------------
+// Tables (reports, admin-style lists inside the vault)
+// ---------------------------------------------------------------------------
+app-root table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--edgar-font-size-sm);
+}
+app-root th {
+  text-align: left;
+  color: var(--edgar-color-text-muted);
+  font-size: var(--edgar-font-size-xs);
+  font-weight: var(--edgar-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--edgar-color-border-strong);
+}
+app-root td {
+  padding: 12px;
+  color: var(--edgar-color-text-secondary);
+  border-bottom: 1px solid var(--edgar-color-border);
+}
+app-root tbody tr {
+  transition: background var(--edgar-motion-fast) var(--edgar-motion-ease);
+}
+app-root tbody tr:hover {
+  background: var(--edgar-color-surface-hover);
+}
+
+// ---------------------------------------------------------------------------
+// Status text (error / warning / success / empty / loading). Best-effort
+// additive recolor via class-substring hooks — Tailwind utility names are
+// stable across this web vault version; surfaces and empty/loading states
+// inherit the semantic variables defined at :root. Text only: no layout or
+// control is restructured.
+// ---------------------------------------------------------------------------
+app-root [class*="text-danger"] {
+  color: var(--edgar-color-danger);
+}
+app-root [class*="text-warning"] {
+  color: var(--edgar-color-warning);
+}
+app-root [class*="text-success"] {
+  color: var(--edgar-color-success);
+}
+app-root [class*="text-muted"] {
+  color: var(--edgar-color-text-muted);
+}
+bit-form-control [class*="text-danger"],
+bit-form-field [class*="text-danger"] {
+  color: var(--edgar-color-danger);
+  font-size: var(--edgar-font-size-sm);
+}
+
+// ---------------------------------------------------------------------------
+// Mobile layout (<= 768px): decorations off, 44px touch targets, tighter
+// cards, nav reads as a top bar instead of a side rail.
+// ---------------------------------------------------------------------------
+@media (max-width: 768px) {
+  auth-anon-layout::before,
+  auth-anon-layout::after {
+    display: none;
+  }
+  bit-landing-content > div {
+    align-items: center !important;
+    padding: 24px 16px 48px !important;
+  }
+  bit-landing-card,
+  bit-base-card {
+    width: min(420px, 100%) !important;
+  }
+  app-login form,
+  app-lock form,
+  auth-anon-layout form,
+  auth-input-password form {
+    padding: 20px;
+    border-radius: var(--edgar-radius-md);
+  }
+  main#main-content {
+    padding: var(--edgar-gutter) !important;
+  }
+  app-vault-header header {
+    margin-bottom: 16px !important;
+    padding-bottom: 16px !important;
+  }
+  app-vault-header h1 {
+    font-size: 24px !important;
+  }
+  app-vault > div[class*="tw-flex-row"][class*="-tw-mx-2"] {
+    flex-direction: column !important;
+  }
+  app-vault > div[class*="tw-flex-row"][class*="-tw-mx-2"] > div {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  app-vault-filter [data-testid="filters-body"] {
+    max-height: 240px;
+    overflow-y: auto;
+  }
+  #bit-side-nav {
+    border-right: none;
+  }
+  button[buttontype="primary"],
+  button[bitbuttontype="primary"],
+  app-root button[type="submit"],
+  app-root input[type="submit"] {
+    min-height: var(--edgar-button-height-mobile);
+    padding: 0 18px;
+  }
+  #bit-side-nav a[data-testid="nav-item-interactive"] {
+    min-height: var(--edgar-min-touch) !important;
+  }
+  app-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),
+  app-root select,
+  app-root textarea {
+    min-height: var(--edgar-min-touch);
+    font-size: var(--edgar-font-size-lg);
+  }
+  app-root tr[appvaultcipherrow] td {
+    height: 60px !important;
+    padding: 8px !important;
+  }
+  .card,
+  .panel,
+  app-root bit-section {
+    border-radius: var(--edgar-radius-md);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Reduced motion: disable transforms, transitions and animations.
+// ---------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  button[buttontype="primary"]:hover,
+  button[bitbuttontype="primary"]:hover,
+  app-root button[type="submit"]:hover,
+  app-root input[type="submit"]:hover {
+    transform: none !important;
+  }
+}

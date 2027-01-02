@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-labelledby="title desc">
+  <title id="title">EDGAR Vault</title>
+  <desc id="desc">月隙守護標誌與 EDGAR Vault 字標</desc>
+  <g transform="translate(4 4)">
+    <path d="M32 4 54 12v18c0 14-9 24-22 30C19 54 10 44 10 30V12L32 4Z" fill="#211A29" stroke="#D7A3C2" stroke-width="2"/>
+    <mask id="m"><rect width="64" height="64" fill="white"/><circle cx="39" cy="25" r="15" fill="black"/></mask>
+    <circle cx="30" cy="31" r="16" fill="#F1D9A7" mask="url(#m)"/>
+    <circle cx="30" cy="34" r="3.2" fill="#17121D"/><path d="m30 37-2.2 7h4.4L30 37Z" fill="#17121D"/>
+    <path d="M49 8c.8 4.7 3.3 7.2 8 8-4.7.8-7.2 3.3-8 8-.8-4.7-3.3-7.2-8-8 4.7-.8 7.2-3.3 8-8Z" fill="#9FD8C0"/>
+  </g>
+  <text x="82" y="34" fill="#F4EDF2" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="25" font-weight="700" letter-spacing="2">EDGAR</text>
+  <text x="82" y="57" fill="#B8A6D9" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="14" font-weight="500" letter-spacing="6">VAULT</text>
+</svg>

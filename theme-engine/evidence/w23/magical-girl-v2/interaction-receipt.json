@@ -1,0 +1,23 @@
+{
+  "observed_at": "2027-01-02T18:30:23.119Z",
+  "checks": {
+    "focus_visible": true,
+    "nav_collapse_and_restore": true,
+    "reduced_motion": true,
+    "no_external_runtime_resources": true
+  },
+  "focus": {
+    "outline": "3px none rgb(244, 237, 242)",
+    "boxShadow": "rgba(217, 194, 242, 0.28) 0px 0px 0px 3px"
+  },
+  "nav": {
+    "before": "248px",
+    "collapsed": "65px",
+    "expanded": "248px"
+  },
+  "motion": {
+    "transitionDuration": "1e-05s",
+    "animationDuration": "1e-05s"
+  },
+  "external_resources": []
+}

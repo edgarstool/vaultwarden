@@ -44,3 +44,13 @@
 - V2 encryption 升級為單向；1.38.0 DB migration 無官方 downgrade，rollback 必須依升級前 DB backup，且不得已有 V2 帳號。
 - 1.38.0 修復兩個 Medium advisory；不建議長期回退到 1.37.5。
 - CSP 保留 connector HTML 例外與 official injection knobs；主題只使用 data URI／system font，不額外放寬 CSP。
+
+## W23-A / Design System v2 已整合結論
+
+- `magical-girl-v2 2.0.0` 已 pin 並實測於 Vaultwarden `1.38.0`／Web Vault `2026.11.5`。
+- 本版 Web Vault 的密碼庫列元件是原生 `tr[appvaultcipherrow]`，不是 `bit-item`；theme 已依實際 DOM 重構列高、字級、icon tile 與 hover。
+- 側欄外殼由 inline `grid-template-columns` 與 nav inline width 控制；v2 只覆寫 expanded state，實測 collapse 248px→65px→248px 正常。
+- 完整 upstream semantic map（background、foreground、border、brand、status、illustration）已重新對齊，避免只改 marker 卻殘留原生藍白介面。
+- 登入使用原創月狐 WebP（153KB）內聯；CSS 約 235KB，無外部 script／font／image request。
+- 重啟持久、v1↔v2 切換、native CSS 精確回退皆 PASS；回退 SHA-256 與 baseline 完全一致。
+- 實體 iPhone Safari 與官方 client 仍未測，標記 UNVERIFIED。

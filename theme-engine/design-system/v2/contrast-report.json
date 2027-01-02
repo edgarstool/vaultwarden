@@ -1,0 +1,203 @@
+{
+  "standard": "WCAG 2.1",
+  "method": "Relative luminance (sRGB), (L1 + 0.05) / (L2 + 0.05)",
+  "source": "tokens.json",
+  "passed": true,
+  "summary": {
+    "checks": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "foreground": "text",
+      "background": "bg",
+      "foreground_hex": "#F4EDF2",
+      "background_hex": "#141117",
+      "usage": "Primary text on canvas",
+      "minimum": 4.5,
+      "measured": 16.25,
+      "pass": true
+    },
+    {
+      "foreground": "text",
+      "background": "surface",
+      "foreground_hex": "#F4EDF2",
+      "background_hex": "#1C181F",
+      "usage": "Primary text on surface",
+      "minimum": 4.5,
+      "measured": 15.2,
+      "pass": true
+    },
+    {
+      "foreground": "text",
+      "background": "surface-raised",
+      "foreground_hex": "#F4EDF2",
+      "background_hex": "#242029",
+      "usage": "Primary text on raised surface",
+      "minimum": 4.5,
+      "measured": 13.89,
+      "pass": true
+    },
+    {
+      "foreground": "text-secondary",
+      "background": "bg",
+      "foreground_hex": "#C8BBCB",
+      "background_hex": "#141117",
+      "usage": "Secondary text on canvas",
+      "minimum": 4.5,
+      "measured": 10.18,
+      "pass": true
+    },
+    {
+      "foreground": "text-secondary",
+      "background": "surface",
+      "foreground_hex": "#C8BBCB",
+      "background_hex": "#1C181F",
+      "usage": "Secondary text on surface",
+      "minimum": 4.5,
+      "measured": 9.52,
+      "pass": true
+    },
+    {
+      "foreground": "text-muted",
+      "background": "bg",
+      "foreground_hex": "#9B8EA2",
+      "background_hex": "#141117",
+      "usage": "Muted text on canvas",
+      "minimum": 4.5,
+      "measured": 6.05,
+      "pass": true
+    },
+    {
+      "foreground": "text-muted",
+      "background": "surface",
+      "foreground_hex": "#9B8EA2",
+      "background_hex": "#1C181F",
+      "usage": "Muted text on surface",
+      "minimum": 4.5,
+      "measured": 5.65,
+      "pass": true
+    },
+    {
+      "foreground": "primary-ink",
+      "background": "primary",
+      "foreground_hex": "#2A1624",
+      "background_hex": "#D7A3C2",
+      "usage": "Primary button label",
+      "minimum": 4.5,
+      "measured": 8.0,
+      "pass": true
+    },
+    {
+      "foreground": "primary-ink",
+      "background": "primary-hover",
+      "foreground_hex": "#2A1624",
+      "background_hex": "#E5B7D3",
+      "usage": "Primary button hover label",
+      "minimum": 4.5,
+      "measured": 9.72,
+      "pass": true
+    },
+    {
+      "foreground": "focus",
+      "background": "bg",
+      "foreground_hex": "#D9C2F2",
+      "background_hex": "#141117",
+      "usage": "Focus ring on canvas",
+      "minimum": 3.0,
+      "measured": 11.54,
+      "pass": true
+    },
+    {
+      "foreground": "focus",
+      "background": "surface",
+      "foreground_hex": "#D9C2F2",
+      "background_hex": "#1C181F",
+      "usage": "Focus ring on surface",
+      "minimum": 3.0,
+      "measured": 10.79,
+      "pass": true
+    },
+    {
+      "foreground": "border-strong",
+      "background": "bg",
+      "foreground_hex": "#74617E",
+      "background_hex": "#141117",
+      "usage": "Input boundary on canvas",
+      "minimum": 3.0,
+      "measured": 3.34,
+      "pass": true
+    },
+    {
+      "foreground": "border-strong",
+      "background": "surface",
+      "foreground_hex": "#74617E",
+      "background_hex": "#1C181F",
+      "usage": "Input boundary on surface",
+      "minimum": 3.0,
+      "measured": 3.13,
+      "pass": true
+    },
+    {
+      "foreground": "danger",
+      "background": "surface",
+      "foreground_hex": "#E89AA8",
+      "background_hex": "#1C181F",
+      "usage": "Danger text on surface",
+      "minimum": 4.5,
+      "measured": 8.02,
+      "pass": true
+    },
+    {
+      "foreground": "warning",
+      "background": "surface",
+      "foreground_hex": "#E5C07B",
+      "background_hex": "#1C181F",
+      "usage": "Warning text on surface",
+      "minimum": 4.5,
+      "measured": 10.13,
+      "pass": true
+    },
+    {
+      "foreground": "success",
+      "background": "surface",
+      "foreground_hex": "#92CDAE",
+      "background_hex": "#1C181F",
+      "usage": "Success text on surface",
+      "minimum": 4.5,
+      "measured": 9.64,
+      "pass": true
+    },
+    {
+      "foreground": "lavender",
+      "background": "surface",
+      "foreground_hex": "#B8A6D9",
+      "background_hex": "#1C181F",
+      "usage": "Lavender accent text on surface",
+      "minimum": 4.5,
+      "measured": 7.91,
+      "pass": true
+    },
+    {
+      "foreground": "cream",
+      "background": "surface",
+      "foreground_hex": "#F1D9A7",
+      "background_hex": "#1C181F",
+      "usage": "Cream accent text on surface",
+      "minimum": 4.5,
+      "measured": 12.69,
+      "pass": true
+    },
+    {
+      "foreground": "mint",
+      "background": "surface",
+      "foreground_hex": "#9FD8C0",
+      "background_hex": "#1C181F",
+      "usage": "Mint accent text on surface",
+      "minimum": 4.5,
+      "measured": 10.88,
+      "pass": true
+    }
+  ]
+}

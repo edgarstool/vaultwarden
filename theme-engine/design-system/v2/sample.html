@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDGAR Vault Design System v2・月隙守護・互動原型</title>
+<style>
+/* ==========================================================================
+   EDGAR Vault Design System v2 — 月隙守護 (Moon-Gap Guardian)
+   Interactive prototype. Tokens mirror design-system/v2/tokens.json.
+   Dark plum canvas, dusty rose primary, lavender/cream/mint accents.
+   System font stacks only (Noto Sans/Serif CJK TC first). No external
+   scripts, fonts or images; artwork referenced locally from assets/.
+   ========================================================================== */
+:root{
+  --bg:#141117; --surface:#1C181F; --surface-raised:#242029; --surface-hover:#2B2531;
+  --text:#F4EDF2; --text-secondary:#C8BBCB; --text-muted:#9B8EA2;
+  --border:#3C3342; --border-strong:#74617E;
+  --primary:#D7A3C2; --primary-hover:#E5B7D3; --primary-ink:#2A1624;
+  --lavender:#B8A6D9; --cream:#F1D9A7; --mint:#9FD8C0;
+  --success:#92CDAE; --warning:#E5C07B; --danger:#E89AA8; --focus:#D9C2F2;
+  --overlay:rgba(9,7,11,.72);
+  --primary-soft:#362B36; --primary-soft-border:#725A6F;
+  --lavender-soft:#322C39; --lavender-soft-border:#675B77;
+  --cream-soft:#3A3332; --cream-soft-border:#7B6D65;
+  --mint-soft:#2E3336; --mint-soft-border:#5F6D6E;
+  --success-soft:#2D3133; --success-soft-border:#5A6968;
+  --warning-soft:#38302C; --warning-soft-border:#776456;
+  --danger-soft:#392A32; --danger-soft-border:#785766;
+  --font-sans:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",serif;
+  --font-mono:"Noto Sans Mono CJK TC","SFMono-Regular","Cascadia Code",Menlo,Consolas,monospace;
+  --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:16px; --fs-xl:20px; --fs-2xl:28px; --fs-3xl:40px;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700;
+  --lh-tight:1.25; --lh-snug:1.4; --lh-base:1.65; --lh-relaxed:1.8;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px;
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:20px; --r-pill:999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.24);
+  --shadow-md:0 8px 24px rgba(0,0,0,.28);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.40);
+  --shadow-focus:0 0 0 3px rgba(217,194,242,.28);
+  --motion-fast:120ms; --motion-base:180ms; --motion-slow:320ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --nav-w:248px; --topbar-h:68px; --content-max:1440px; --detail-w:440px;
+  --gutter:24px; --gutter-mobile:16px;
+  --btn-h:40px; --btn-h-mobile:44px; --input-h:44px; --row-h:64px; --nav-item-h:40px;
+  --focus-ring:3px; --touch:44px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none!important;}
+html{scrollbar-width:thin;scrollbar-color:var(--text-muted) var(--surface-raised);}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-sans);font-size:var(--fs-md);font-weight:var(--fw-regular);
+  line-height:var(--lh-base);-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:var(--lh-tight);font-weight:var(--fw-semibold);}
+p{margin:0;}
+ul,ol{margin:0;padding:0;list-style:none;}
+button{font-family:inherit;}
+img{display:block;}
+::selection{background:var(--primary-soft-border);color:var(--text);}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:var(--surface-raised);}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:var(--r-sm);}
+::-webkit-scrollbar-thumb:hover{background:var(--text-muted);}
+:focus-visible{outline:var(--focus-ring) solid var(--focus);outline-offset:2px;border-radius:var(--r-sm);}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:500;background:var(--primary);color:var(--primary-ink);padding:10px 16px;border-radius:0 0 var(--r-md) 0;font-weight:var(--fw-semibold);}
+.skip-link:focus{left:0;}
+.mono{font-family:var(--font-mono);font-size:var(--fs-sm);letter-spacing:.02em;}
+.link{color:var(--primary);text-decoration:none;border-bottom:1px solid var(--border-strong);padding-bottom:1px;transition:color var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease);}
+.link:hover{color:var(--primary-hover);border-color:var(--primary);}
+.svg-icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--btn-h);padding:0 20px;border-radius:var(--r-md);
+  border:1px solid transparent;font-size:var(--fs-md);font-weight:var(--fw-semibold);
+  letter-spacing:.02em;cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:background var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease),transform var(--motion-fast) var(--ease),box-shadow var(--motion-fast) var(--ease);
+}
+.btn:active{transform:none;}
+.btn-primary{background:var(--primary);color:var(--primary-ink);box-shadow:var(--shadow-sm);}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.btn-secondary{background:var(--surface-raised);border-color:var(--border-strong);color:var(--text-secondary);}
+.btn-secondary:hover{background:var(--surface-hover);color:var(--text);}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-secondary);}
+.btn-ghost:hover{background:var(--surface-hover);color:var(--text);}
+.btn-danger{background:var(--danger-soft);border-color:var(--danger-soft-border);color:var(--danger);}
+.btn-danger:hover{background:var(--danger-soft-border);border-color:var(--danger);color:var(--text);}
+.btn:disabled,.btn[disabled]{background:var(--surface-hover);border-color:transparent;color:var(--text-muted);box-shadow:none;cursor:not-allowed;transform:none;}
+.btn-sm{min-height:32px;padding:0 14px;font-size:var(--fs-sm);}
+.btn-block{width:100%;}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:36px;height:36px;border-radius:var(--r-md);border:1px solid transparent;
+  background:transparent;color:var(--text-muted);cursor:pointer;
+  transition:background var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease);
+}
+.icon-btn:hover{background:var(--surface-hover);color:var(--text);}
+.icon-btn.sm{width:30px;height:30px;}
+.icon-btn.sm .svg-icon{width:16px;height:16px;}
+
+/* ---------- inputs ---------- */
+.field{display:block;margin-bottom:var(--sp-4);}
+.field > span.lbl{display:block;color:var(--text-secondary);font-size:var(--fs-sm);font-weight:var(--fw-medium);letter-spacing:.02em;margin-bottom:6px;}
+.input, .select, .textarea{
+  width:100%;background:var(--bg);color:var(--text);
+  border:1px solid var(--border-strong);border-radius:var(--r-md);
+  min-height:var(--input-h);padding:10px 14px;
+  font-family:var(--font-sans);font-size:var(--fs-md);line-height:var(--lh-base);
+  transition:border-color var(--motion-fast) var(--ease),box-shadow var(--motion-fast) var(--ease);
+}
+.textarea{min-height:96px;resize:vertical;}
+.input::placeholder,.textarea::placeholder{color:var(--text-muted);}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--primary);outline:none;box-shadow:var(--shadow-focus);}
+.input:disabled,.select:disabled{background:var(--surface-raised);color:var(--text-muted);cursor:not-allowed;}
+.input.demo-focus{border-color:var(--primary);box-shadow:var(--shadow-focus);}
+.input.demo-error{border-color:var(--danger);}
+.input-affix{position:relative;display:flex;align-items:center;}
+.input-affix .input{padding-right:48px;}
+.input-affix .icon-btn{position:absolute;right:6px;}
+.input-icon{position:relative;display:flex;align-items:center;}
+.input-icon .svg-icon{position:absolute;left:14px;color:var(--text-muted);pointer-events:none;}
+.input-icon .input{padding-left:42px;}
+.field-error{display:flex;align-items:center;gap:6px;color:var(--danger);font-size:var(--fs-sm);margin-top:6px;}
+.field-error .svg-icon{width:14px;height:14px;}
+.checkbox{display:flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:var(--fs-sm);cursor:pointer;}
+.checkbox input{accent-color:var(--primary);width:16px;height:16px;cursor:pointer;}
+.divider{display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:var(--fs-xs);margin:var(--sp-4) 0;}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border);}
+
+/* ---------- tags, chips, cards ---------- */
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:var(--fw-medium);letter-spacing:.02em;border:1px solid transparent;white-space:nowrap;}
+.tag-primary{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary);}
+.tag-lavender{background:var(--lavender-soft);border-color:var(--lavender-soft-border);color:var(--lavender);}
+.tag-cream{background:var(--cream-soft);border-color:var(--cream-soft-border);color:var(--cream);}
+.tag-mint{background:var(--mint-soft);border-color:var(--mint-soft-border);color:var(--mint);}
+.tag-success{background:var(--success-soft);border-color:var(--success-soft-border);color:var(--success);}
+.tag-warning{background:var(--warning-soft);border-color:var(--warning-soft-border);color:var(--warning);}
+.tag-danger{background:var(--danger-soft);border-color:var(--danger-soft-border);color:var(--danger);}
+.tag-muted{background:var(--surface-raised);border-color:var(--border);color:var(--text-muted);}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 14px;
+  border-radius:var(--r-pill);border:1px solid var(--border);background:transparent;
+  color:var(--text-secondary);font-size:var(--fs-sm);font-weight:var(--fw-medium);
+  cursor:pointer;white-space:nowrap;
+  transition:background var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease);
+}
+.chip:hover{background:var(--surface-hover);color:var(--text);}
+.chip.active{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary);font-weight:var(--fw-semibold);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);}
+.card-pad{padding:var(--sp-6);}
+.card-title{font-family:var(--font-display);font-size:var(--fs-lg);font-weight:var(--fw-semibold);margin-bottom:var(--sp-1);}
+.card-sub{color:var(--text-muted);font-size:var(--fs-sm);margin-bottom:var(--sp-5);}
+
+/* ---------- favicon tiles ---------- */
+.tile{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--r-md);font-weight:var(--fw-bold);font-size:15px;border:1px solid transparent;}
+.tile.lg{width:52px;height:52px;font-size:22px;border-radius:var(--r-lg);}
+.tile.sm{width:30px;height:30px;font-size:13px;border-radius:var(--r-sm);}
+.tile-primary{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary);}
+.tile-lavender{background:var(--lavender-soft);border-color:var(--lavender-soft-border);color:var(--lavender);}
+.tile-cream{background:var(--cream-soft);border-color:var(--cream-soft-border);color:var(--cream);}
+.tile-mint{background:var(--mint-soft);border-color:var(--mint-soft-border);color:var(--mint);}
+.tile-danger{background:var(--danger-soft);border-color:var(--danger-soft-border);color:var(--danger);}
+
+/* ---------- skeleton ---------- */
+.skeleton{position:relative;overflow:hidden;background:var(--surface-raised);border-radius:var(--r-sm);}
+.skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(244,237,242,.05),transparent);animation:shimmer 1.4s infinite;}
+@keyframes shimmer{to{transform:translateX(100%);}}
+.sk-row{display:flex;align-items:center;gap:14px;height:var(--row-h);padding:0 16px;border-bottom:1px solid var(--border);}
+.sk-line{height:12px;border-radius:var(--r-sm);}
+
+/* ---------- alerts ---------- */
+.alert{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-snug);border:1px solid transparent;}
+.alert .svg-icon{margin-top:2px;}
+.alert-warning{background:var(--warning-soft);border-color:var(--warning-soft-border);color:var(--warning);}
+.alert-danger{background:var(--danger-soft);border-color:var(--danger-soft-border);color:var(--danger);}
+.alert-info{background:var(--lavender-soft);border-color:var(--lavender-soft-border);color:var(--lavender);}
+.alert-success{background:var(--success-soft);border-color:var(--success-soft-border);color:var(--success);}
+.alert-body{flex:1;color:var(--text-secondary);}
+.alert-body strong{color:var(--text);font-weight:var(--fw-semibold);}
+
+/* ---------- empty state ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);padding:var(--sp-10) var(--sp-6);text-align:center;color:var(--text-muted);}
+.empty .empty-mark{width:56px;height:56px;opacity:.5;}
+.empty h3{color:var(--text-secondary);font-size:var(--fs-lg);font-family:var(--font-display);}
+.empty p{font-size:var(--fs-sm);max-width:34ch;}
+
+/* ==========================================================================
+   Preview bar
+   ========================================================================== */
+.preview-bar{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:var(--sp-6);
+  padding:0 var(--gutter);min-height:56px;flex-wrap:wrap;
+  background:var(--surface);border-bottom:1px solid var(--border);
+}
+.preview-brand{display:flex;align-items:center;gap:10px;font-weight:var(--fw-bold);letter-spacing:.02em;white-space:nowrap;}
+.preview-brand img{width:26px;height:26px;}
+.preview-brand em{font-style:normal;color:var(--text-muted);font-weight:var(--fw-medium);font-size:var(--fs-sm);}
+.preview-nav{display:flex;gap:4px;flex-wrap:wrap;}
+.preview-nav button{
+  min-height:36px;padding:0 16px;border-radius:var(--r-pill);border:1px solid transparent;
+  background:transparent;color:var(--text-secondary);font-size:var(--fs-sm);font-weight:var(--fw-medium);
+  cursor:pointer;transition:background var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease);
+}
+.preview-nav button:hover{background:var(--surface-hover);color:var(--text);}
+.preview-nav button.active{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary);font-weight:var(--fw-semibold);}
+.preview-meta{margin-left:auto;color:var(--text-muted);font-size:var(--fs-xs);letter-spacing:.08em;white-space:nowrap;}
+
+/* ---------- views ---------- */
+.view{display:none;}
+.view.active{display:block;}
+.view-inner{max-width:var(--content-max);margin:0 auto;padding:var(--sp-8) var(--gutter) var(--sp-16);}
+
+/* ==========================================================================
+   Login view — split composition
+   ========================================================================== */
+.login-split{display:grid;grid-template-columns:1.15fr .85fr;min-height:calc(100vh - 57px);}
+.login-story{position:relative;overflow:hidden;padding:var(--sp-16) var(--sp-12);display:flex;flex-direction:column;border-right:1px solid var(--border);}
+.login-wordmark{height:44px;width:auto;margin-bottom:var(--sp-10);}
+.login-kicker{color:var(--lavender);font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.28em;margin-bottom:var(--sp-4);}
+.login-headline{font-family:var(--font-display);font-size:var(--fs-3xl);font-weight:var(--fw-semibold);line-height:var(--lh-tight);letter-spacing:.01em;margin-bottom:var(--sp-5);}
+.login-copy{color:var(--text-secondary);max-width:46ch;margin-bottom:var(--sp-6);}
+.login-points{display:flex;flex-direction:column;gap:var(--sp-3);margin-bottom:var(--sp-8);}
+.login-points li{display:flex;align-items:center;gap:10px;color:var(--text-secondary);font-size:var(--fs-sm);}
+.login-points .svg-icon{color:var(--mint);width:16px;height:16px;}
+.login-art{position:relative;flex:1;min-height:280px;margin-top:auto;pointer-events:none;}
+.login-constellation{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;}
+.login-guardian{position:absolute;right:0;bottom:-8px;height:min(420px,100%);width:auto;filter:drop-shadow(0 12px 32px rgba(0,0,0,.35));}
+.login-art-caption{position:absolute;right:8px;bottom:8px;color:var(--text-muted);font-size:var(--fs-xs);letter-spacing:.12em;pointer-events:none;}
+.login-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sp-12) var(--gutter);gap:var(--sp-5);}
+.login-form{width:min(420px,100%);padding:var(--sp-8);}
+.login-form h2{font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:var(--sp-2);}
+.form-sub{color:var(--text-muted);font-size:var(--fs-sm);margin-bottom:var(--sp-6);}
+.form-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:var(--sp-2) 0 var(--sp-5);font-size:var(--fs-sm);}
+.form-foot{margin-top:var(--sp-5);text-align:center;color:var(--text-muted);font-size:var(--fs-sm);}
+.login-server{color:var(--text-muted);font-size:var(--fs-xs);letter-spacing:.04em;}
+
+/* ==========================================================================
+   Vault view — Operate / Command surface
+   ========================================================================== */
+.app-shell{display:grid;grid-template-columns:var(--nav-w) 1fr;height:calc(100vh - 57px);min-height:620px;}
+.sidebar{display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--border);min-height:0;z-index:60;}
+.sidebar-brand{display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 var(--sp-5);border-bottom:1px solid var(--border);font-weight:var(--fw-bold);letter-spacing:.02em;flex:none;}
+.sidebar-brand img{width:30px;height:30px;}
+.sidebar-nav{flex:1;overflow-y:auto;padding:var(--sp-4) var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-5);}
+.nav-group-title{color:var(--text-muted);font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.14em;text-transform:uppercase;padding:0 var(--sp-3);margin-bottom:var(--sp-2);}
+.nav-item{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:var(--nav-item-h);
+  padding:0 var(--sp-3);border-radius:var(--r-md);border:none;background:transparent;
+  color:var(--text-secondary);font-size:var(--fs-md);font-weight:var(--fw-medium);
+  cursor:pointer;text-align:left;text-decoration:none;
+  transition:background var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease);
+}
+.nav-item:hover{background:var(--surface-hover);color:var(--text);}
+.nav-item.active{background:var(--primary-soft);color:var(--primary);font-weight:var(--fw-semibold);}
+.nav-item .svg-icon{width:16px;height:16px;color:var(--text-muted);}
+.nav-item.active .svg-icon{color:var(--primary);}
+.nav-count{margin-left:auto;color:var(--text-muted);font-size:var(--fs-xs);font-weight:var(--fw-medium);}
+.nav-item.active .nav-count{color:var(--primary);}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;}
+.dot-primary{background:var(--primary);} .dot-lavender{background:var(--lavender);} .dot-mint{background:var(--mint);}
+.sidebar-foot{flex:none;padding:var(--sp-3);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:2px;}
+.sidebar-backdrop{display:none;}
+
+.app-main{display:flex;flex-direction:column;min-width:0;min-height:0;}
+.topbar{display:flex;align-items:center;gap:var(--sp-4);height:var(--topbar-h);padding:0 var(--gutter);border-bottom:1px solid var(--border);background:var(--bg);flex:none;}
+.topbar-menu{display:none;}
+.topbar-search{position:relative;display:flex;align-items:center;flex:1;max-width:520px;}
+.topbar-search .svg-icon{position:absolute;left:14px;color:var(--text-muted);pointer-events:none;}
+.topbar-search input{
+  width:100%;height:40px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);
+  color:var(--text);padding:0 16px 0 42px;font-size:var(--fs-sm);font-family:var(--font-sans);
+  transition:border-color var(--motion-fast) var(--ease),box-shadow var(--motion-fast) var(--ease);
+}
+.topbar-search input::placeholder{color:var(--text-muted);}
+.topbar-search input:focus{border-color:var(--primary);outline:none;box-shadow:var(--shadow-focus);}
+.topbar-actions{display:flex;align-items:center;gap:var(--sp-2);margin-left:auto;}
+.avatar-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--primary-soft-border);
+  background:var(--primary-soft);color:var(--primary);font-weight:var(--fw-bold);font-size:var(--fs-sm);
+  cursor:pointer;letter-spacing:.04em;
+}
+.avatar-btn:hover{background:var(--primary-soft-border);}
+
+.dropdown{position:relative;}
+.dropdown-menu{
+  position:absolute;top:calc(100% + 8px);right:0;min-width:200px;z-index:80;
+  background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);padding:6px;
+}
+.dropdown-menu button{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:none;border-radius:var(--r-sm);
+  background:transparent;color:var(--text-secondary);font-size:var(--fs-md);font-weight:var(--fw-medium);
+  cursor:pointer;text-align:left;
+}
+.dropdown-menu button:hover{background:var(--surface-hover);color:var(--text);}
+.dropdown-menu button.active{color:var(--primary);background:var(--primary-soft);}
+.dropdown-menu hr{border:none;border-top:1px solid var(--border);margin:6px 0;}
+.dropdown-menu .svg-icon{width:16px;height:16px;color:var(--text-muted);}
+
+.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-6) var(--gutter) var(--sp-4);flex:none;flex-wrap:wrap;}
+.content-head h1{font-family:var(--font-display);font-size:var(--fs-2xl);letter-spacing:.01em;}
+.content-sub{color:var(--text-muted);font-size:var(--fs-sm);margin-top:6px;}
+.content-actions{display:flex;align-items:center;gap:var(--sp-3);}
+.filter-rail{display:flex;gap:var(--sp-2);padding:0 var(--gutter) var(--sp-4);overflow-x:auto;flex:none;scrollbar-width:none;}
+.filter-rail::-webkit-scrollbar{display:none;}
+
+.vault-body{flex:1;display:grid;grid-template-columns:1fr var(--detail-w);min-height:0;border-top:1px solid var(--border);}
+.list-pane{overflow-y:auto;min-height:0;}
+.list-head{
+  display:grid;grid-template-columns:40px 1fr 110px 92px 76px;gap:14px;align-items:center;
+  padding:10px 16px;color:var(--text-muted);font-size:var(--fs-xs);font-weight:var(--fw-semibold);
+  letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--bg);z-index:5;
+}
+.item-list{display:flex;flex-direction:column;}
+.item-row{
+  display:grid;grid-template-columns:40px 1fr 110px 92px 76px;gap:14px;align-items:center;
+  height:var(--row-h);padding:0 16px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background var(--motion-fast) var(--ease);
+}
+.item-row:hover{background:var(--surface-hover);}
+.item-row[aria-selected="true"]{background:var(--primary-soft);box-shadow:inset 3px 0 0 var(--primary);}
+.row-main{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.row-title{font-weight:var(--fw-semibold);font-size:var(--fs-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.row-sub{color:var(--text-muted);font-size:var(--fs-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.row-updated{color:var(--text-muted);font-size:var(--fs-sm);white-space:nowrap;}
+.row-actions{display:flex;gap:2px;justify-content:flex-end;}
+.row-actions .icon-btn{opacity:0;transition:opacity var(--motion-fast) var(--ease),background var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease);}
+.item-row:hover .row-actions .icon-btn,.item-row:focus-within .row-actions .icon-btn,.item-row[aria-selected="true"] .row-actions .icon-btn{opacity:1;}
+.list-empty{padding:var(--sp-8) var(--gutter);}
+
+/* inspector */
+.inspector{border-left:1px solid var(--border);background:var(--surface);overflow-y:auto;min-height:0;display:flex;flex-direction:column;}
+.inspector-head{display:flex;align-items:center;gap:14px;padding:var(--sp-5) var(--sp-6);border-bottom:1px solid var(--border);}
+.inspector-head h2{font-family:var(--font-display);font-size:var(--fs-xl);}
+.inspector-head .row-sub{margin-top:2px;}
+.inspector-close{display:none;margin-left:auto;}
+.inspector-actions{display:flex;gap:var(--sp-2);padding:var(--sp-4) var(--sp-6);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.inspector-body{padding:var(--sp-5) var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-5);}
+.detail-fields{display:flex;flex-direction:column;}
+.detail-field{padding:var(--sp-3) 0;border-bottom:1px solid var(--border);}
+.detail-field:last-child{border-bottom:none;}
+.detail-field dt{color:var(--text-muted);font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.detail-field dd{margin:0;display:flex;align-items:center;gap:8px;color:var(--text);font-size:var(--fs-md);word-break:break-all;}
+.detail-field dd .icon-btn{margin-left:auto;}
+.detail-meta{display:flex;flex-direction:column;gap:var(--sp-3);}
+.detail-meta .tags{display:flex;gap:6px;flex-wrap:wrap;}
+.detail-meta p{color:var(--text-muted);font-size:var(--fs-xs);line-height:var(--lh-relaxed);}
+.danger-zone{margin-top:auto;padding:var(--sp-4) var(--sp-6);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);}
+.danger-zone span{color:var(--text-muted);font-size:var(--fs-xs);}
+.inspector-empty{flex:1;display:flex;}
+
+/* ==========================================================================
+   Dialog
+   ========================================================================== */
+.dialog-backdrop{
+  position:fixed;inset:0;z-index:200;background:var(--overlay);
+  display:flex;align-items:center;justify-content:center;padding:var(--gutter);
+}
+.dialog-backdrop[hidden]{display:none;}
+.dialog{
+  width:min(560px,100%);max-height:90vh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-xl);
+  box-shadow:var(--shadow-lg);animation:dialog-in var(--motion-base) var(--ease);
+}
+@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.98);}to{opacity:1;transform:none;}}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-5) var(--sp-6);border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:2;}
+.dialog-head h2{font-family:var(--font-display);font-size:var(--fs-xl);}
+.dialog-form{padding:var(--sp-6);display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp-4);}
+.dialog-form .span-2{grid-column:span 2;}
+.dialog-foot{grid-column:span 2;display:flex;justify-content:flex-end;gap:var(--sp-3);padding-top:var(--sp-4);margin-top:var(--sp-2);border-top:1px solid var(--border);}
+
+/* ==========================================================================
+   Lock screen
+   ========================================================================== */
+.lock-screen{
+  position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:var(--gutter);
+  background-color:var(--bg);
+  background-image:url("assets/constellation.svg");
+  background-repeat:no-repeat;background-position:center;background-size:cover;
+}
+.lock-screen[hidden]{display:none;}
+.lock-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);padding:var(--sp-10) var(--sp-8);text-align:center;}
+.lock-mark{width:56px;height:56px;margin:0 auto var(--sp-5);}
+.lock-card h2{font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:var(--sp-2);}
+.lock-card p{color:var(--text-muted);font-size:var(--fs-sm);margin-bottom:var(--sp-6);}
+.lock-card form{display:flex;flex-direction:column;gap:var(--sp-3);text-align:left;}
+.lock-foot{margin-top:var(--sp-5);font-size:var(--fs-sm);}
+
+/* ==========================================================================
+   Toasts
+   ========================================================================== */
+.toast-region{position:fixed;right:var(--gutter);bottom:var(--gutter);z-index:400;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 32px));}
+.toast{
+  display:flex;align-items:flex-start;gap:10px;padding:12px 14px;
+  background:var(--surface-raised);border:1px solid var(--border);border-left:3px solid var(--lavender);
+  border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-size:var(--fs-sm);color:var(--text);
+  animation:toast-in var(--motion-base) var(--ease);
+}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.toast.toast-out{opacity:0;transform:translateY(8px);transition:opacity var(--motion-base) var(--ease),transform var(--motion-base) var(--ease);}
+.toast-success{border-left-color:var(--success);}
+.toast-success .toast-icon{color:var(--success);}
+.toast-error{border-left-color:var(--danger);}
+.toast-error .toast-icon{color:var(--danger);}
+.toast-info{border-left-color:var(--lavender);}
+.toast-info .toast-icon{color:var(--lavender);}
+.toast-icon{width:18px;height:18px;margin-top:1px;}
+.toast span{flex:1;line-height:var(--lh-snug);}
+.toast-close{width:24px;height:24px;margin:-2px -4px 0 0;}
+.toast-close .svg-icon{width:14px;height:14px;}
+
+/* ==========================================================================
+   Detail / edit view
+   ========================================================================== */
+.detail-back{display:inline-flex;align-items:center;gap:8px;background:none;border:none;color:var(--text-muted);font-size:var(--fs-sm);cursor:pointer;padding:6px 0;margin-bottom:var(--sp-5);}
+.detail-back:hover{color:var(--primary);}
+.detail-hero{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;margin-bottom:var(--sp-6);}
+.detail-hero h1{font-family:var(--font-display);font-size:var(--fs-2xl);}
+.detail-hero .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.detail-hero-actions{margin-left:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start;}
+.detail-list{display:flex;flex-direction:column;}
+.detail-list .detail-field{padding:var(--sp-4) 0;}
+.gallery{margin-top:var(--sp-12);border-top:1px solid var(--border);padding-top:var(--sp-8);}
+.gallery-head{margin-bottom:var(--sp-6);}
+.gallery-head h2{font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:var(--sp-2);}
+.gallery-head p{color:var(--text-muted);font-size:var(--fs-sm);}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--sp-5);}
+.gallery-card{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-4);}
+.gallery-card h3{font-size:var(--fs-sm);font-weight:var(--fw-semibold);letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);}
+.gallery-row{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;}
+.gallery-stack{display:flex;flex-direction:column;gap:var(--sp-3);}
+.mini-empty{border:1px dashed var(--border-strong);border-radius:var(--r-md);padding:var(--sp-6);display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);color:var(--text-muted);font-size:var(--fs-sm);text-align:center;}
+.mini-empty .svg-icon{width:28px;height:28px;opacity:.6;}
+
+/* ==========================================================================
+   Admin view
+   ========================================================================== */
+.admin-navbar{display:flex;align-items:center;gap:var(--sp-6);padding:0 var(--gutter);min-height:60px;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap;position:sticky;top:56px;z-index:90;}
+.admin-brand{display:flex;align-items:center;gap:10px;font-weight:var(--fw-bold);letter-spacing:.02em;}
+.admin-brand img{width:28px;height:28px;}
+.admin-nav{display:flex;gap:4px;flex-wrap:wrap;}
+.admin-nav button{min-height:34px;padding:0 14px;border-radius:var(--r-sm);border:none;background:transparent;color:var(--text-secondary);font-size:var(--fs-sm);font-weight:var(--fw-medium);cursor:pointer;}
+.admin-nav button:hover{background:var(--surface-hover);color:var(--text);}
+.admin-nav button.active{background:var(--primary-soft);color:var(--primary);font-weight:var(--fw-semibold);}
+.admin-nav-right{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);}
+.admin-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--sp-6);align-items:start;}
+.admin-col{display:flex;flex-direction:column;gap:var(--sp-6);}
+.admin-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);}
+.admin-table th{text-align:left;color:var(--text-muted);font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--border-strong);}
+.admin-table td{padding:12px;border-bottom:1px solid var(--border);color:var(--text-secondary);vertical-align:middle;}
+.admin-table tr:last-child td{border-bottom:none;}
+.admin-table tbody tr{transition:background var(--motion-fast) var(--ease);}
+.admin-table tbody tr:hover{background:var(--surface-hover);}
+.admin-table td:first-child{color:var(--text);font-weight:var(--fw-medium);}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3) 0;border-bottom:1px solid var(--border);}
+.settings-row:last-of-type{border-bottom:none;}
+.settings-row .lbl{color:var(--text-secondary);font-size:var(--fs-sm);font-weight:var(--fw-medium);}
+.settings-row .hint{display:block;color:var(--text-muted);font-size:var(--fs-xs);margin-top:2px;}
+.switch{position:relative;width:40px;height:22px;flex:none;}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;}
+.switch .track{position:absolute;inset:0;background:var(--surface-hover);border:1px solid var(--border-strong);border-radius:var(--r-pill);transition:background var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease);pointer-events:none;}
+.switch .track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--text-muted);transition:transform var(--motion-fast) var(--ease),background var(--motion-fast) var(--ease);}
+.switch input:checked + .track{background:var(--primary-soft);border-color:var(--primary-soft-border);}
+.switch input:checked + .track::after{transform:translateX(18px);background:var(--primary);}
+.switch input:focus-visible + .track{outline:var(--focus-ring) solid var(--focus);outline-offset:2px;}
+
+/* ==========================================================================
+   Mobile view — 390px phone frame
+   ========================================================================== */
+.phone-stage{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5);padding:var(--sp-10) var(--gutter) var(--sp-16);}
+.phone{
+  width:390px;max-width:100%;height:844px;max-height:calc(100vh - 140px);min-height:560px;
+  background:#0B090D;border:1px solid var(--border-strong);border-radius:48px;padding:12px;
+  box-shadow:var(--shadow-lg);flex:none;
+}
+.phone-screen{position:relative;width:100%;height:100%;background:var(--bg);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;}
+.phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#0B090D;border-radius:var(--r-pill);z-index:30;}
+.m-topbar{display:flex;align-items:center;gap:var(--sp-2);height:60px;padding:24px var(--sp-4) 0;flex:none;}
+.m-title{font-weight:var(--fw-bold);font-size:var(--fs-lg);letter-spacing:.02em;flex:1;text-align:center;}
+.m-search{padding:var(--sp-3) var(--sp-4) var(--sp-2);flex:none;}
+.m-search .input{height:38px;min-height:38px;border-radius:var(--r-pill);font-size:var(--fs-sm);}
+.m-chips{display:flex;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4) var(--sp-3);overflow-x:auto;flex:none;scrollbar-width:none;}
+.m-chips::-webkit-scrollbar{display:none;}
+.m-chips .chip{min-height:30px;padding:0 12px;font-size:var(--fs-xs);}
+.m-list{flex:1;overflow-y:auto;border-top:1px solid var(--border);}
+.m-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px var(--sp-4);border:none;border-bottom:1px solid var(--border);background:transparent;cursor:pointer;text-align:left;transition:background var(--motion-fast) var(--ease);}
+.m-row:hover{background:var(--surface-hover);}
+.m-row .row-main{flex:1;}
+.m-row .svg-icon{color:var(--text-muted);width:16px;height:16px;}
+.m-tabbar{display:flex;align-items:center;justify-content:space-around;height:64px;border-top:1px solid var(--border);background:var(--surface);flex:none;}
+.m-tab{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text-muted);font-size:10px;font-weight:var(--fw-medium);cursor:pointer;padding:6px 10px;border-radius:var(--r-sm);}
+.m-tab .svg-icon{width:20px;height:20px;}
+.m-tab.active{color:var(--primary);}
+.m-fab{width:52px;height:52px;border-radius:50%;border:none;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-md);margin-top:-28px;transition:background var(--motion-fast) var(--ease),transform var(--motion-fast) var(--ease);}
+.m-fab:hover{background:var(--primary-hover);transform:translateY(-2px);}
+.m-fab .svg-icon{width:24px;height:24px;stroke-width:2;}
+.m-drawer-backdrop{position:absolute;inset:0;background:var(--overlay);z-index:40;opacity:0;pointer-events:none;transition:opacity var(--motion-base) var(--ease);}
+.m-drawer-backdrop.open{opacity:1;pointer-events:auto;}
+.m-drawer{
+  position:absolute;top:0;left:0;bottom:0;width:280px;max-width:85%;z-index:50;
+  background:var(--surface);border-right:1px solid var(--border);
+  transform:translateX(-105%);transition:transform var(--motion-base) var(--ease);
+  display:flex;flex-direction:column;
+}
+.m-drawer.open{transform:translateX(0);}
+.m-drawer .sidebar-brand{height:60px;padding-top:20px;}
+.m-sheet-backdrop{position:absolute;inset:0;background:var(--overlay);z-index:40;opacity:0;pointer-events:none;transition:opacity var(--motion-base) var(--ease);}
+.m-sheet-backdrop.open{opacity:1;pointer-events:auto;}
+.m-sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:50;max-height:78%;overflow-y:auto;
+  background:var(--surface-raised);border:1px solid var(--border-strong);border-bottom:none;
+  border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:var(--shadow-lg);
+  transform:translateY(105%);transition:transform var(--motion-slow) var(--ease);
+  padding:var(--sp-5) var(--sp-5) var(--sp-6);
+}
+.m-sheet.open{transform:translateY(0);}
+.m-sheet-grab{width:40px;height:4px;border-radius:var(--r-pill);background:var(--border-strong);margin:0 auto var(--sp-4);}
+.m-sheet-head{display:flex;align-items:center;gap:12px;margin-bottom:var(--sp-4);}
+.m-sheet-head h3{font-family:var(--font-display);font-size:var(--fs-lg);flex:1;}
+.m-sheet-actions{display:flex;gap:var(--sp-2);margin-top:var(--sp-5);}
+.phone-caption{color:var(--text-muted);font-size:var(--fs-xs);letter-spacing:.08em;}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width:1180px){
+  .app-shell{grid-template-columns:1fr;}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:280px;transform:translateX(-105%);transition:transform var(--motion-base) var(--ease);box-shadow:var(--shadow-lg);}
+  .sidebar.open{transform:translateX(0);}
+  .sidebar-backdrop{display:block;position:fixed;inset:0;background:var(--overlay);z-index:55;opacity:0;pointer-events:none;transition:opacity var(--motion-base) var(--ease);}
+  .sidebar-backdrop.open{opacity:1;pointer-events:auto;}
+  .topbar-menu{display:inline-flex;}
+  .vault-body{grid-template-columns:1fr;}
+  .inspector{position:fixed;top:0;right:0;bottom:0;width:min(var(--detail-w),94vw);z-index:70;transform:translateX(105%);transition:transform var(--motion-base) var(--ease);box-shadow:var(--shadow-lg);border-left:1px solid var(--border-strong);}
+  .inspector.open{transform:translateX(0);}
+  .inspector-close{display:inline-flex;}
+  .admin-navbar{top:0;}
+}
+@media (max-width:900px){
+  .login-split{grid-template-columns:1fr;}
+  .login-story{border-right:none;border-bottom:1px solid var(--border);padding:var(--sp-10) var(--gutter);}
+  .login-art{min-height:220px;}
+  .login-guardian{height:240px;}
+  .login-headline{font-size:var(--fs-2xl);}
+  .detail-grid{grid-template-columns:1fr;}
+  .admin-grid{grid-template-columns:1fr;}
+  .preview-meta{display:none;}
+  .dialog-form{grid-template-columns:1fr;}
+  .dialog-form .span-2{grid-column:span 1;}
+  .dialog-foot{grid-column:span 1;}
+}
+@media (max-width:560px){
+  :root{--gutter:var(--gutter-mobile);}
+  .preview-bar{gap:var(--sp-3);padding:8px var(--gutter);}
+  .preview-nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;}
+  .content-head{align-items:flex-start;flex-direction:column;}
+  .list-head{display:none;}
+  .item-row{grid-template-columns:40px 1fr auto;height:auto;min-height:var(--row-h);padding:10px 12px;}
+  .item-row .row-updated,.item-row .tag{display:none;}
+  .topbar{flex-wrap:wrap;height:auto;padding:10px var(--gutter);gap:10px;}
+  .topbar-search{order:3;flex-basis:100%;max-width:none;}
+  .toast-region{right:var(--gutter-mobile);left:var(--gutter-mobile);bottom:var(--gutter-mobile);max-width:none;}
+  .login-form{padding:var(--sp-6);}
+  .detail-hero-actions{margin-left:0;width:100%;}
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  .skeleton::after{animation:none;}
+  .btn-primary:hover,.m-fab:hover{transform:none;}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<!-- icon symbols (stroke style, 24x24) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6.5 0 10 6 10 6a17.4 17.4 0 0 1-3.2 3.8M6.6 6.6C3.7 8.3 2 12 2 12s3.5 6 10 6c1.4 0 2.6-.3 3.7-.7"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.12 2.12 0 0 0-3-3L5 17v3Z"/><path d="M13.5 6.5l3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4"/><circle cx="12" cy="17.2" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16.5 6.5l3 3M13.5 9.5l2 2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.8 1.7-2.5 3-2.5s2.4.7 3 2.5M14 10h4M14 14h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4H6v16h8M10 12h10M17 8l3 4-3 4"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+</svg>
+
+<!-- ==================== preview navigation ==================== -->
+<header class="preview-bar">
+  <div class="preview-brand">
+    <img src="assets/edgar-vault-mark.svg" alt="">
+    <span>EDGAR Vault <em>Design System v2・月隙守護</em></span>
+  </div>
+  <nav class="preview-nav" aria-label="原型視圖切換">
+    <button type="button" data-view="login" class="active">登入</button>
+    <button type="button" data-view="vault">密碼庫</button>
+    <button type="button" data-view="detail">項目詳情／編輯</button>
+    <button type="button" data-view="admin">管理後台</button>
+    <button type="button" data-view="mobile">手機版</button>
+  </nav>
+  <span class="preview-meta">互動原型・虛構資料・v2.0.0</span>
+</header>
+
+<main id="main">
+
+<!-- ==================== VIEW: 登入 ==================== -->
+<section id="view-login" class="view active" aria-label="登入畫面">
+  <div class="login-split">
+    <div class="login-story">
+      <img class="login-wordmark" src="assets/edgar-vault-wordmark.svg" alt="EDGAR Vault">
+      <p class="login-kicker">月隙守護・MOON-GAP GUARDIAN</p>
+      <h1 class="login-headline">月亮隱入雲隙之時，<br>守護者仍然醒著。</h1>
+      <p class="login-copy">EDGAR Vault 以自架伺服器與零知識加密收藏你的密碼、卡片與筆記。沒有廣告，沒有追蹤——只有一座安靜的庫房，和一位守夜的狐狸。</p>
+      <ul class="login-points">
+        <li><svg class="svg-icon"><use href="#i-shield"/></svg>零知識加密・只有你持有解鎖鑰匙</li>
+        <li><svg class="svg-icon"><use href="#i-grid"/></svg>自架伺服器・資料留在自己的機房</li>
+        <li><svg class="svg-icon"><use href="#i-doc"/></svg>開源可稽核・每一行都能被檢視</li>
+      </ul>
+      <div class="login-art" aria-hidden="true">
+        <img class="login-constellation" src="assets/constellation.svg" alt="">
+        <img class="login-guardian" src="assets/lumi-guardian.webp" alt="">
+        <span class="login-art-caption">LUMI・月隙守護者</span>
+      </div>
+    </div>
+    <div class="login-panel">
+      <form class="card login-form" id="login-form" novalidate>
+        <h2>登入保險庫</h2>
+        <p class="form-sub">歡迎回來。輸入你的帳號與主密碼。</p>
+        <label class="field">
+          <span class="lbl">電子郵件</span>
+          <input class="input" id="login-email" type="email" placeholder="you@example.com" autocomplete="username">
+        </label>
+        <label class="field">
+          <span class="lbl">主密碼</span>
+          <span class="input-affix">
+            <input class="input" id="login-password" type="password" placeholder="輸入主密碼" autocomplete="current-password">
+            <button type="button" class="icon-btn" id="login-toggle-pw" aria-label="顯示密碼" aria-pressed="false"><svg class="svg-icon"><use href="#i-eye"/></svg></button>
+          </span>
+        </label>
+        <p class="field-error" id="login-error" role="alert" hidden><svg class="svg-icon"><use href="#i-alert"/></svg>請輸入電子郵件與主密碼。</p>
+        <div class="form-row">
+          <label class="checkbox"><input type="checkbox" checked> 記住我的電子郵件</label>
+          <a href="#" class="link" data-toast-info="密碼提示將寄送至你的信箱（示範）">忘記密碼？</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">登入</button>
+        <div class="divider"><span>或</span></div>
+        <button type="button" class="btn btn-secondary btn-block" data-toast-info="單次登入碼已寄出（示範）">使用單次登入碼</button>
+        <p class="form-foot">還沒有帳號？<a href="#" class="link" data-toast-info="註冊流程（示範）">建立新帳號</a></p>
+      </form>
+      <p class="login-server">伺服器・vault.example.tw・自架實例</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW: 密碼庫 ==================== -->
+<section id="view-vault" class="view" aria-label="密碼庫">
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="vault-sidebar" aria-label="側邊選單">
+      <div class="sidebar-brand">
+        <img src="assets/edgar-vault-mark.svg" alt="">
+        <span>EDGAR Vault</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <p class="nav-group-title">庫房</p>
+          <button type="button" class="nav-item active" data-filter="all"><svg class="svg-icon"><use href="#i-grid"/></svg>全部項目<span class="nav-count" id="nav-count-all"></span></button>
+          <button type="button" class="nav-item" data-filter="favorite"><svg class="svg-icon"><use href="#i-star"/></svg>收藏</button>
+          <button type="button" class="nav-item" data-toast-info="垃圾桶目前是空的（示範）"><svg class="svg-icon"><use href="#i-trash"/></svg>垃圾桶</button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">類型</p>
+          <button type="button" class="nav-item" data-filter="login"><svg class="svg-icon"><use href="#i-key"/></svg>登入</button>
+          <button type="button" class="nav-item" data-filter="card"><svg class="svg-icon"><use href="#i-card"/></svg>卡片</button>
+          <button type="button" class="nav-item" data-filter="identity"><svg class="svg-icon"><use href="#i-id"/></svg>身分</button>
+          <button type="button" class="nav-item" data-filter="note"><svg class="svg-icon"><use href="#i-doc"/></svg>安全筆記</button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">保險庫</p>
+          <button type="button" class="nav-item" data-filter="vault:personal"><span class="dot dot-primary"></span>個人</button>
+          <button type="button" class="nav-item" data-filter="vault:work"><span class="dot dot-lavender"></span>工作</button>
+          <button type="button" class="nav-item" data-filter="vault:family"><span class="dot dot-mint"></span>家人共享</button>
+        </div>
+      </nav>
+      <div class="sidebar-foot">
+        <button type="button" class="nav-item" id="sidebar-lock"><svg class="svg-icon"><use href="#i-lock"/></svg>鎖定保險庫</button>
+        <button type="button" class="nav-item" data-toast-info="設定頁面（示範）"><svg class="svg-icon"><use href="#i-gear"/></svg>設定</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-btn topbar-menu" id="vault-menu-btn" aria-label="開啟側邊選單" aria-expanded="false"><svg class="svg-icon"><use href="#i-menu"/></svg></button>
+        <div class="topbar-search">
+          <svg class="svg-icon"><use href="#i-search"/></svg>
+          <input type="search" id="vault-search" placeholder="搜尋項目、帳號或網址…" aria-label="搜尋密碼庫" autocomplete="off">
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="vault-refresh" aria-label="重新整理"><svg class="svg-icon"><use href="#i-refresh"/></svg></button>
+          <button type="button" class="btn btn-secondary btn-sm" id="vault-lock"><svg class="svg-icon" style="width:15px;height:15px"><use href="#i-lock"/></svg>鎖定</button>
+          <div class="dropdown">
+            <button type="button" class="avatar-btn" id="avatar-btn" aria-haspopup="true" aria-expanded="false" aria-label="帳號選單">ED</button>
+            <div class="dropdown-menu" id="avatar-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-toast-info="帳號設定（示範）"><svg class="svg-icon"><use href="#i-user"/></svg>帳號設定</button>
+              <button type="button" role="menuitem" data-toast-info="匯出資料（示範）"><svg class="svg-icon"><use href="#i-doc"/></svg>匯出資料</button>
+              <button type="button" role="menuitem" id="menu-lock"><svg class="svg-icon"><use href="#i-lock"/></svg>鎖定保險庫</button>
+              <hr>
+              <button type="button" role="menuitem" data-toast-info="已登出（示範）"><svg class="svg-icon"><use href="#i-logout"/></svg>登出</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-head">
+        <div>
+          <h1 id="vault-title">全部項目</h1>
+          <p class="content-sub"><span id="vault-count">0</span> 個項目・<span id="vault-scope">所有保險庫</span></p>
+        </div>
+        <div class="content-actions">
+          <div class="dropdown">
+            <button type="button" class="btn btn-secondary btn-sm" id="sort-btn" aria-haspopup="true" aria-expanded="false">排序・最近更新<svg class="svg-icon" style="width:14px;height:14px"><use href="#i-chevron-down"/></svg></button>
+            <div class="dropdown-menu" id="sort-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-sort="updated" class="active">最近更新</button>
+              <button type="button" role="menuitem" data-sort="az">名稱・A 到 Z</button>
+              <button type="button" role="menuitem" data-sort="za">名稱・Z 到 A</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="add-item-btn"><svg class="svg-icon" style="width:16px;height:16px"><use href="#i-plus"/></svg>新增項目</button>
+        </div>
+      </div>
+
+      <div class="filter-rail" role="group" aria-label="類型篩選">
+        <button type="button" class="chip active" data-filter="all">全部</button>
+        <button type="button" class="chip" data-filter="login">登入</button>
+        <button type="button" class="chip" data-filter="card">卡片</button>
+        <button type="button" class="chip" data-filter="identity">身分</button>
+        <button type="button" class="chip" data-filter="note">筆記</button>
+        <button type="button" class="chip" data-filter="favorite">收藏</button>
+      </div>
+
+      <div class="vault-body">
+        <div class="list-pane" id="list-pane">
+          <div class="list-head" aria-hidden="true">
+            <span></span><span>名稱</span><span>保險庫</span><span>更新</span><span style="text-align:right">操作</span>
+          </div>
+          <ul class="item-list" id="item-list" aria-label="項目清單"></ul>
+          <div class="list-empty" id="list-empty" hidden>
+            <div class="empty">
+              <svg class="empty-mark svg-icon" style="width:56px;height:56px"><use href="#i-search"/></svg>
+              <h3>沒有符合的項目</h3>
+              <p>試試其他關鍵字，或清除篩選條件。</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="clear-filters">清除篩選</button>
+            </div>
+          </div>
+          <div id="list-skeleton" hidden aria-hidden="true">
+            <div class="sk-row"><div class="skeleton" style="width:36px;height:36px;border-radius:10px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skeleton sk-line" style="width:40%"></div><div class="skeleton sk-line" style="width:24%"></div></div><div class="skeleton sk-line" style="width:64px"></div></div>
+            <div class="sk-row"><div class="skeleton" style="width:36px;height:36px;border-radius:10px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skeleton sk-line" style="width:52%"></div><div class="skeleton sk-line" style="width:30%"></div></div><div class="skeleton sk-line" style="width:64px"></div></div>
+            <div class="sk-row"><div class="skeleton" style="width:36px;height:36px;border-radius:10px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skeleton sk-line" style="width:34%"></div><div class="skeleton sk-line" style="width:22%"></div></div><div class="skeleton sk-line" style="width:64px"></div></div>
+            <div class="sk-row"><div class="skeleton" style="width:36px;height:36px;border-radius:10px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skeleton sk-line" style="width:46%"></div><div class="skeleton sk-line" style="width:28%"></div></div><div class="skeleton sk-line" style="width:64px"></div></div>
+            <div class="sk-row"><div class="skeleton" style="width:36px;height:36px;border-radius:10px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skeleton sk-line" style="width:38%"></div><div class="skeleton sk-line" style="width:26%"></div></div><div class="skeleton sk-line" style="width:64px"></div></div>
+          </div>
+        </div>
+        <aside class="inspector" id="inspector" aria-label="項目詳情"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW: 項目詳情／編輯 ==================== -->
+<section id="view-detail" class="view" aria-label="項目詳情與編輯">
+  <div class="view-inner">
+    <button type="button" class="detail-back" data-goto="vault"><svg class="svg-icon" style="width:16px;height:16px"><use href="#i-arrow-left"/></svg>返回密碼庫</button>
+    <div id="detail-hero"></div>
+    <div class="detail-grid">
+      <div class="card card-pad">
+        <h2 class="card-title">項目詳情</h2>
+        <p class="card-sub">唯讀檢視・欄位與密碼庫同步</p>
+        <dl class="detail-list" id="detail-fields"></dl>
+      </div>
+      <div class="card card-pad">
+        <h2 class="card-title">編輯項目</h2>
+        <p class="card-sub">修改後儲存，變更會同步到密碼庫清單</p>
+        <form id="detail-form" novalidate>
+          <label class="field"><span class="lbl">名稱</span><input class="input" id="d-name" type="text"></label>
+          <p class="field-error" id="d-name-error" role="alert" hidden><svg class="svg-icon"><use href="#i-alert"/></svg>請輸入名稱。</p>
+          <label class="field"><span class="lbl">使用者名稱</span><input class="input" id="d-username" type="text"></label>
+          <label class="field"><span class="lbl">密碼</span>
+            <span class="input-affix">
+              <input class="input mono" id="d-password" type="password">
+              <button type="button" class="icon-btn" id="d-toggle-pw" aria-label="顯示密碼" aria-pressed="false"><svg class="svg-icon"><use href="#i-eye"/></svg></button>
+            </span>
+          </label>
+          <label class="field"><span class="lbl">網址</span><input class="input" id="d-url" type="text" placeholder="https://"></label>
+          <label class="field"><span class="lbl">保險庫</span>
+            <select class="select" id="d-vault">
+              <option value="personal">個人</option>
+              <option value="work">工作</option>
+              <option value="family">家人共享</option>
+            </select>
+          </label>
+          <label class="field"><span class="lbl">標籤（以逗號分隔）</span><input class="input" id="d-tags" type="text" placeholder="例如：工作, 開發"></label>
+          <label class="field"><span class="lbl">備註</span><textarea class="textarea" id="d-notes"></textarea></label>
+          <div class="gallery-row" style="justify-content:flex-end">
+            <button type="button" class="btn btn-ghost" id="d-reset">重設</button>
+            <button type="submit" class="btn btn-primary">儲存變更</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="gallery" aria-label="元件狀態展示">
+      <div class="gallery-head">
+        <h2>元件狀態</h2>
+        <p>Design System v2 元件庫・以下為原型展示用狀態樣本。</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="card gallery-card">
+          <h3>按鈕</h3>
+          <div class="gallery-row">
+            <button type="button" class="btn btn-primary">主要按鈕</button>
+            <button type="button" class="btn btn-secondary">次要按鈕</button>
+            <button type="button" class="btn btn-ghost">幽靈按鈕</button>
+            <button type="button" class="btn btn-danger">危險操作</button>
+            <button type="button" class="btn btn-primary" disabled>停用</button>
+          </div>
+          <div class="gallery-row">
+            <button type="button" class="btn btn-primary btn-sm"><svg class="svg-icon" style="width:15px;height:15px"><use href="#i-plus"/></svg>含圖示</button>
+            <button type="button" class="icon-btn" aria-label="更多"><svg class="svg-icon"><use href="#i-dots"/></svg></button>
+            <button type="button" class="icon-btn" aria-label="搜尋"><svg class="svg-icon"><use href="#i-search"/></svg></button>
+          </div>
+        </div>
+        <div class="card gallery-card">
+          <h3>輸入框</h3>
+          <div class="gallery-stack">
+            <input class="input" type="text" placeholder="一般狀態" aria-label="一般狀態輸入框">
+            <input class="input demo-focus" type="text" value="聚焦狀態・焦點環" aria-label="聚焦狀態輸入框" readonly>
+            <div>
+              <input class="input demo-error" type="text" value="錯誤狀態" aria-label="錯誤狀態輸入框" readonly>
+              <p class="field-error" role="alert"><svg class="svg-icon"><use href="#i-alert"/></svg>此欄位格式不正確。</p>
+            </div>
+            <input class="input" type="text" placeholder="停用狀態" disabled aria-label="停用狀態輸入框">
+            <span class="input-icon"><svg class="svg-icon"><use href="#i-search"/></svg><input class="input" type="search" placeholder="搜尋…" aria-label="搜尋輸入框"></span>
+          </div>
+        </div>
+        <div class="card gallery-card">
+          <h3>標籤</h3>
+          <div class="gallery-row">
+            <span class="tag tag-primary">主要</span>
+            <span class="tag tag-lavender">薰衣草</span>
+            <span class="tag tag-cream">奶油</span>
+            <span class="tag tag-mint">薄荷</span>
+            <span class="tag tag-success">成功</span>
+            <span class="tag tag-warning">警告</span>
+            <span class="tag tag-danger">危險</span>
+            <span class="tag tag-muted">中性</span>
+          </div>
+          <h3 style="margin-top:8px">篩選晶片</h3>
+          <div class="gallery-row">
+            <button type="button" class="chip active">選取中</button>
+            <button type="button" class="chip">未選取</button>
+          </div>
+        </div>
+        <div class="card gallery-card">
+          <h3>載入骨架</h3>
+          <div class="gallery-stack">
+            <div class="skeleton sk-line" style="width:55%;height:16px"></div>
+            <div class="skeleton sk-line" style="width:90%"></div>
+            <div class="skeleton sk-line" style="width:75%"></div>
+            <div class="sk-row" style="padding:0;border:none;height:56px">
+              <div class="skeleton" style="width:36px;height:36px;border-radius:10px"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skeleton sk-line" style="width:45%"></div><div class="skeleton sk-line" style="width:25%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card gallery-card">
+          <h3>錯誤與提示</h3>
+          <div class="gallery-stack">
+            <div class="alert alert-danger" role="alert">
+              <svg class="svg-icon"><use href="#i-alert"/></svg>
+              <div class="alert-body"><strong>無法儲存變更。</strong>網路連線中斷，請稍後再試。
+                <div style="margin-top:8px"><button type="button" class="btn btn-secondary btn-sm" data-toast-info="已重新嘗試（示範）">重試</button></div>
+              </div>
+            </div>
+            <div class="alert alert-warning">
+              <svg class="svg-icon"><use href="#i-alert"/></svg>
+              <div class="alert-body"><strong>主密碼強度不足。</strong>建議使用至少 12 個字元的片語。</div>
+            </div>
+            <div class="alert alert-success">
+              <svg class="svg-icon"><use href="#i-check"/></svg>
+              <div class="alert-body"><strong>備份完成。</strong>加密備份已儲存至本機。</div>
+            </div>
+          </div>
+        </div>
+        <div class="card gallery-card">
+          <h3>空狀態與 Toast</h3>
+          <div class="mini-empty">
+            <svg class="svg-icon"><use href="#i-folder"/></svg>
+            <span>這個資料夾是空的</span>
+            <span style="font-size:12px">新增項目後會顯示在這裡。</span>
+          </div>
+          <div class="gallery-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-toast="success" data-toast-msg="變更已儲存">成功 Toast</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-toast="error" data-toast-msg="操作失敗，請再試一次">錯誤 Toast</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-toast="info" data-toast-msg="這是提示訊息">提示 Toast</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ==================== VIEW: 管理後台 ==================== -->
+<section id="view-admin" class="view" aria-label="管理後台">
+  <div class="admin-navbar">
+    <div class="admin-brand"><img src="assets/edgar-vault-mark.svg" alt=""><span>EDGAR Vault 管理後台</span></div>
+    <nav class="admin-nav" aria-label="管理選單">
+      <button type="button" class="active">設定</button>
+      <button type="button" data-toast-info="使用者總覽（示範）">使用者</button>
+      <button type="button" data-toast-info="組織總覽（示範）">組織</button>
+      <button type="button" data-toast-info="診斷資訊（示範）">診斷</button>
+      <button type="button" data-goto="vault">保險庫</button>
+    </nav>
+    <div class="admin-nav-right">
+      <button type="button" class="icon-btn" aria-label="切換主題" data-toast-info="主題切換（示範・本主題為暗色專用）"><svg class="svg-icon"><use href="#i-eye"/></svg></button>
+      <button type="button" class="btn btn-secondary btn-sm" data-toast-info="已登出（示範）">登出</button>
+    </div>
+  </div>
+  <div class="view-inner">
+    <div class="content-head" style="padding-left:0;padding-right:0">
+      <div>
+        <h1>伺服器設定</h1>
+        <p class="content-sub">管理此 Vaultwarden 實例・以下為示範資料</p>
+      </div>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-col">
+        <div class="card card-pad">
+          <h2 class="card-title">基本設定</h2>
+          <p class="card-sub">實例名稱與註冊政策</p>
+          <form id="admin-form" novalidate>
+            <label class="field"><span class="lbl">實例名稱</span><input class="input" type="text" value="EDGAR Vault" aria-label="實例名稱"></label>
+            <label class="field"><span class="lbl">網域</span><input class="input" type="text" value="vault.example.tw" aria-label="網域"></label>
+            <div class="settings-row">
+              <div><span class="lbl">允許新使用者註冊</span><span class="hint">關閉後僅能由管理者邀請</span></div>
+              <label class="switch"><input type="checkbox" checked aria-label="允許新使用者註冊"><span class="track"></span></label>
+            </div>
+            <div class="settings-row">
+              <div><span class="lbl">要求組織成員使用兩步驟驗證</span><span class="hint">套用至所有組織</span></div>
+              <label class="switch"><input type="checkbox" aria-label="要求組織成員使用兩步驟驗證"><span class="track"></span></label>
+            </div>
+            <div class="gallery-row" style="justify-content:flex-end;margin-top:16px">
+              <button type="submit" class="btn btn-primary">儲存設定</button>
+            </div>
+          </form>
+        </div>
+        <div class="card card-pad">
+          <h2 class="card-title">診斷</h2>
+          <p class="card-sub">連線與安全性檢查</p>
+          <div class="gallery-stack">
+            <div class="alert alert-warning">
+              <svg class="svg-icon"><use href="#i-alert"/></svg>
+              <div class="alert-body"><strong>ADMIN_TOKEN 以明文顯示於此頁面。</strong>請確認僅限受信任的管理者存取此頁面。</div>
+            </div>
+            <div class="alert alert-danger" role="alert">
+              <svg class="svg-icon"><use href="#i-alert"/></svg>
+              <div class="alert-body"><strong>SMTP 測試失敗。</strong>連線逾時（smtp.example.tw:587）。
+                <div style="margin-top:8px"><button type="button" class="btn btn-secondary btn-sm" data-toast-info="已重新排程 SMTP 測試（示範）">重試</button></div>
+              </div>
+            </div>
+            <div class="alert alert-info">
+              <svg class="svg-icon"><use href="#i-info"/></svg>
+              <div class="alert-body">Web Vault 版本 2026.11.5・Vaultwarden 1.38.0・主題 magical-girl-v2 2.0.0。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="admin-col">
+        <div class="card card-pad" style="padding-bottom:8px">
+          <h2 class="card-title">使用者</h2>
+          <p class="card-sub">此實例的註冊帳號</p>
+          <table class="admin-table">
+            <thead><tr><th>使用者</th><th>角色</th><th>狀態</th><th>2FA</th><th>加入日期</th></tr></thead>
+            <tbody>
+              <tr><td>edgar@example.tw</td><td>管理員</td><td><span class="tag tag-success">啟用</span></td><td><span class="tag tag-mint">開啟</span></td><td>2026-03-12</td></tr>
+              <tr><td>mei.lin@example.tw</td><td>使用者</td><td><span class="tag tag-success">啟用</span></td><td><span class="tag tag-mint">開啟</span></td><td>2026-05-02</td></tr>
+              <tr><td>worker@example.tw</td><td>使用者</td><td><span class="tag tag-success">啟用</span></td><td><span class="tag tag-muted">關閉</span></td><td>2026-09-20</td></tr>
+              <tr><td>guest@example.tw</td><td>使用者</td><td><span class="tag tag-danger">已停用</span></td><td><span class="tag tag-muted">關閉</span></td><td>2026-11-30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card card-pad">
+          <h2 class="card-title" style="color:var(--danger)">危險區域</h2>
+          <p class="card-sub">此區操作不可復原，請謹慎使用。</p>
+          <div class="settings-row">
+            <div><span class="lbl">清除所有工作階段</span><span class="hint">所有已登入裝置將被迫重新驗證</span></div>
+            <button type="button" class="btn btn-danger btn-sm" data-toast="info" data-toast-msg="此為原型・未執行任何操作">執行</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW: 手機版 ==================== -->
+<section id="view-mobile" class="view" aria-label="手機版">
+  <div class="phone-stage">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <header class="m-topbar">
+          <button type="button" class="icon-btn" id="m-menu-btn" aria-label="開啟選單" aria-expanded="false"><svg class="svg-icon"><use href="#i-menu"/></svg></button>
+          <span class="m-title">密碼庫</span>
+          <button type="button" class="icon-btn" id="m-lock-btn" aria-label="鎖定保險庫"><svg class="svg-icon"><use href="#i-lock"/></svg></button>
+        </header>
+        <div class="m-search">
+          <span class="input-icon"><svg class="svg-icon"><use href="#i-search"/></svg><input class="input" type="search" id="m-search" placeholder="搜尋…" aria-label="搜尋密碼庫" autocomplete="off"></span>
+        </div>
+        <div class="m-chips" role="group" aria-label="篩選">
+          <button type="button" class="chip active" data-mfilter="all">全部</button>
+          <button type="button" class="chip" data-mfilter="login">登入</button>
+          <button type="button" class="chip" data-mfilter="card">卡片</button>
+          <button type="button" class="chip" data-mfilter="note">筆記</button>
+          <button type="button" class="chip" data-mfilter="favorite">收藏</button>
+        </div>
+        <ul class="m-list" id="m-list" aria-label="項目清單"></ul>
+        <nav class="m-tabbar" aria-label="底部導覽">
+          <button type="button" class="m-tab active" data-mtab="all"><svg class="svg-icon"><use href="#i-grid"/></svg>庫房</button>
+          <button type="button" class="m-tab" data-mtab="search"><svg class="svg-icon"><use href="#i-search"/></svg>搜尋</button>
+          <button type="button" class="m-fab" id="m-fab" aria-label="新增項目"><svg class="svg-icon"><use href="#i-plus"/></svg></button>
+          <button type="button" class="m-tab" data-mtab="favorite"><svg class="svg-icon"><use href="#i-star"/></svg>收藏</button>
+          <button type="button" class="m-tab" data-mtab="settings"><svg class="svg-icon"><use href="#i-gear"/></svg>設定</button>
+        </nav>
+        <div class="m-drawer-backdrop" id="m-drawer-backdrop"></div>
+        <aside class="m-drawer" id="m-drawer" aria-label="行動選單">
+          <div class="sidebar-brand"><img src="assets/edgar-vault-mark.svg" alt=""><span>EDGAR Vault</span></div>
+          <nav class="sidebar-nav">
+            <div class="nav-group">
+              <p class="nav-group-title">庫房</p>
+              <button type="button" class="nav-item" data-mfilter="all"><svg class="svg-icon"><use href="#i-grid"/></svg>全部項目</button>
+              <button type="button" class="nav-item" data-mfilter="favorite"><svg class="svg-icon"><use href="#i-star"/></svg>收藏</button>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">保險庫</p>
+              <button type="button" class="nav-item" data-toast-info="個人保險庫（示範）"><span class="dot dot-primary"></span>個人</button>
+              <button type="button" class="nav-item" data-toast-info="工作保險庫（示範）"><span class="dot dot-lavender"></span>工作</button>
+              <button type="button" class="nav-item" data-toast-info="家人共享保險庫（示範）"><span class="dot dot-mint"></span>家人共享</button>
+            </div>
+          </nav>
+          <div class="sidebar-foot">
+            <button type="button" class="nav-item" id="m-drawer-lock"><svg class="svg-icon"><use href="#i-lock"/></svg>鎖定保險庫</button>
+            <button type="button" class="nav-item" data-toast-info="設定頁面（示範）"><svg class="svg-icon"><use href="#i-gear"/></svg>設定</button>
+          </div>
+        </aside>
+        <div class="m-sheet-backdrop" id="m-sheet-backdrop"></div>
+        <div class="m-sheet" id="m-sheet" role="dialog" aria-label="項目摘要" aria-modal="true"></div>
+      </div>
+    </div>
+    <p class="phone-caption">390 × 844・行動視埠・抽屜式選單與底部抽屜詳情</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== add / edit dialog ==================== -->
+<div class="dialog-backdrop" id="dialog-backdrop" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title">新增項目</h2>
+      <button type="button" class="icon-btn" id="dialog-close" aria-label="關閉對話框"><svg class="svg-icon"><use href="#i-close"/></svg></button>
+    </div>
+    <form class="dialog-form" id="item-form" novalidate>
+      <label class="field span-2"><span class="lbl">名稱</span><input class="input" id="f-name" type="text" placeholder="例如：GitHub"></label>
+      <p class="field-error span-2" id="f-name-error" role="alert" hidden style="margin-top:-8px"><svg class="svg-icon"><use href="#i-alert"/></svg>請輸入名稱。</p>
+      <label class="field"><span class="lbl">類型</span>
+        <select class="select" id="f-type">
+          <option value="login">登入</option>
+          <option value="card">卡片</option>
+          <option value="identity">身分</option>
+          <option value="note">安全筆記</option>
+        </select>
+      </label>
+      <label class="field"><span class="lbl">保險庫</span>
+        <select class="select" id="f-vault">
+          <option value="personal">個人</option>
+          <option value="work">工作</option>
+          <option value="family">家人共享</option>
+        </select>
+      </label>
+      <label class="field"><span class="lbl">使用者名稱</span><input class="input" id="f-username" type="text" placeholder="name@example.com"></label>
+      <label class="field"><span class="lbl">密碼</span><input class="input mono" id="f-password" type="text" placeholder="••••••••"></label>
+      <label class="field span-2"><span class="lbl">網址</span><input class="input" id="f-url" type="text" placeholder="https://"></label>
+      <label class="field span-2"><span class="lbl">標籤（以逗號分隔）</span><input class="input" id="f-tags" type="text" placeholder="例如：工作, 開發"></label>
+      <label class="field span-2"><span class="lbl">備註</span><textarea class="textarea" id="f-notes" placeholder="選填"></textarea></label>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-ghost" id="dialog-cancel">取消</button>
+        <button type="submit" class="btn btn-primary" id="dialog-save">儲存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== lock screen ==================== -->
+<div class="lock-screen" id="lock-screen" hidden>
+  <div class="lock-card">
+    <img class="lock-mark" src="assets/edgar-vault-mark.svg" alt="">
+    <h2>保險庫已鎖定</h2>
+    <p>輸入主密碼以繼續。守護者在門外看守。</p>
+    <form id="unlock-form" novalidate>
+      <input class="input" id="unlock-password" type="password" placeholder="主密碼" aria-label="主密碼" autocomplete="current-password">
+      <p class="field-error" id="unlock-error" role="alert" hidden><svg class="svg-icon"><use href="#i-alert"/></svg>請輸入主密碼。</p>
+      <button type="submit" class="btn btn-primary btn-block">解鎖</button>
+    </form>
+    <p class="lock-foot"><a href="#" class="link" data-toast-info="切換帳號（示範）">使用其他帳號登入</a></p>
+  </div>
+</div>
+
+<div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- helpers ---------------- */
+var $ = function(sel, root){ return (root || document).querySelector(sel); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+}); }
+function icon(name, cls){ return '<svg class="svg-icon ' + (cls || "") + '"><use href="#i-' + name + '"/></svg>'; }
+
+/* ---------------- toast ---------------- */
+function showToast(message, type){
+  type = type || "info";
+  var region = $("#toast-region");
+  var t = document.createElement("div");
+  t.className = "toast toast-" + type;
+  t.setAttribute("role", "status");
+  var iconName = type === "success" ? "check" : (type === "error" ? "alert" : "info");
+  t.innerHTML = icon(iconName, "toast-icon") + "<span>" + esc(message) + "</span>" +
+    '<button type="button" class="icon-btn toast-close" aria-label="關閉通知">' + icon("close") + "</button>";
+  region.appendChild(t);
+  var remove = function(){
+    if (!t.parentNode) return;
+    t.classList.add("toast-out");
+    setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, REDUCED ? 0 : 200);
+  };
+  t.querySelector(".toast-close").addEventListener("click", remove);
+  setTimeout(remove, 3400);
+}
+
+/* ---------------- fictional data ---------------- */
+var VAULTS = {
+  personal: { name: "個人", tone: "primary" },
+  work:     { name: "工作", tone: "lavender" },
+  family:   { name: "家人共享", tone: "mint" }
+};
+var TYPE_LABEL = { login: "登入", card: "卡片", identity: "身分", note: "安全筆記" };
+
+var items = [
+  { id: 1,  type: "login",    title: "GitHub",           username: "octocat@example.tw",  password: "ghp_EdgarDemo2027!x",  url: "https://github.com",     vault: "work",     tags: ["開發", "程式碼"], favorite: true,  updated: "2 天前",   updatedTs: 2,  created: "2026-08-14", notes: "工作用帳號，已啟用兩步驟驗證。", hue: "lavender", initial: "G" },
+  { id: 2,  type: "login",    title: "Figma",             username: "mei.lin@example.tw",  password: "Figma#Demo2027",       url: "https://figma.com",      vault: "work",     tags: ["設計"],       favorite: false, updated: "5 天前",   updatedTs: 5,  created: "2026-09-02", notes: "", hue: "cream", initial: "F" },
+  { id: 3,  type: "login",    title: "台灣銀行・網路銀行", username: "wang.xm",            password: "TwBank#2027demo",      url: "https://www.bot.com.tw", vault: "personal", tags: ["金融"],       favorite: true,  updated: "今天 09:41", updatedTs: 0, created: "2026-03-12", notes: "每三個月輪換密碼。", hue: "mint", initial: "台" },
+  { id: 4,  type: "login",    title: "Netflix",           username: "family@example.tw",   password: "Nflx#Demo2027",        url: "https://netflix.com",    vault: "family",   tags: ["娛樂"],       favorite: false, updated: "1 週前",   updatedTs: 7,  created: "2026-06-20", notes: "家人共享方案。", hue: "danger", initial: "N" },
+  { id: 5,  type: "login",    title: "公司 VPN",          username: "edgar.chen",          password: "Vpn#Demo2027!",        url: "https://vpn.example.tw", vault: "work",     tags: ["工作", "網路"], favorite: false, updated: "3 天前",   updatedTs: 3,  created: "2026-07-01", notes: "連線前需先開啟公司裝置憑證。", hue: "lavender", initial: "V" },
+  { id: 6,  type: "card",     title: "玉山銀行・信用卡",   username: "王小明",              password: "4242 4242 4242 4242",  url: "",                       vault: "personal", tags: ["金融", "卡片"], favorite: false, updated: "2 週前",   updatedTs: 14, created: "2026-04-18", notes: "有效期限 09/29（示範資料）。", hue: "cream", initial: "卡" },
+  { id: 7,  type: "identity", title: "護照掃描本",         username: "王小明",              password: "",                     url: "",                       vault: "personal", tags: ["證件"],       favorite: false, updated: "1 個月前", updatedTs: 30, created: "2026-05-05", notes: "中華民國護照・效期至 2031 年。", hue: "mint", initial: "護" },
+  { id: 8,  type: "note",     title: "保險箱密碼提示",     username: "",                    password: "",                     url: "",                       vault: "personal", tags: ["筆記"],       favorite: true,  updated: "6 天前",   updatedTs: 6,  created: "2026-08-30", notes: "提示語：舊宅時鐘停擺的那一分鐘。", hue: "primary", initial: "筆" },
+  { id: 9,  type: "note",     title: "Wi-Fi 密碼・居家",   username: "",                    password: "HomeWifi#2027",        url: "",                       vault: "family",   tags: ["網路"],       favorite: false, updated: "2 週前",   updatedTs: 14, created: "2026-10-11", notes: "2.4G 與 5G 共用同一組密碼。", hue: "mint", initial: "W" },
+  { id: 10, type: "login",    title: "Notion",            username: "mei.lin@example.tw",  password: "Notion#Demo27",        url: "https://notion.so",      vault: "work",     tags: ["筆記", "協作"], favorite: false, updated: "4 天前",   updatedTs: 4,  created: "2026-09-15", notes: "", hue: "cream", initial: "N" }
+];
+var nextId = 11;
+
+var state = {
+  view: "login",
+  filter: "all",
+  query: "",
+  sort: "updated",
+  selectedId: null,
+  dialogMode: "add",
+  editingId: null,
+  mFilter: "all",
+  mQuery: "",
+  mSheetId: null,
+  lastFocus: null
+};
+
+var FILTER_TITLE = {
+  "all": "全部項目", "favorite": "收藏", "login": "登入", "card": "卡片",
+  "identity": "身分", "note": "安全筆記",
+  "vault:personal": "保險庫・個人", "vault:work": "保險庫・工作", "vault:family": "保險庫・家人共享"
+};
+
+function getItem(id){ for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i]; return null; }
+
+function matchesFilter(it, filter){
+  if (filter === "all") return true;
+  if (filter === "favorite") return !!it.favorite;
+  if (filter.indexOf("vault:") === 0) return it.vault === filter.slice(6);
+  return it.type === filter;
+}
+function matchesQuery(it, q){
+  if (!q) return true;
+  q = q.toLowerCase();
+  var hay = [it.title, it.username, it.url, it.notes, VAULTS[it.vault].name, (it.tags || []).join(" ")].join(" ").toLowerCase();
+  return hay.indexOf(q) !== -1;
+}
+function sortItems(list){
+  if (state.sort === "az") list.sort(function(a, b){ return a.title.localeCompare(b.title, "zh-Hant"); });
+  else if (state.sort === "za") list.sort(function(a, b){ return b.title.localeCompare(a.title, "zh-Hant"); });
+  else list.sort(function(a, b){ return a.updatedTs - b.updatedTs; });
+  return list;
+}
+function visibleItems(){
+  return sortItems(items.filter(function(it){ return matchesFilter(it, state.filter) && matchesQuery(it, state.query); }));
+}
+
+/* ---------------- copy ---------------- */
+function copyText(text, label){
+  var done = function(){ showToast("已複製" + label, "success"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, done);
+  } else { done(); }
+}
+
+/* ---------------- shared render helpers ---------------- */
+function tileHtml(it, size){
+  return '<span class="tile ' + (size || "") + " tile-" + it.hue + '">' + esc(it.initial) + "</span>";
+}
+function vaultTagHtml(it){
+  var v = VAULTS[it.vault];
+  return '<span class="tag tag-' + v.tone + '">' + esc(v.name) + "</span>";
+}
+function fieldRow(label, valueHtml, act, id){
+  var actionBtn = "";
+  if (act === "copy-user") actionBtn = '<button type="button" class="icon-btn sm" data-act="copy-user" data-id="' + id + '" aria-label="複製使用者名稱">' + icon("copy") + "</button>";
+  if (act === "toggle-pw") actionBtn =
+    '<button type="button" class="icon-btn sm" data-act="toggle-pw" data-id="' + id + '" aria-label="顯示密碼" aria-pressed="false">' + icon("eye") + "</button>" +
+    '<button type="button" class="icon-btn sm" data-act="copy-pw" data-id="' + id + '" aria-label="複製密碼">' + icon("copy") + "</button>";
+  return '<div class="detail-field"><dt>' + label + "</dt><dd>" + valueHtml + actionBtn + "</dd></div>";
+}
+
+/* ---------------- vault list ---------------- */
+function renderList(){
+  var list = visibleItems();
+  var ul = $("#item-list");
+  ul.innerHTML = list.map(function(it){
+    return '<li class="item-row" data-id="' + it.id + '" tabindex="0" role="button" aria-selected="' + (state.selectedId === it.id) + '" aria-label="' + esc(it.title) + '">' +
+      tileHtml(it) +
+      '<span class="row-main"><span class="row-title">' + esc(it.title) + (it.favorite ? ' <svg class="svg-icon" style="width:12px;height:12px;color:var(--cream);vertical-align:-2px"><use href="#i-star"/></svg>' : "") + '</span>' +
+      '<span class="row-sub">' + esc(it.username || TYPE_LABEL[it.type]) + "</span></span>" +
+      "<span>" + vaultTagHtml(it) + "</span>" +
+      '<span class="row-updated">' + esc(it.updated) + "</span>" +
+      '<span class="row-actions">' +
+        '<button type="button" class="icon-btn sm" data-act="copy" data-id="' + it.id + '" aria-label="複製密碼">' + icon("copy") + "</button>" +
+        '<button type="button" class="icon-btn sm" data-act="edit" data-id="' + it.id + '" aria-label="編輯">' + icon("edit") + "</button>" +
+      "</span></li>";
+  }).join("");
+  $("#list-empty").hidden = list.length !== 0;
+  $("#vault-count").textContent = String(list.length);
+  $("#vault-title").textContent = FILTER_TITLE[state.filter] || "全部項目";
+  $("#vault-scope").textContent = state.filter.indexOf("vault:") === 0 ? VAULTS[state.filter.slice(6)].name : "所有保險庫";
+  $("#nav-count-all").textContent = String(items.length);
+  syncFilterUI();
+  renderMobileList();
+}
+
+function syncFilterUI(){
+  $$("[data-filter]").forEach(function(btn){
+    btn.classList.toggle("active", btn.getAttribute("data-filter") === state.filter);
+  });
+}
+
+function showSkeleton(then){
+  var sk = $("#list-skeleton");
+  $("#item-list").innerHTML = "";
+  $("#list-empty").hidden = true;
+  sk.hidden = false;
+  setTimeout(function(){ sk.hidden = true; then(); }, REDUCED ? 0 : 320);
+}
+
+function setFilter(f){
+  state.filter = f;
+  showSkeleton(renderList);
+}
+
+/* ---------------- inspector ---------------- */
+function renderInspector(){
+  var box = $("#inspector");
+  var it = getItem(state.selectedId);
+  if (!it) {
+    box.classList.remove("open");
+    box.innerHTML = '<div class="inspector-empty"><div class="empty">' +
+      '<img class="empty-mark" src="assets/edgar-vault-mark.svg" alt="">' +
+      "<h3>尚未選取項目</h3><p>從左側清單選取一個項目，詳情會顯示在這裡。</p></div></div>";
+    return;
+  }
+  var pwId = "pw-" + it.id;
+  box.innerHTML =
+    '<div class="inspector-head">' + tileHtml(it, "lg") +
+      '<div style="min-width:0"><h2>' + esc(it.title) + '</h2><p class="row-sub">' + esc(it.username || TYPE_LABEL[it.type]) + "</p></div>" +
+      '<button type="button" class="icon-btn inspector-close" id="inspector-close" aria-label="關閉詳情">' + icon("close") + "</button>" +
+    "</div>" +
+    '<div class="inspector-actions">' +
+      '<button type="button" class="btn btn-primary btn-sm" data-act="edit" data-id="' + it.id + '">' + icon("edit") + "編輯</button>" +
+      '<button type="button" class="btn btn-secondary btn-sm" data-act="copy-pw" data-id="' + it.id + '">' + icon("copy") + "複製密碼</button>" +
+      '<button type="button" class="icon-btn" data-act="fav" data-id="' + it.id + '" aria-label="切換收藏" aria-pressed="' + !!it.favorite + '" style="color:' + (it.favorite ? "var(--cream)" : "var(--text-muted)") + '">' + icon("star") + "</button>" +
+    "</div>" +
+    '<div class="inspector-body">' +
+      '<dl class="detail-fields">' +
+        fieldRow("類型", TYPE_LABEL[it.type]) +
+        (it.username ? fieldRow("使用者名稱", esc(it.username), "copy-user", it.id) : "") +
+        (it.password ? fieldRow("密碼", '<span class="mono" id="' + pwId + '">••••••••••••</span>', "toggle-pw", it.id) : "") +
+        (it.url ? fieldRow("網址", '<a class="link" href="#" data-toast-info="開啟網址（示範）">' + esc(it.url) + "</a>") : "") +
+        (it.notes ? fieldRow("備註", esc(it.notes)) : "") +
+      "</dl>" +
+      '<div class="detail-meta">' +
+        '<div class="tags">' + vaultTagHtml(it) + (it.tags || []).map(function(t){ return '<span class="tag tag-muted">' + esc(t) + "</span>"; }).join("") + "</div>" +
+        "<p>最後更新・" + esc(it.updated) + "<br>建立於・" + esc(it.created) + "</p>" +
+      "</div>" +
+    "</div>" +
+    '<div class="danger-zone"><span>刪除後可於垃圾桶還原</span>' +
+      '<button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="' + it.id + '">' + icon("trash") + "移至垃圾桶</button></div>";
+  if (window.innerWidth <= 1180) box.classList.add("open");
+  var closeBtn = $("#inspector-close");
+  if (closeBtn) closeBtn.addEventListener("click", function(){
+    box.classList.remove("open");
+    state.selectedId = null;
+    renderList();
+    renderInspector();
+  });
+}
+
+function selectItem(id){
+  state.selectedId = id;
+  $$("#item-list .item-row").forEach(function(row){
+    row.setAttribute("aria-selected", String(Number(row.getAttribute("data-id")) === id));
+  });
+  renderInspector();
+  if (state.view === "detail") renderDetail();
+}
+
+/* ---------------- dialog ---------------- */
+function openDialog(mode, id){
+  state.dialogMode = mode;
+  state.editingId = id || null;
+  state.lastFocus = document.activeElement;
+  var it = id ? getItem(id) : null;
+  $("#dialog-title").textContent = mode === "edit" ? "編輯項目" : "新增項目";
+  $("#dialog-save").textContent = mode === "edit" ? "儲存變更" : "建立項目";
+  $("#f-name").value = it ? it.title : "";
+  $("#f-type").value = it ? it.type : "login";
+  $("#f-vault").value = it ? it.vault : "personal";
+  $("#f-username").value = it ? it.username : "";
+  $("#f-password").value = it ? it.password : "";
+  $("#f-url").value = it ? it.url : "";
+  $("#f-tags").value = it ? (it.tags || []).join(", ") : "";
+  $("#f-notes").value = it ? it.notes : "";
+  $("#f-name-error").hidden = true;
+  $("#dialog-backdrop").hidden = false;
+  setTimeout(function(){ $("#f-name").focus(); }, REDUCED ? 0 : 60);
+}
+function closeDialog(){
+  $("#dialog-backdrop").hidden = true;
+  if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
+}
+
+function saveDialog(e){
+  e.preventDefault();
+  var name = $("#f-name").value.trim();
+  if (!name) {
+    $("#f-name-error").hidden = false;
+    $("#f-name").focus();
+    showToast("請輸入名稱", "error");
+    return;
+  }
+  var tags = $("#f-tags").value.split(",").map(function(t){ return t.trim(); }).filter(Boolean);
+  if (state.dialogMode === "edit" && state.editingId) {
+    var it = getItem(state.editingId);
+    if (!it) { closeDialog(); return; }
+    it.title = name;
+    it.type = $("#f-type").value;
+    it.vault = $("#f-vault").value;
+    it.username = $("#f-username").value.trim();
+    it.password = $("#f-password").value;
+    it.url = $("#f-url").value.trim();
+    it.tags = tags;
+    it.notes = $("#f-notes").value;
+    it.updated = "剛剛";
+    it.updatedTs = -1;
+    it.initial = name.charAt(0);
+    closeDialog();
+    renderList();
+    renderInspector();
+    if (state.view === "detail") renderDetail();
+    showToast("變更已儲存・" + name, "success");
+  } else {
+    var hues = ["primary", "lavender", "cream", "mint", "danger"];
+    var newItem = {
+      id: nextId, type: $("#f-type").value, title: name,
+      username: $("#f-username").value.trim(), password: $("#f-password").value,
+      url: $("#f-url").value.trim(), vault: $("#f-vault").value, tags: tags,
+      notes: $("#f-notes").value, favorite: false,
+      updated: "剛剛", updatedTs: -1, created: "2027-01-02",
+      hue: hues[(nextId - 11) % hues.length], initial: name.charAt(0)
+    };
+    nextId++;
+    items.unshift(newItem);
+    state.selectedId = newItem.id;
+    closeDialog();
+    renderList();
+    renderInspector();
+    showToast("項目已建立・" + name, "success");
+  }
+}
+
+/* ---------------- delete ---------------- */
+function deleteItem(id){
+  var it = getItem(id);
+  if (!it) return;
+  items = items.filter(function(x){ return x.id !== id; });
+  if (state.selectedId === id) state.selectedId = null;
+  if (state.mSheetId === id) closeSheet();
+  renderList();
+  renderInspector();
+  if (state.view === "detail") renderDetail();
+  showToast("已移至垃圾桶・" + it.title, "info");
+}
+
+/* ---------------- detail view ---------------- */
+function renderDetail(){
+  var it = getItem(state.selectedId) || visibleItems()[0] || items[0];
+  if (!it) return;
+  state.selectedId = it.id;
+  $("#detail-hero").innerHTML =
+    '<div class="detail-hero">' + tileHtml(it, "lg") +
+      "<div><h1>" + esc(it.title) + '</h1><div class="tags">' + vaultTagHtml(it) +
+      (it.tags || []).map(function(t){ return '<span class="tag tag-muted">' + esc(t) + "</span>"; }).join("") +
+      "</div></div>" +
+      '<div class="detail-hero-actions">' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-act="copy-pw" data-id="' + it.id + '">' + icon("copy") + "複製密碼</button>" +
+        '<button type="button" class="btn btn-secondary btn-sm" data-act="edit" data-id="' + it.id + '">' + icon("edit") + "編輯</button>" +
+        '<button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="' + it.id + '">' + icon("trash") + "移至垃圾桶</button>" +
+      "</div></div>";
+  var pwId = "dpw-" + it.id;
+  $("#detail-fields").innerHTML =
+    fieldRow("類型", TYPE_LABEL[it.type]) +
+    (it.username ? fieldRow("使用者名稱", esc(it.username), "copy-user", it.id) : "") +
+    (it.password ? fieldRow("密碼", '<span class="mono" id="' + pwId + '">••••••••••••</span>', "toggle-pw", it.id) : "") +
+    (it.url ? fieldRow("網址", esc(it.url)) : "") +
+    fieldRow("保險庫", VAULTS[it.vault].name) +
+    fieldRow("標籤", (it.tags || []).length ? it.tags.map(esc).join("・") : "—") +
+    fieldRow("最後更新", esc(it.updated) + "・建立於 " + esc(it.created)) +
+    (it.notes ? fieldRow("備註", esc(it.notes)) : "");
+  $("#d-name").value = it.title;
+  $("#d-username").value = it.username;
+  $("#d-password").value = it.password;
+  $("#d-password").type = "password";
+  $("#d-url").value = it.url;
+  $("#d-vault").value = it.vault;
+  $("#d-tags").value = (it.tags || []).join(", ");
+  $("#d-notes").value = it.notes;
+  $("#d-name-error").hidden = true;
+  var t = $("#d-toggle-pw");
+  t.setAttribute("aria-pressed", "false");
+  t.innerHTML = icon("eye");
+}
+
+function saveDetail(e){
+  e.preventDefault();
+  var it = getItem(state.selectedId);
+  if (!it) return;
+  var name = $("#d-name").value.trim();
+  if (!name) {
+    $("#d-name-error").hidden = false;
+    $("#d-name").focus();
+    showToast("請輸入名稱", "error");
+    return;
+  }
+  it.title = name;
+  it.username = $("#d-username").value.trim();
+  it.password = $("#d-password").value;
+  it.url = $("#d-url").value.trim();
+  it.vault = $("#d-vault").value;
+  it.tags = $("#d-tags").value.split(",").map(function(t){ return t.trim(); }).filter(Boolean);
+  it.notes = $("#d-notes").value;
+  it.updated = "剛剛";
+  it.updatedTs = -1;
+  it.initial = name.charAt(0);
+  renderList();
+  renderInspector();
+  renderDetail();
+  showToast("變更已儲存・" + name, "success");
+}
+
+/* ---------------- mobile ---------------- */
+function renderMobileList(){
+  var ul = $("#m-list");
+  if (!ul) return;
+  var q = state.mQuery.toLowerCase();
+  var list = items.filter(function(it){
+    var f = state.mFilter;
+    var okF = f === "all" ? true : (f === "favorite" ? !!it.favorite : it.type === f);
+    var hay = [it.title, it.username, it.url].join(" ").toLowerCase();
+    return okF && (!q || hay.indexOf(q) !== -1);
+  });
+  sortItems(list);
+  ul.innerHTML = list.length ? list.map(function(it){
+    return '<li><button type="button" class="m-row" data-mid="' + it.id + '">' + tileHtml(it, "sm") +
+      '<span class="row-main"><span class="row-title">' + esc(it.title) + '</span><span class="row-sub">' + esc(it.username || TYPE_LABEL[it.type]) + "</span></span>" +
+      icon("chevron-right") + "</button></li>";
+  }).join("") : '<li><div class="empty" style="padding:32px 16px"><h3>沒有符合的項目</h3><p>試試其他關鍵字。</p></div></li>';
+}
+
+function openSheet(id){
+  var it = getItem(id);
+  if (!it) return;
+  state.mSheetId = id;
+  var pwId = "mpw-" + it.id;
+  $("#m-sheet").innerHTML =
+    '<div class="m-sheet-grab" aria-hidden="true"></div>' +
+    '<div class="m-sheet-head">' + tileHtml(it) + "<h3>" + esc(it.title) + "</h3>" +
+      '<button type="button" class="icon-btn" id="m-sheet-close" aria-label="關閉">' + icon("close") + "</button></div>" +
+    '<dl class="detail-fields">' +
+      (it.username ? fieldRow("使用者名稱", esc(it.username), "copy-user", it.id) : "") +
+      (it.password ? fieldRow("密碼", '<span class="mono" id="' + pwId + '">••••••••••••</span>', "toggle-pw", it.id) : "") +
+      fieldRow("保險庫", VAULTS[it.vault].name) +
+    "</dl>" +
+    '<div class="m-sheet-actions">' +
+      '<button type="button" class="btn btn-primary btn-sm" style="flex:1" data-act="edit" data-id="' + it.id + '">' + icon("edit") + "編輯</button>" +
+      '<button type="button" class="btn btn-secondary btn-sm" style="flex:1" data-act="copy-pw" data-id="' + it.id + '">' + icon("copy") + "複製密碼</button>" +
+    "</div>";
+  $("#m-sheet").classList.add("open");
+  $("#m-sheet-backdrop").classList.add("open");
+  $("#m-sheet-close").addEventListener("click", closeSheet);
+}
+function closeSheet(){
+  state.mSheetId = null;
+  $("#m-sheet").classList.remove("open");
+  $("#m-sheet-backdrop").classList.remove("open");
+}
+function openDrawer(){
+  $("#m-drawer").classList.add("open");
+  $("#m-drawer-backdrop").classList.add("open");
+  $("#m-menu-btn").setAttribute("aria-expanded", "true");
+}
+function closeDrawer(){
+  $("#m-drawer").classList.remove("open");
+  $("#m-drawer-backdrop").classList.remove("open");
+  $("#m-menu-btn").setAttribute("aria-expanded", "false");
+}
+
+/* ---------------- lock / unlock ---------------- */
+function lockVault(){
+  closeDialog();
+  closeDrawer();
+  closeSheet();
+  $("#unlock-password").value = "";
+  $("#unlock-error").hidden = true;
+  $("#lock-screen").hidden = false;
+  setTimeout(function(){ $("#unlock-password").focus(); }, REDUCED ? 0 : 80);
+}
+function unlockVault(e){
+  if (e) e.preventDefault();
+  var pw = $("#unlock-password").value;
+  if (!pw) {
+    $("#unlock-error").hidden = false;
+    $("#unlock-password").focus();
+    return;
+  }
+  $("#lock-screen").hidden = true;
+  showToast("保險庫已解鎖・歡迎回來", "success");
+}
+
+/* ---------------- views ---------------- */
+function setView(name){
+  state.view = name;
+  $$(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + name); });
+  $$(".preview-nav button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-view") === name); });
+  closeDrawer();
+  closeSheet();
+  $("#vault-sidebar").classList.remove("open");
+  $("#sidebar-backdrop").classList.remove("open");
+  if (name === "vault") { renderList(); renderInspector(); }
+  if (name === "detail") renderDetail();
+  if (name === "mobile") renderMobileList();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- global click delegation ---------------- */
+document.addEventListener("click", function(e){
+  var t = e.target;
+  var closest = function(sel){ return t.closest ? t.closest(sel) : null; };
+
+  var viewBtn = closest("[data-view]");
+  if (viewBtn) { setView(viewBtn.getAttribute("data-view")); return; }
+
+  var gotoBtn = closest("[data-goto]");
+  if (gotoBtn) { setView(gotoBtn.getAttribute("data-goto")); return; }
+
+  var toastBtn = closest("[data-toast]");
+  if (toastBtn) { showToast(toastBtn.getAttribute("data-toast-msg") || "提示", toastBtn.getAttribute("data-toast")); return; }
+
+  var toastInfo = closest("[data-toast-info]");
+  if (toastInfo) { e.preventDefault(); showToast(toastInfo.getAttribute("data-toast-info"), "info"); return; }
+
+  var filterBtn = closest("[data-filter]");
+  if (filterBtn) { setFilter(filterBtn.getAttribute("data-filter")); return; }
+
+  var mfilterBtn = closest("[data-mfilter]");
+  if (mfilterBtn) {
+    state.mFilter = mfilterBtn.getAttribute("data-mfilter");
+    $$(".m-chips [data-mfilter]").forEach(function(c){ c.classList.toggle("active", c === mfilterBtn); });
+    renderMobileList();
+    closeDrawer();
+    return;
+  }
+
+  var mtab = closest("[data-mtab]");
+  if (mtab) {
+    var tab = mtab.getAttribute("data-mtab");
+    if (tab === "search") { $("#m-search").focus(); return; }
+    if (tab === "settings") { showToast("設定頁面（示範）", "info"); return; }
+    state.mFilter = tab;
+    $$(".m-tab").forEach(function(b){ b.classList.toggle("active", b === mtab); });
+    $$(".m-chips [data-mfilter]").forEach(function(c){ c.classList.toggle("active", c.getAttribute("data-mfilter") === tab); });
+    renderMobileList();
+    return;
+  }
+
+  var mrow = closest("[data-mid]");
+  if (mrow) { openSheet(Number(mrow.getAttribute("data-mid"))); return; }
+
+  var sortOpt = closest("[data-sort]");
+  if (sortOpt) {
+    state.sort = sortOpt.getAttribute("data-sort");
+    $$("#sort-menu [data-sort]").forEach(function(b){ b.classList.toggle("active", b === sortOpt); });
+    var labels = { updated: "排序・最近更新", az: "排序・名稱 A–Z", za: "排序・名稱 Z–A" };
+    $("#sort-btn").innerHTML = labels[state.sort] + icon("chevron-down");
+    $("#sort-menu").hidden = true;
+    $("#sort-btn").setAttribute("aria-expanded", "false");
+    renderList();
+    return;
+  }
+
+  var actBtn = closest("[data-act]");
+  if (actBtn) {
+    e.stopPropagation();
+    var act = actBtn.getAttribute("data-act");
+    var id = Number(actBtn.getAttribute("data-id"));
+    var it = getItem(id);
+    if (!it) return;
+    if (act === "edit") { openDialog("edit", id); return; }
+    if (act === "delete") { deleteItem(id); return; }
+    if (act === "copy-pw" || act === "copy") { copyText(it.password, "密碼"); return; }
+    if (act === "copy-user") { copyText(it.username, "使用者名稱"); return; }
+    if (act === "fav") {
+      it.favorite = !it.favorite;
+      renderList();
+      renderInspector();
+      showToast(it.favorite ? "已加入收藏" : "已移出收藏", "success");
+      return;
+    }
+    if (act === "toggle-pw") {
+      var span = actBtn.parentNode.querySelector(".mono");
+      var showing = actBtn.getAttribute("aria-pressed") === "true";
+      if (span) span.textContent = showing ? "••••••••••••" : it.password;
+      actBtn.setAttribute("aria-pressed", String(!showing));
+      actBtn.innerHTML = icon(showing ? "eye" : "eye-off");
+      actBtn.setAttribute("aria-label", showing ? "顯示密碼" : "隱藏密碼");
+      return;
+    }
+    return;
+  }
+
+  var row = closest("#item-list .item-row");
+  if (row) { selectItem(Number(row.getAttribute("data-id"))); return; }
+
+  /* close dropdowns when clicking outside */
+  if (!closest(".dropdown")) {
+    $$(".dropdown-menu").forEach(function(m){ m.hidden = true; });
+    $$("[aria-haspopup]").forEach(function(b){ b.setAttribute("aria-expanded", "false"); });
+  }
+});
+
+/* keyboard: Esc closes layers; Enter/Space activates rows */
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") {
+    if (!$("#dialog-backdrop").hidden) { closeDialog(); return; }
+    if (!$("#lock-screen").hidden) return; /* lock screen stays until unlocked */
+    closeSheet();
+    closeDrawer();
+    $$(".dropdown-menu").forEach(function(m){ m.hidden = true; });
+    $("#vault-sidebar").classList.remove("open");
+    $("#sidebar-backdrop").classList.remove("open");
+    return;
+  }
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("item-row")) {
+    e.preventDefault();
+    selectItem(Number(e.target.getAttribute("data-id")));
+  }
+});
+
+/* ---------------- wiring ---------------- */
+function init(){
+  /* login */
+  $("#login-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("#login-email").value.trim();
+    var pw = $("#login-password").value;
+    if (!email || !pw) {
+      $("#login-error").hidden = false;
+      showToast("請輸入電子郵件與主密碼", "error");
+      return;
+    }
+    $("#login-error").hidden = true;
+    showToast("登入成功・歡迎回來（示範）", "success");
+    setView("vault");
+  });
+  $("#login-toggle-pw").addEventListener("click", function(){
+    var input = $("#login-password");
+    var showing = input.type === "text";
+    input.type = showing ? "password" : "text";
+    this.setAttribute("aria-pressed", String(!showing));
+    this.innerHTML = icon(showing ? "eye" : "eye-off");
+    this.setAttribute("aria-label", showing ? "顯示密碼" : "隱藏密碼");
+  });
+
+  /* vault search */
+  var searchTimer = null;
+  $("#vault-search").addEventListener("input", function(){
+    var v = this.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      state.query = v.trim();
+      showSkeleton(renderList);
+    }, REDUCED ? 0 : 220);
+  });
+  $("#vault-refresh").addEventListener("click", function(){
+    showSkeleton(function(){ renderList(); showToast("已重新整理（示範）", "info"); });
+  });
+  $("#clear-filters").addEventListener("click", function(){
+    state.query = "";
+    $("#vault-search").value = "";
+    setFilter("all");
+  });
+  $("#add-item-btn").addEventListener("click", function(){ openDialog("add"); });
+
+  /* sort + avatar dropdowns */
+  $("#sort-btn").addEventListener("click", function(e){
+    e.stopPropagation();
+    var menu = $("#sort-menu");
+    menu.hidden = !menu.hidden;
+    this.setAttribute("aria-expanded", String(!menu.hidden));
+  });
+  $("#avatar-btn").addEventListener("click", function(e){
+    e.stopPropagation();
+    var menu = $("#avatar-menu");
+    menu.hidden = !menu.hidden;
+    this.setAttribute("aria-expanded", String(!menu.hidden));
+  });
+
+  /* lock */
+  ["#vault-lock", "#sidebar-lock", "#menu-lock", "#m-lock-btn", "#m-drawer-lock"].forEach(function(sel){
+    var el = $(sel);
+    if (el) el.addEventListener("click", lockVault);
+  });
+  $("#unlock-form").addEventListener("submit", unlockVault);
+
+  /* sidebar drawer (responsive) */
+  $("#vault-menu-btn").addEventListener("click", function(){
+    var sb = $("#vault-sidebar");
+    var open = sb.classList.toggle("open");
+    $("#sidebar-backdrop").classList.toggle("open", open);
+    this.setAttribute("aria-expanded", String(open));
+  });
+  $("#sidebar-backdrop").addEventListener("click", function(){
+    $("#vault-sidebar").classList.remove("open");
+    this.classList.remove("open");
+    $("#vault-menu-btn").setAttribute("aria-expanded", "false");
+  });
+
+  /* dialog */
+  $("#item-form").addEventListener("submit", saveDialog);
+  $("#dialog-close").addEventListener("click", closeDialog);
+  $("#dialog-cancel").addEventListener("click", closeDialog);
+  $("#dialog-backdrop").addEventListener("click", function(e){
+    if (e.target === this) closeDialog();
+  });
+
+  /* detail view */
+  $("#detail-form").addEventListener("submit", saveDetail);
+  $("#d-reset").addEventListener("click", function(){ renderDetail(); showToast("已重設為目前儲存的內容", "info"); });
+  $("#d-toggle-pw").addEventListener("click", function(){
+    var input = $("#d-password");
+    var showing = input.type === "text";
+    input.type = showing ? "password" : "text";
+    this.setAttribute("aria-pressed", String(!showing));
+    this.innerHTML = icon(showing ? "eye" : "eye-off");
+  });
+
+  /* admin */
+  $("#admin-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    showToast("設定已儲存（示範）", "success");
+  });
+
+  /* mobile */
+  $("#m-menu-btn").addEventListener("click", function(){
+    if ($("#m-drawer").classList.contains("open")) closeDrawer(); else openDrawer();
+  });
+  $("#m-drawer-backdrop").addEventListener("click", closeDrawer);
+  $("#m-sheet-backdrop").addEventListener("click", closeSheet);
+  $("#m-fab").addEventListener("click", function(){ openDialog("add"); });
+  $("#m-search").addEventListener("input", function(){
+    state.mQuery = this.value.trim();
+    renderMobileList();
+  });
+
+  /* initial render */
+  renderList();
+  renderInspector();
+  renderMobileList();
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "url": "https://127.0.0.1:18444/admin",
+  "screenshot": "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/magical-girl-v2/08-admin-desktop.png",
+  "marker": "\"magical-girl-v2-2.0.0\"",
+  "bodyBackground": "rgb(20, 17, 23)",
+  "bodyFont": "\"Noto Sans CJK TC\", \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "hasUsersLink": true
+}

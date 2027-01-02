@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDGAR Vault W23｜Design System v2 證據</title>
+<style>
+:root{--bg:#141117;--surface:#1C181F;--raised:#242029;--text:#F4EDF2;--muted:#9B8EA2;--primary:#D7A3C2;--lavender:#B8A6D9;--mint:#9FD8C0;--border:#3C3342;--danger:#E89AA8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}main{max-width:1320px;margin:auto;padding:40px 24px 80px}header{padding:24px 0 32px;border-bottom:1px solid var(--border);margin-bottom:32px}.eyebrow{color:var(--primary);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}h1{font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC",serif;font-size:40px;line-height:1.25;margin:8px 0}h2{font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC",serif;font-size:26px;margin:40px 0 16px}h3{font-size:16px;margin:0 0 4px}p{margin:4px 0;color:var(--muted)}a{color:var(--primary)}.status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}.stat strong{display:block;font-size:22px;color:var(--mint)}.stat span{font-size:13px;color:var(--muted)}.notice{border:1px solid var(--border);border-left:3px solid var(--primary);border-radius:10px;padding:14px 16px;background:var(--surface);margin:20px 0}.notice p{color:var(--text)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 28px}.shot{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}.shot header{padding:12px 14px;margin:0;border:0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}.shot header span{font-size:13px;color:var(--muted)}.shot img{display:block;width:100%;height:auto}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.gallery .shot img{aspect-ratio:16/10;object-fit:cover;object-position:top}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.links a{display:inline-block;padding:10px 14px;border:1px solid var(--border);border-radius:10px;text-decoration:none;background:var(--surface)}footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}@media(max-width:900px){.status{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){main{padding:20px 14px 60px}h1{font-size:30px}.pair,.gallery{grid-template-columns:1fr}.status{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">W23 · EDGAR Vault · ISOLATED EVIDENCE</div><h1>Design System v2｜月隙守護</h1><p>正式站未部署。以下皆為 CTB2 隔離 Vaultwarden 1.38.0、虛構帳號與真實瀏覽器證據。</p></header>
+<div class="status"><div class="stat"><strong>33 / 33</strong><span>自動化測試通過</span></div><div class="stat"><strong>19 / 19</strong><span>WCAG contrast 通過</span></div><div class="stat"><strong>PASS</strong><span>CRUD／重啟／回退</span></div><div class="stat"><strong>UNVERIFIED</strong><span>實體 iPhone／官方 client</span></div></div>
+<div class="notice"><p><strong>Production gate：</strong>正式站仍是 <code>magical-girl 1.1.0</code>；未再次明確核准前不得覆蓋。</p></div>
+<h2>舊版 vs v2｜登入</h2>
+<div class="pair"><article class="shot"><header><h3>Native / v1 基線</h3><span>原生預設</span></header><img src="native/01-login-desktop.png" alt="原生登入頁"></article><article class="shot"><header><h3>Magical Girl v2</h3><span>月狐主視覺＋分欄</span></header><img src="magical-girl-v2/01-login-desktop.png" alt="v2 登入頁"></article></div>
+<h2>舊版 vs v2｜密碼庫</h2>
+<div class="pair"><article class="shot"><header><h3>Native / v1 基線</h3><span>上游密度與層級</span></header><img src="native/02-vault-desktop.png" alt="原生密碼庫"></article><article class="shot"><header><h3>Magical Girl v2</h3><span>248px nav／serif 標題／65px rows</span></header><img src="magical-girl-v2/02-vault-desktop.png" alt="v2 密碼庫"></article></div>
+<h2>舊版 vs v2｜手機</h2>
+<div class="pair"><article class="shot"><header><h3>Native / v1 基線</h3><span>390×844</span></header><img src="native/07-vault-mobile.png" alt="原生手機密碼庫"></article><article class="shot"><header><h3>Magical Girl v2</h3><span>全寬篩選＋列表</span></header><img src="magical-girl-v2/07-vault-mobile.png" alt="v2 手機密碼庫"></article></div>
+<h2>舊版 vs v2｜管理後台</h2>
+<div class="pair"><article class="shot"><header><h3>Native / v1 基線</h3><span>Bootstrap 原生</span></header><img src="native/08-admin-desktop.png" alt="原生管理後台"></article><article class="shot"><header><h3>Magical Girl v2</h3><span>完整語義色與元件重做</span></header><img src="magical-girl-v2/08-admin-desktop.png" alt="v2 管理後台"></article></div>
+<h2>高傳真樣本</h2>
+<div class="gallery"><article class="shot"><img src="sample/01-login-desktop.png" alt="樣本登入"></article><article class="shot"><img src="sample/02-vault-desktop.png" alt="樣本密碼庫"></article><article class="shot"><img src="sample/04-item-detail-edit-desktop.png" alt="樣本詳情編輯"></article><article class="shot"><img src="sample/06-admin-desktop.png" alt="樣本管理後台"></article><article class="shot"><img src="sample/07-mobile.png" alt="樣本手機"></article><article class="shot"><img src="magical-girl-v2/04-item-detail.png" alt="實機項目詳情"></article></div>
+<div class="links"><a href="../../design-system/v2/sample.html">開啟高傳真互動樣本</a><a href="../../design-system/v2/README.md">Design System v2</a><a href="../../docs/W23-RUNBOOK.md">操作手冊</a><a href="acceptance-receipt.json">總驗收 JSON</a><a href="persistence-receipt.json">重啟／回退 JSON</a></div>
+<footer>EDGAR Vault W23｜所有資料皆為虛構；實體 iPhone Safari 與官方 client 未測，標記 UNVERIFIED。</footer>
+</main></body></html>

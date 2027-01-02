@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">EDGAR Vault 月隙守護標誌</title>
+  <desc id="desc">盾形、新月與鑰匙孔組成的原創標誌</desc>
+  <defs>
+    <linearGradient id="shield" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2A2233"/><stop offset="1" stop-color="#17121D"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="20" y1="16" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1D9A7"/><stop offset="1" stop-color="#D7A3C2"/>
+    </linearGradient>
+    <mask id="crescent"><rect width="64" height="64" fill="white"/><circle cx="39" cy="25" r="15" fill="black"/></mask>
+  </defs>
+  <path d="M32 4 54 12v18c0 14-9 24-22 30C19 54 10 44 10 30V12L32 4Z" fill="url(#shield)" stroke="#D7A3C2" stroke-width="2"/>
+  <circle cx="30" cy="31" r="16" fill="url(#moon)" mask="url(#crescent)"/>
+  <circle cx="30" cy="34" r="3.2" fill="#17121D"/>
+  <path d="m30 37-2.2 7h4.4L30 37Z" fill="#17121D"/>
+  <path d="M49 8c.8 4.7 3.3 7.2 8 8-4.7.8-7.2 3.3-8 8-.8-4.7-3.3-7.2-8-8 4.7-.8 7.2-3.3 8-8Z" fill="#9FD8C0"/>
+  <circle cx="13" cy="18" r="1.6" fill="#B8A6D9"/>
+</svg>

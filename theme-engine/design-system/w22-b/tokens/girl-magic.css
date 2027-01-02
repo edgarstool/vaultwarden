@@ -1,0 +1,50 @@
+/* EDGAR Vault design tokens — Girl Magic (少女魔法)
+   mood: 柔和粉紫、糖果光暈、溫柔魔法感
+   Original work for W22-B, CC0-1.0. System font stacks only (offline-safe).
+   Usage: apply the .edgar-girl-magic class (or copy the variables) to any container. */
+
+.edgar-girl-magic {
+  --color-bg: #FFF5FA;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #FDEBF4;
+  --color-text: #4A2140;
+  --color-text-muted: #8A5F84;
+  --color-primary: #C2417E;
+  --color-primary-contrast: #FFFFFF;
+  --color-accent: #8E5BD9;
+  --color-success: #227A55;
+  --color-warning: #9A6A08;
+  --color-danger: #C22F4A;
+  --color-border: #F2CFE2;
+  --color-focus-ring: #8E5BD9;
+  --font-family-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-family-display: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+  --font-family-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-display-weight: 700;
+  --font-display-letter-spacing: 0.01em;
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.6;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(194, 65, 126, 0.10);
+  --shadow-md: 0 4px 14px rgba(194, 65, 126, 0.16);
+  --shadow-lg: 0 12px 32px rgba(142, 91, 217, 0.20);
+  --shadow-glow: 0 0 0 4px rgba(194, 65, 126, 0.14);
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 220ms;
+  --motion-duration-slow: 420ms;
+  --motion-ease-standard: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-lift: translateY(-2px) scale(1.02);
+}

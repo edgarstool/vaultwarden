@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" type="image/png" href="{{urlpath}}/vw_static/vaultwarden-favicon.png">
+    <title>EDGAR Vault 管理後台</title>
+    <link rel="stylesheet" href="{{urlpath}}/vw_static/bootstrap.css" />
+    <link rel="stylesheet" href="{{urlpath}}/vw_static/admin.css" />
+    <style>
+        /* EDGAR Vault — 月隙守護 (Moon-Gap Guardian) · Design System v2 · theme 2.0.0
+           Admin skin for Vaultwarden =1.38.0. Full restyle of the native admin
+           base template: dark plum canvas, dusty rose primary, lavender/cream/mint
+           accents, Noto Sans/Serif CJK TC system stacks. All functional markup,
+           IDs, classes, hrefs, data-* attributes and scripts are preserved from
+           the native template; only presentation and visible labels change.
+           Tokens rendered by the theme engine from tokens.json; the constellation
+           artwork is inlined as a data URI and used as a restrained body
+           background (the SVG's own stroke opacities keep it faint). */
+        :root{
+            --edgar-vault-theme:"{{EDGAR_TOKEN:theme-marker}}";
+            --edgar-color-bg:{{EDGAR_TOKEN:color.bg}};
+            --edgar-color-surface:{{EDGAR_TOKEN:color.surface}};
+            --edgar-color-surface-raised:{{EDGAR_TOKEN:color.surface-raised}};
+            --edgar-color-surface-hover:{{EDGAR_TOKEN:color.surface-hover}};
+            --edgar-color-text:{{EDGAR_TOKEN:color.text}};
+            --edgar-color-text-secondary:{{EDGAR_TOKEN:color.text-secondary}};
+            --edgar-color-text-muted:{{EDGAR_TOKEN:color.text-muted}};
+            --edgar-color-border:{{EDGAR_TOKEN:color.border}};
+            --edgar-color-border-strong:{{EDGAR_TOKEN:color.border-strong}};
+            --edgar-color-primary:{{EDGAR_TOKEN:color.primary}};
+            --edgar-color-primary-hover:{{EDGAR_TOKEN:color.primary-hover}};
+            --edgar-color-primary-ink:{{EDGAR_TOKEN:color.primary-ink}};
+            --edgar-color-lavender:{{EDGAR_TOKEN:color.lavender}};
+            --edgar-color-cream:{{EDGAR_TOKEN:color.cream}};
+            --edgar-color-mint:{{EDGAR_TOKEN:color.mint}};
+            --edgar-color-success:{{EDGAR_TOKEN:color.success}};
+            --edgar-color-warning:{{EDGAR_TOKEN:color.warning}};
+            --edgar-color-danger:{{EDGAR_TOKEN:color.danger}};
+            --edgar-color-focus:{{EDGAR_TOKEN:color.focus}};
+            --edgar-color-primary-soft:{{EDGAR_TOKEN:color.primary-soft}};
+            --edgar-color-primary-soft-border:{{EDGAR_TOKEN:color.primary-soft-border}};
+            --edgar-color-success-soft:{{EDGAR_TOKEN:color.success-soft}};
+            --edgar-color-success-soft-border:{{EDGAR_TOKEN:color.success-soft-border}};
+            --edgar-color-warning-soft:{{EDGAR_TOKEN:color.warning-soft}};
+            --edgar-color-warning-soft-border:{{EDGAR_TOKEN:color.warning-soft-border}};
+            --edgar-color-danger-soft:{{EDGAR_TOKEN:color.danger-soft}};
+            --edgar-color-danger-soft-border:{{EDGAR_TOKEN:color.danger-soft-border}};
+            --edgar-font-sans:{{EDGAR_TOKEN:font.sans}};
+            --edgar-font-display:{{EDGAR_TOKEN:font.display}};
+            --edgar-font-size-sm:{{EDGAR_TOKEN:font.size.sm}};
+            --edgar-font-size-md:{{EDGAR_TOKEN:font.size.md}};
+            --edgar-radius-sm:{{EDGAR_TOKEN:radius.sm}};
+            --edgar-radius-md:{{EDGAR_TOKEN:radius.md}};
+            --edgar-radius-lg:{{EDGAR_TOKEN:radius.lg}};
+            --edgar-radius-pill:{{EDGAR_TOKEN:radius.pill}};
+            --edgar-shadow-sm:{{EDGAR_TOKEN:shadow.sm}};
+            --edgar-shadow-md:{{EDGAR_TOKEN:shadow.md}};
+            --edgar-shadow-lg:{{EDGAR_TOKEN:shadow.lg}};
+            --edgar-shadow-focus:{{EDGAR_TOKEN:shadow.focus}};
+            --edgar-motion-fast:{{EDGAR_TOKEN:motion.fast}};
+            --edgar-motion-ease:{{EDGAR_TOKEN:motion.ease}};
+        }
+        :root{
+            --bs-body-bg:var(--edgar-color-bg);
+            --bs-body-color:var(--edgar-color-text);
+            --bs-heading-color:var(--edgar-color-text);
+            --bs-secondary-bg:var(--edgar-color-surface-raised);
+            --bs-tertiary-bg:var(--edgar-color-surface-hover);
+            --bs-border-color:var(--edgar-color-border);
+            --bs-link-color:var(--edgar-color-primary);
+            --bs-link-hover-color:var(--edgar-color-primary-hover);
+            --bs-emphasis-color:var(--edgar-color-text);
+        }
+        html{scrollbar-width:thin;scrollbar-color:var(--edgar-color-text-muted) var(--edgar-color-surface-raised);}
+        body{
+            background-color:var(--edgar-color-bg);
+            background-image:url("{{EDGAR_ASSET:constellation.svg}}");
+            background-repeat:no-repeat;
+            background-position:center;
+            background-size:cover;
+            background-attachment:fixed;
+            color:var(--edgar-color-text);
+            font-family:var(--edgar-font-sans);
+            font-size:var(--edgar-font-size-md);
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+        }
+        h1,h2,h3,h4,h5,h6{color:var(--edgar-color-text);font-weight:600;line-height:1.25;}
+        h1,h2{font-family:var(--edgar-font-display);letter-spacing:.01em;}
+        a{color:var(--edgar-color-primary);text-decoration-color:var(--edgar-color-border-strong);text-underline-offset:3px;}
+        a:hover{color:var(--edgar-color-primary-hover);}
+        ::selection{background:var(--edgar-color-primary-soft-border);color:var(--edgar-color-text);}
+        a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+            outline:3px solid var(--edgar-color-focus);outline-offset:2px;border-radius:var(--edgar-radius-sm);
+        }
+
+        /* Navbar: plum surface instead of bootstrap dark, hairline border. */
+        .navbar.bg-dark{background-color:var(--edgar-color-surface)!important;border-bottom:1px solid var(--edgar-color-border);box-shadow:var(--edgar-shadow-sm);}
+        .navbar-dark{
+            --bs-navbar-color:var(--edgar-color-text-secondary);
+            --bs-navbar-hover-color:var(--edgar-color-text);
+            --bs-navbar-active-color:var(--edgar-color-primary);
+            --bs-navbar-brand-color:var(--edgar-color-primary);
+            --bs-navbar-brand-hover-color:var(--edgar-color-primary-hover);
+            --bs-navbar-toggler-border-color:var(--edgar-color-border-strong);
+        }
+        .navbar-brand{font-weight:700;letter-spacing:.02em;}
+        .navbar-brand img.vaultwarden-icon{width:28px;height:28px;border-radius:var(--edgar-radius-sm);vertical-align:-6px;margin-right:4px;}
+        .navbar .nav-link{border-radius:var(--edgar-radius-sm);font-size:var(--edgar-font-size-md);font-weight:500;transition:background var(--edgar-motion-fast) var(--edgar-motion-ease),color var(--edgar-motion-fast) var(--edgar-motion-ease);}
+        .navbar .nav-link:hover{background:var(--edgar-color-surface-hover);}
+        .navbar .nav-link.active{color:var(--edgar-color-primary);background:var(--edgar-color-primary-soft);font-weight:600;}
+        /* This package is dark-by-design; hide the native light/dark/auto
+           switcher rather than presenting a control with no visual effect. */
+        #bd-theme{display:none!important;}
+
+        /* Buttons: primary = dusty rose with dark plum ink; secondary/ghost
+           stay quiet. Border-radius and weight rebuilt, metrics untouched. */
+        .btn{border-radius:var(--edgar-radius-md);font-weight:600;letter-spacing:.02em;transition:background var(--edgar-motion-fast) var(--edgar-motion-ease),border-color var(--edgar-motion-fast) var(--edgar-motion-ease),color var(--edgar-motion-fast) var(--edgar-motion-ease);}
+        .btn-primary{background:var(--edgar-color-primary);border-color:var(--edgar-color-primary);color:var(--edgar-color-primary-ink);}
+        .btn-primary:hover,.btn-primary:focus{background:var(--edgar-color-primary-hover);border-color:var(--edgar-color-primary-hover);color:var(--edgar-color-primary-ink);}
+        .btn-secondary{background:var(--edgar-color-surface-raised);border-color:var(--edgar-color-border-strong);color:var(--edgar-color-text-secondary);}
+        .btn-secondary:hover,.btn-secondary:focus{background:var(--edgar-color-surface-hover);border-color:var(--edgar-color-border-strong);color:var(--edgar-color-text);}
+        .btn-outline-primary{color:var(--edgar-color-primary);border-color:var(--edgar-color-border-strong);}
+        .btn-outline-primary:hover{background:var(--edgar-color-primary-soft);border-color:var(--edgar-color-primary);color:var(--edgar-color-primary);}
+        .btn-danger{background:var(--edgar-color-danger-soft);border-color:var(--edgar-color-danger-soft-border);color:var(--edgar-color-danger);}
+        .btn-danger:hover,.btn-danger:focus{background:var(--edgar-color-danger-soft-border);border-color:var(--edgar-color-danger);color:var(--edgar-color-text);}
+        .btn-link{color:var(--edgar-color-text-secondary);}
+        .btn-link:hover{color:var(--edgar-color-primary);}
+
+        /* Cards and panels */
+        .card{background:var(--edgar-color-surface);border:1px solid var(--edgar-color-border);border-radius:var(--edgar-radius-lg);box-shadow:var(--edgar-shadow-sm);color:var(--edgar-color-text);}
+        .bg-secondary,.bg-light,.bg-body-secondary,.bg-body-tertiary{background-color:var(--edgar-color-surface-raised)!important;color:var(--edgar-color-text)!important;}
+        .text-dark{color:var(--edgar-color-text)!important;}
+        .border-secondary-100,.border-secondary-300{border-color:var(--edgar-color-border)!important;}
+        .card-header{background:var(--edgar-color-surface-raised);border-bottom:1px solid var(--edgar-color-border);color:var(--edgar-color-text);font-weight:600;border-radius:var(--edgar-radius-lg) var(--edgar-radius-lg) 0 0!important;}
+        .card-footer{background:var(--edgar-color-surface-raised);border-top:1px solid var(--edgar-color-border);color:var(--edgar-color-text-secondary);}
+        .list-group-item{background:var(--edgar-color-surface);border-color:var(--edgar-color-border);color:var(--edgar-color-text-secondary);}
+
+        /* Forms */
+        .form-label{color:var(--edgar-color-text-secondary);font-size:var(--edgar-font-size-sm);font-weight:500;letter-spacing:.02em;}
+        .form-control,.form-select{
+            background-color:var(--edgar-color-bg);border:1px solid var(--edgar-color-border-strong);border-radius:var(--edgar-radius-md);
+            color:var(--edgar-color-text);font-size:var(--edgar-font-size-md);padding:10px 14px;
+            transition:border-color var(--edgar-motion-fast) var(--edgar-motion-ease),box-shadow var(--edgar-motion-fast) var(--edgar-motion-ease);
+        }
+        .form-control:focus,.form-select:focus{background-color:var(--edgar-color-bg);border-color:var(--edgar-color-primary);color:var(--edgar-color-text);box-shadow:var(--edgar-shadow-focus);outline:none;}
+        .form-control::placeholder{color:var(--edgar-color-text-muted);}
+        .form-control:disabled,.form-select:disabled{background-color:var(--edgar-color-surface-raised);color:var(--edgar-color-text-muted);}
+        .form-check-input{background-color:var(--edgar-color-bg);border-color:var(--edgar-color-border-strong);accent-color:var(--edgar-color-primary);}
+        .form-check-input:checked{background-color:var(--edgar-color-primary);border-color:var(--edgar-color-primary);}
+        .form-check-label{color:var(--edgar-color-text-secondary);font-size:var(--edgar-font-size-sm);}
+        .form-text{color:var(--edgar-color-text-muted);font-size:var(--edgar-font-size-sm);}
+        .input-group-text{background:var(--edgar-color-surface-raised);border-color:var(--edgar-color-border-strong);color:var(--edgar-color-text-secondary);}
+
+        /* Tables */
+        .table{--bs-table-bg:transparent;--bs-table-color:var(--edgar-color-text-secondary);--bs-table-border-color:var(--edgar-color-border);color:var(--edgar-color-text-secondary);font-size:var(--edgar-font-size-sm);}
+        .table>thead th{color:var(--edgar-color-text-muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--edgar-color-border-strong)!important;}
+        .table>tbody>tr>td{border-bottom:1px solid var(--edgar-color-border);padding:12px;vertical-align:middle;}
+        .table>tbody>tr:hover>*{background:var(--edgar-color-surface-hover);color:var(--edgar-color-text);}
+        .table-striped>tbody>tr:nth-of-type(odd)>*{--bs-table-accent-bg:var(--edgar-color-surface-raised);color:var(--edgar-color-text-secondary);}
+
+        /* Low-glare alerts: bootstrap's bright yellow/red are mixed down
+           against the dark surface so the plaintext ADMIN_TOKEN warning reads
+           as dark amber and danger as muted rose, never neon. */
+        .alert{border-radius:var(--edgar-radius-md);font-size:var(--edgar-font-size-sm);}
+        .alert-warning{
+            background:color-mix(in srgb, var(--edgar-color-warning) 14%, var(--edgar-color-surface));
+            border:1px solid color-mix(in srgb, var(--edgar-color-warning) 35%, var(--edgar-color-border));
+            color:color-mix(in srgb, var(--edgar-color-warning) 55%, var(--edgar-color-text));
+        }
+        .alert-warning a,.alert-warning .alert-link{color:color-mix(in srgb, var(--edgar-color-warning) 70%, var(--edgar-color-text))!important;}
+        .alert-warning a:hover,.alert-warning .alert-link:hover{color:color-mix(in srgb, var(--edgar-color-warning) 85%, var(--edgar-color-text))!important;}
+        .alert-danger{
+            background:color-mix(in srgb, var(--edgar-color-danger) 14%, var(--edgar-color-surface));
+            border:1px solid color-mix(in srgb, var(--edgar-color-danger) 35%, var(--edgar-color-border));
+            color:color-mix(in srgb, var(--edgar-color-danger) 55%, var(--edgar-color-text));
+        }
+        .alert-danger a,.alert-danger .alert-link{color:color-mix(in srgb, var(--edgar-color-danger) 70%, var(--edgar-color-text))!important;}
+        .alert-danger a:hover,.alert-danger .alert-link:hover{color:color-mix(in srgb, var(--edgar-color-danger) 85%, var(--edgar-color-text))!important;}
+        .alert-success{
+            background:color-mix(in srgb, var(--edgar-color-success) 14%, var(--edgar-color-surface));
+            border:1px solid color-mix(in srgb, var(--edgar-color-success) 35%, var(--edgar-color-border));
+            color:color-mix(in srgb, var(--edgar-color-success) 55%, var(--edgar-color-text));
+        }
+        .alert-info{
+            background:color-mix(in srgb, var(--edgar-color-lavender) 14%, var(--edgar-color-surface));
+            border:1px solid color-mix(in srgb, var(--edgar-color-lavender) 35%, var(--edgar-color-border));
+            color:color-mix(in srgb, var(--edgar-color-lavender) 55%, var(--edgar-color-text));
+        }
+        .bg-danger,.bg-danger.text-light{
+            background:color-mix(in srgb, var(--edgar-color-danger) 45%, var(--edgar-color-surface))!important;
+            border-color:color-mix(in srgb, var(--edgar-color-danger) 40%, var(--edgar-color-border))!important;
+            color:color-mix(in srgb, var(--edgar-color-danger) 20%, var(--edgar-color-text))!important;
+        }
+        .bg-warning,.bg-warning.text-light{
+            background:color-mix(in srgb, var(--edgar-color-warning) 45%, var(--edgar-color-surface))!important;
+            color:color-mix(in srgb, var(--edgar-color-warning) 20%, var(--edgar-color-text))!important;
+        }
+        .bg-success,.bg-success.text-light{
+            background:color-mix(in srgb, var(--edgar-color-success) 45%, var(--edgar-color-surface))!important;
+            color:color-mix(in srgb, var(--edgar-color-success) 20%, var(--edgar-color-text))!important;
+        }
+        .bg-primary,.bg-primary.text-light{
+            background:var(--edgar-color-primary-soft)!important;
+            color:var(--edgar-color-primary)!important;
+        }
+        .badge{font-weight:600;border-radius:var(--edgar-radius-pill);letter-spacing:.02em;}
+
+        /* Dropdowns and modals */
+        .dropdown-menu{background:var(--edgar-color-surface-raised);border:1px solid var(--edgar-color-border);border-radius:var(--edgar-radius-md);box-shadow:var(--edgar-shadow-lg);padding:6px;}
+        .dropdown-item{color:var(--edgar-color-text-secondary);border-radius:var(--edgar-radius-sm);font-size:var(--edgar-font-size-md);}
+        .dropdown-item:hover,.dropdown-item:focus{background:var(--edgar-color-surface-hover);color:var(--edgar-color-text);}
+        .dropdown-item.active,.dropdown-item:active{background:var(--edgar-color-primary-soft);color:var(--edgar-color-primary);}
+        .dropdown-divider{border-color:var(--edgar-color-border);}
+        .modal-content{background:var(--edgar-color-surface);border:1px solid var(--edgar-color-border);border-radius:var(--edgar-radius-lg);color:var(--edgar-color-text);box-shadow:var(--edgar-shadow-lg);}
+        .modal-header,.modal-footer{border-color:var(--edgar-color-border);}
+        .modal-backdrop.show{opacity:.72;}
+        .btn-close{filter:invert(1) grayscale(1) brightness(1.6);}
+
+        /* Pagination */
+        .page-link{background:var(--edgar-color-surface);border-color:var(--edgar-color-border);color:var(--edgar-color-text-secondary);}
+        .page-link:hover{background:var(--edgar-color-surface-hover);border-color:var(--edgar-color-border-strong);color:var(--edgar-color-text);}
+        .page-item.active .page-link{background:var(--edgar-color-primary-soft);border-color:var(--edgar-color-primary-soft-border);color:var(--edgar-color-primary);}
+        .page-item.disabled .page-link{background:var(--edgar-color-surface-raised);color:var(--edgar-color-text-muted);}
+
+        /* Dark-mode re-assert: the base palette is already dark and the -dark
+           aliases map 1:1 to it, so OS dark mode never changes the skin. */
+        @media (prefers-color-scheme: dark){
+            body{background-color:{{EDGAR_TOKEN:color.bg-dark}};color:{{EDGAR_TOKEN:color.text-dark}};}
+            .card{background:{{EDGAR_TOKEN:color.surface-dark}};border-color:{{EDGAR_TOKEN:color.border-dark}};color:{{EDGAR_TOKEN:color.text-dark}};}
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce){
+            *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+        }
+
+        /* Mobile */
+        @media (max-width: 768px){
+            .card{border-radius:var(--edgar-radius-md);}
+            .card-header{border-radius:var(--edgar-radius-md) var(--edgar-radius-md) 0 0!important;}
+            .btn{min-height:44px;}
+            .form-control,.form-select{min-height:44px;font-size:16px;}
+        }
+    </style>
+    <script src="{{urlpath}}/vw_static/admin.js"></script>
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+        <symbol id="vw-icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" fill="currentColor"/>
+            <g stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+                <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+            </g>
+        </symbol>
+        <symbol id="vw-icon-moon" viewBox="0 0 24 24">
+            <path fill="currentColor" stroke-width=".8" d="M18.4 17.8A9 8.6 0 0 1 13 2a10.5 10 0 1 0 9 14.4 9.4 9 0 0 1-3.6 1.4"/>
+        </symbol>
+        <symbol id="vw-icon-auto" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path fill="currentColor" d="M12 3a9 9 0 1 1 0 18Z"/>
+        </symbol>
+    </svg>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4 shadow fixed-top">
+        <div class="container-xxl">
+            <a class="navbar-brand" href="{{urlpath}}/admin"><img class="vaultwarden-icon" src="{{EDGAR_ASSET:edgar-vault-mark.svg}}" alt=""> EDGAR Vault 管理後台</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto">
+                    {{#if logged_in}}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/admin">設定</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/admin/users/overview">使用者</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/admin/organizations/overview">組織</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/admin/diagnostics">診斷</a>
+                    </li>
+                    {{/if}}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/" target="_blank" rel="noreferrer">保險庫</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav mx-3">
+                    <li class="nav-item dropdown">
+                        <button
+                            class="btn btn-link nav-link py-0 px-0 px-md-2 dropdown-toggle d-flex align-items-center"
+                            id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown"
+                            data-bs-display="static" aria-label="切換主題（自動）">
+                            <span class="my-1 fs-4 theme-icon-active">
+                                <svg class="vw-theme-icon" focusable="false" aria-hidden="true">
+                                    <use data-theme-icon-use href="#vw-icon-auto"></use>
+                                </svg>
+                            </span>
+                            <span class="d-md-none ms-2" id="bd-theme-text">切換主題</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center"
+                                    data-bs-theme-value="light" aria-pressed="false">
+                                    <span class="me-2 fs-4 theme-icon">
+                                        <svg class="vw-theme-icon" focusable="false" aria-hidden="true">
+                                            <use data-theme-icon-use href="#vw-icon-sun"></use>
+                                        </svg>
+                                    </span>
+                                    淺色
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center"
+                                    data-bs-theme-value="dark" aria-pressed="false">
+                                    <span class="me-2 fs-4 theme-icon">
+                                        <svg class="vw-theme-icon" focusable="false" aria-hidden="true">
+                                            <use data-theme-icon-use href="#vw-icon-moon"></use>
+                                        </svg>
+                                    </span>
+                                    深色
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center active"
+                                    data-bs-theme-value="auto" aria-pressed="true">
+                                    <span class="me-2 fs-4 theme-icon">
+                                        <svg class="vw-theme-icon" focusable="false" aria-hidden="true">
+                                            <use data-theme-icon-use href="#vw-icon-auto"></use>
+                                        </svg>
+                                    </span>
+                                    自動
+                                </button>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+
+                {{#if logged_in}}
+                <a class="btn btn-sm btn-secondary" href="{{urlpath}}/admin/logout">登出</a>
+                {{/if}}
+
+            </div>
+        </div>
+    </nav>
+
+    {{> (lookup this "page_content") }}
+
+    <!-- This script needs to be at the bottom, else it will fail! -->
+    <script src="{{urlpath}}/vw_static/bootstrap.bundle.js"></script>
+</body>
+</html>

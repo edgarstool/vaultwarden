@@ -1,0 +1,28 @@
+{
+  "observed_at": "2027-01-02T18:29:56.279Z",
+  "checks": {
+    "title": true,
+    "search": true,
+    "inspector": true,
+    "edit_toast": true,
+    "dialog": true,
+    "create_toast": true,
+    "created_visible": true,
+    "mobile_no_horizontal_overflow": true,
+    "reduced_motion_css": true
+  },
+  "screenshots": [
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/sample/01-login-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/sample/02-vault-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/sample/03-vault-selected-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/sample/04-item-detail-edit-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/sample/05-vault-after-create-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/sample/06-admin-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/sample/07-mobile.png"
+  ],
+  "console_errors": [],
+  "mobile_metrics": {
+    "clientWidth": 388,
+    "scrollWidth": 388
+  }
+}

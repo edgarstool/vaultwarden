@@ -1,0 +1,57 @@
+{
+  "task": "W23 EDGAR Vault 真正視覺設計深化",
+  "observed_at": "2027-01-02T18:31:36.346458+00:00",
+  "status": "PASS_ISOLATED_PRODUCTION_NOT_DEPLOYED",
+  "production": {
+    "url": "https://vault.edgars.tools",
+    "theme": "magical-girl-1.1.0",
+    "changed_by_w23": false,
+    "deployment_gate": "Edgar 再次明確核准前不得部署 v2"
+  },
+  "checks": {
+    "canonical_verify": true,
+    "unit_and_contract_tests": true,
+    "contrast": true,
+    "native_baseline_functional": true,
+    "v2_functional": true,
+    "v2_marker": true,
+    "v2_visual_metrics": true,
+    "sample_interactions": true,
+    "persistence_and_switch": true,
+    "rollback_exact_native_css": true,
+    "interaction": true,
+    "admin": true,
+    "no_console_errors": true
+  },
+  "test_summary": {
+    "canonical": "33 passed",
+    "contrast": {
+      "checks": 19,
+      "passed": 19,
+      "failed": 0
+    }
+  },
+  "computed_visual_metrics": {
+    "bodyBackground": "rgb(20, 17, 23)",
+    "bodyColor": "rgb(244, 237, 242)",
+    "bodyFont": "\"Noto Sans CJK TC\", \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "navWidth": "248px",
+    "firstRowHeight": 65.5,
+    "titleFont": "\"Noto Serif CJK TC\", \"Noto Serif TC\", \"Songti TC\", PMingLiU, serif",
+    "navBackground": "rgb(28, 24, 31)"
+  },
+  "persistence": {
+    "restart_css_stable": true,
+    "rollback_exact_native_css": true,
+    "native_sha256": "30dec71879e2928359d42554a66c36fcaa4cc1ab4ad523a16a3a92d8c17cf9a8",
+    "v2_sha256": "1780b443c0ca0d53cbd0a618992d7b4280836f077c3a292c6b1bdbfc9033f8f9",
+    "v2_css_bytes": 234774
+  },
+  "limitations": [
+    "Physical iPhone Safari not tested; mobile evidence uses Chromium 390x844.",
+    "Official desktop/mobile clients not installed or tested; Web Vault and API flows passed.",
+    "Local TLS reverse proxy does not proxy WebSocket; known SignalR noise excluded.",
+    "Admin theming uses a full base.hbs override pinned to Vaultwarden 1.38.0.",
+    "Production deployment remains blocked pending explicit visual approval."
+  ]
+}

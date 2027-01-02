@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "magical-girl-v2",
+  "name": "月隙守護・暗色梅子（EDGAR Vault Design System v2）",
+  "version": "2.0.0",
+  "compatibility": {
+    "vaultwarden": "=1.38.0",
+    "web_vault": "=2026.11.5"
+  },
+  "entrypoints": {
+    "user_scss": "user.vaultwarden.scss.hbs",
+    "admin_template": "admin.base.hbs"
+  },
+  "markers": {
+    "css": "--edgar-vault-theme: \"magical-girl-v2-2.0.0\";",
+    "admin": "--edgar-vault-theme:\"magical-girl-v2-2.0.0\";"
+  }
+}

@@ -1,0 +1,50 @@
+/* EDGAR Vault design tokens — Winter Tale (冬季童話)
+   mood: 冰藍雪白、銀色細節、安靜清透
+   Original work for W22-B, CC0-1.0. System font stacks only (offline-safe).
+   Usage: apply the .edgar-winter-tale class (or copy the variables) to any container. */
+
+.edgar-winter-tale {
+  --color-bg: #F2F7FB;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E7F0F8;
+  --color-text: #1E3A55;
+  --color-text-muted: #54748F;
+  --color-primary: #33699B;
+  --color-primary-contrast: #FFFFFF;
+  --color-accent: #2E739F;
+  --color-success: #3D7D5D;
+  --color-warning: #9C6B18;
+  --color-danger: #B03A2E;
+  --color-border: #CFE0ED;
+  --color-focus-ring: #33699B;
+  --font-family-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-family-display: Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-family-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-display-weight: 400;
+  --font-display-letter-spacing: 0.02em;
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.6;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(30, 58, 85, 0.10);
+  --shadow-md: 0 5px 16px rgba(30, 58, 85, 0.14);
+  --shadow-lg: 0 12px 30px rgba(30, 58, 85, 0.18);
+  --shadow-glow: 0 0 0 4px rgba(111, 168, 204, 0.25);
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 480ms;
+  --motion-ease-standard: cubic-bezier(0.45, 0, 0.55, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --motion-lift: translateY(-1px);
+}

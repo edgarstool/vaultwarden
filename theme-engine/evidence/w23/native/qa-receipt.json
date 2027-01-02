@@ -1,0 +1,41 @@
+{
+  "label": "native",
+  "observed_at": "2027-01-02T17:57:32.624Z",
+  "account": "synthetic",
+  "itemName": "W23 native Login 1798912652624",
+  "checks": {
+    "login_unlock": true,
+    "create": true,
+    "search": true,
+    "edit": true,
+    "persist_after_reload": true,
+    "mobile_no_horizontal_overflow": true,
+    "lock_unlock": true,
+    "theme_marker": ""
+  },
+  "screenshots": [
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/native/01-login-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/native/02-vault-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/native/03-item-create.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/native/04-item-detail.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/native/05-item-edit.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/native/06-vault-after-crud-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/native/07-vault-mobile.png"
+  ],
+  "console_errors": [],
+  "mobile_metrics": {
+    "innerWidth": 390,
+    "scrollWidth": 390
+  },
+  "computed": {
+    "bodyBackground": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(27, 32, 41)",
+    "bodyFont": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "navWidth": "163.531px",
+    "firstRowHeight": 49
+  },
+  "harness_limitations": [
+    "Local TLS reverse proxy used for HTTPS does not proxy WebSocket; SignalR notification console errors are excluded.",
+    "Physical iPhone verification not performed; mobile evidence uses Chromium 390x844 viewport."
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "observed_at": "2027-01-02T18:30:31.538397+00:00",
+  "environment": {
+    "container": "vw-design-v2-test",
+    "vaultwarden": "1.38.0",
+    "web_vault": "2026.11.5"
+  },
+  "native_baseline_sha256": "30dec71879e2928359d42554a66c36fcaa4cc1ab4ad523a16a3a92d8c17cf9a8",
+  "checks": {
+    "restart_verify": {
+      "ok": true,
+      "checks": {
+        "version": true,
+        "css": true,
+        "admin": true
+      },
+      "details": {
+        "version": "server 1.38.0, required =1.38.0",
+        "css": "marker found",
+        "admin": "marker found",
+        "theme": "magical-girl-v2"
+      }
+    },
+    "restart_css_stable": true,
+    "rollback_exact_native_css": true
+  },
+  "v2_before_restart": {
+    "sha256": "1780b443c0ca0d53cbd0a618992d7b4280836f077c3a292c6b1bdbfc9033f8f9",
+    "bytes": 234774
+  },
+  "v2_after_restart": {
+    "sha256": "1780b443c0ca0d53cbd0a618992d7b4280836f077c3a292c6b1bdbfc9033f8f9",
+    "bytes": 234774
+  },
+  "install_v1": {
+    "id": "magical-girl",
+    "name": "少女魔法・暗色柔和",
+    "version": "1.1.0",
+    "path": "/home/edgar/vaultwarden-design-v2-test/theme-engine/themes/magical-girl"
+  },
+  "activate_v1": {
+    "active_theme": "magical-girl",
+    "active_version": "1.1.0",
+    "timestamp": "2027-01-02T18:30:38.767413+00:00",
+    "backup": null,
+    "last_attempt_backup": "/home/edgar/vaultwarden-design-v2-test/data/theme-engine/backups/20270102T183038767413Z",
+    "entrypoints": {
+      "user_scss": "user.vaultwarden.scss.hbs",
+      "admin_template": "admin.base.hbs"
+    }
+  },
+  "verify_v1": {
+    "ok": true,
+    "checks": {
+      "version": true,
+      "css": true,
+      "admin": true
+    },
+    "details": {
+      "version": "server 1.38.0, required =1.38.0",
+      "css": "marker found",
+      "admin": "marker found",
+      "theme": "magical-girl"
+    }
+  },
+  "activate_v2_again": {
+    "active_theme": "magical-girl-v2",
+    "active_version": "2.0.0",
+    "timestamp": "2027-01-02T18:30:39.230765+00:00",
+    "backup": null,
+    "last_attempt_backup": "/home/edgar/vaultwarden-design-v2-test/data/theme-engine/backups/20270102T183039230765Z",
+    "entrypoints": {
+      "user_scss": "user.vaultwarden.scss.hbs",
+      "admin_template": "admin.base.hbs"
+    }
+  },
+  "verify_v2_again": {
+    "ok": true,
+    "checks": {
+      "version": true,
+      "css": true,
+      "admin": true
+    },
+    "details": {
+      "version": "server 1.38.0, required =1.38.0",
+      "css": "marker found",
+      "admin": "marker found",
+      "theme": "magical-girl-v2"
+    }
+  },
+  "deactivate": {
+    "active_theme": null,
+    "active_version": null,
+    "timestamp": "2027-01-02T18:30:39.624541+00:00",
+    "backup": null,
+    "last_attempt_backup": "/home/edgar/vaultwarden-design-v2-test/data/theme-engine/backups/20270102T183039230765Z",
+    "entrypoints": {
+      "user_scss": "user.vaultwarden.scss.hbs",
+      "admin_template": "admin.base.hbs"
+    },
+    "themes": [
+      {
+        "id": "magical-girl",
+        "name": "少女魔法・暗色柔和",
+        "version": "1.1.0"
+      },
+      {
+        "id": "magical-girl-v2",
+        "name": "月隙守護・暗色梅子（EDGAR Vault Design System v2）",
+        "version": "2.0.0"
+      }
+    ]
+  },
+  "native_after_rollback": {
+    "sha256": "30dec71879e2928359d42554a66c36fcaa4cc1ab4ad523a16a3a92d8c17cf9a8",
+    "bytes": 1313
+  },
+  "reactivate_v2": {
+    "active_theme": "magical-girl-v2",
+    "active_version": "2.0.0",
+    "timestamp": "2027-01-02T18:30:40.829422+00:00",
+    "backup": null,
+    "last_attempt_backup": null,
+    "entrypoints": {
+      "user_scss": "user.vaultwarden.scss.hbs",
+      "admin_template": "admin.base.hbs"
+    }
+  },
+  "verify_final_v2": {
+    "ok": true,
+    "checks": {
+      "version": true,
+      "css": true,
+      "admin": true
+    },
+    "details": {
+      "version": "server 1.38.0, required =1.38.0",
+      "css": "marker found",
+      "admin": "marker found",
+      "theme": "magical-girl-v2"
+    }
+  },
+  "final_css": {
+    "sha256": "1780b443c0ca0d53cbd0a618992d7b4280836f077c3a292c6b1bdbfc9033f8f9",
+    "bytes": 234774
+  },
+  "status": "PASS"
+}

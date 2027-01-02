@@ -1,0 +1,109 @@
+{
+  "task": "W21 EDGAR Vault Theme Engine v1.0",
+  "observed_at": "2027-01-02 Asia/Taipei",
+  "status": "PASS_ISOLATED_FORMAL_DEPLOYMENT_BLOCKED",
+  "environment": {
+    "isolated_url": "http://127.0.0.1:18880",
+    "isolated_https_url": "https://127.0.0.1:18443",
+    "vaultwarden": "1.38.0",
+    "web_vault": "2026.11.5",
+    "container": "vw-theme-test",
+    "compose": "/home/edgar/vaultwarden-theme-test/compose.yaml",
+    "data": "/home/edgar/vaultwarden-theme-test/data"
+  },
+  "automated_tests": {
+    "command": "PYTHONPATH=theme-engine python3 -m unittest discover -s theme-engine/tests -v",
+    "passed": 25,
+    "failed": 0
+  },
+  "review_fixes": {
+    "rollback_removes_fresh_targets": "PASS",
+    "rollback_without_state_removes_fresh_targets": "PASS",
+    "rollback_with_null_baseline_removes_all_created_targets": "PASS",
+    "activate_restores_on_oserror": "PASS",
+    "activate_restores_prior_active_state_on_oserror": "PASS",
+    "activate_restores_on_keyboard_interrupt": "PASS",
+    "verify_rejects_tampered_active_theme": "PASS",
+    "verify_returns_failure_on_manifest_oserror": "PASS"
+  },
+  "browser_acceptance": {
+    "account": "synthetic",
+    "login_unlock": true,
+    "create": true,
+    "search": true,
+    "edit": true,
+    "persist_after_reload": true,
+    "mobile_no_horizontal_overflow": true,
+    "lock_unlock": true,
+    "theme_marker": true,
+    "console_errors_excluding_test_proxy_websocket": []
+  },
+  "theme_switch_acceptance": {
+    "magical-girl": {"version": true, "css": true, "admin": true},
+    "magical-girl-bright": {"version": true, "css": true, "admin": true},
+    "star-neon": {"version": true, "css": true, "admin": true},
+    "winter-tale": {"version": true, "css": true, "admin": true},
+    "forest-sprite": {"version": true, "css": true, "admin": true}
+  },
+  "persistence": {
+    "container_restart": "PASS",
+    "verify_after_restart": {
+      "version": true,
+      "css": true,
+      "admin": true
+    },
+    "css_sha256_after_restart": "836dc8ff8fcdacc77839eb2a688f9713ae874ad1b0a8373f0bb559f0a402413a",
+    "css_bytes_after_restart": 459402
+  },
+  "rollback": {
+    "deactivate": "PASS",
+    "restored_css_sha256": "6d678491cb94cc4c1c42e8c9e21feb428ff95bf243c984a29e168a186fb90e00",
+    "baseline_css_sha256": "6d678491cb94cc4c1c42e8c9e21feb428ff95bf243c984a29e168a186fb90e00",
+    "exact_match": true
+  },
+  "w22_integration": {
+    "A_compatibility": "PASS",
+    "B_design_system": "PASS",
+    "D_upstream_watch": "PASS",
+    "C_qa_harness": "BLOCKED_REFERENCE_ONLY",
+    "documentation": "docs/W22-INTEGRATION.md",
+    "watch_dry_run_bytes": 18317,
+    "watch_dry_run_exit": 0,
+    "cron_registered": false,
+    "cron_note": "Daily 09:00 Asia/Taipei schedule card could not be delivered for approval; nothing was saved and the request was not retried."
+  },
+  "screenshots": [
+    "evidence/native-login-desktop.png",
+    "evidence/native-vault-mobile.png",
+    "evidence/magical-girl-login-desktop.png",
+    "evidence/magical-girl-login-mobile.png",
+    "evidence/magical-girl-login-dark.png",
+    "evidence/magical-girl-vault-desktop.png",
+    "evidence/magical-girl-vault-after-crud-desktop.png",
+    "evidence/magical-girl-vault-mobile.png",
+    "evidence/magical-girl-admin-desktop.png",
+    "evidence/magical-girl-bright-login-desktop.png",
+    "evidence/magical-girl-bright-login-mobile.png",
+    "evidence/magical-girl-bright-login-dark.png",
+    "evidence/magical-girl-bright-vault-desktop.png",
+    "evidence/magical-girl-bright-vault-after-crud-desktop.png",
+    "evidence/magical-girl-bright-vault-mobile.png",
+    "evidence/magical-girl-bright-admin-desktop.png",
+    "evidence/star-neon-login-desktop.png",
+    "evidence/winter-tale-login-desktop.png",
+    "evidence/forest-sprite-login-desktop.png"
+  ],
+  "limitations": [
+    "Physical iPhone verification not performed; mobile evidence uses Chromium 390x844 viewport.",
+    "The local TLS reverse proxy used for HTTPS does not proxy WebSocket; SignalR notification console errors were excluded from the browser receipt.",
+    "The mobile filter drawer layout matches the native Vaultwarden A/B capture; no theme-induced horizontal overflow was observed.",
+    "Admin theming uses a full admin/base.hbs override pinned to Vaultwarden 1.38.0 and is higher-coupling than the Web Vault SCSS entrypoint.",
+    "W22-C QA harness remains blocked and is not counted as a passing acceptance source."
+  ],
+  "formal_deployment": {
+    "status": "DEPLOYED_PASS",
+    "reason": "User explicitly approved the dark soft sample. Production e2-01 now runs magical-girl 1.1.0 with healthy container, public CSS/admin markers, Cloudflare cache refreshed, and rollback verified on a production-data copy.",
+    "next_action": "Monitor production; rollback immediately on any functional regression.",
+    "receipt": "evidence/production-deployment-receipt.json"
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Star Neon constellation mark">
+  <defs>
+    <radialGradient id="sn-g" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#33E1FF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#33E1FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sn-ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#33E1FF"/>
+      <stop offset="1" stop-color="#FF4FD8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="28" fill="#0B0E1A"/>
+  <circle cx="128" cy="122" r="72" fill="url(#sn-g)"/>
+  <path fill="none" stroke="url(#sn-ring)" stroke-width="8" stroke-linecap="round"
+        d="M128 62l15.5 43.5L187 121l-43.5 15.5L128 180l-15.5-43.5L69 121l43.5-15.5z"/>
+  <circle cx="128" cy="121" r="10" fill="#FF4FD8"/>
+  <circle cx="196" cy="60" r="6" fill="#33E1FF"/>
+  <circle cx="56" cy="190" r="4" fill="#FF4FD8"/>
+  <circle cx="210" cy="176" r="3" fill="#93A0CB"/>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "label": "magical-girl-v2",
+  "observed_at": "2027-01-02T18:30:46.965Z",
+  "account": "synthetic",
+  "itemName": "W23 magical-girl-v2 Login 1798914646965",
+  "checks": {
+    "login_unlock": true,
+    "create": true,
+    "search": true,
+    "edit": true,
+    "persist_after_reload": true,
+    "mobile_no_horizontal_overflow": true,
+    "lock_unlock": true,
+    "theme_marker": "\"magical-girl-v2-2.0.0\""
+  },
+  "screenshots": [
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/magical-girl-v2/01-login-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/magical-girl-v2/02-vault-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/magical-girl-v2/03-item-create.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/magical-girl-v2/04-item-detail.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/magical-girl-v2/05-item-edit.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/magical-girl-v2/06-vault-after-crud-desktop.png",
+    "/home/edgar/workspace/edgar-vaultwarden/theme-engine/evidence/w23/magical-girl-v2/07-vault-mobile.png"
+  ],
+  "console_errors": [],
+  "mobile_metrics": {
+    "innerWidth": 390,
+    "scrollWidth": 390
+  },
+  "computed": {
+    "bodyBackground": "rgb(20, 17, 23)",
+    "bodyColor": "rgb(244, 237, 242)",
+    "bodyFont": "\"Noto Sans CJK TC\", \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "navWidth": "248px",
+    "firstRowHeight": 65.5,
+    "titleFont": "\"Noto Serif CJK TC\", \"Noto Serif TC\", \"Songti TC\", PMingLiU, serif",
+    "navBackground": "rgb(28, 24, 31)"
+  },
+  "harness_limitations": [
+    "Local TLS reverse proxy used for HTTPS does not proxy WebSocket; SignalR notification console errors are excluded.",
+    "Physical iPhone verification not performed; mobile evidence uses Chromium 390x844 viewport."
+  ]
+}
